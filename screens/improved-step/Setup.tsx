@@ -11,9 +11,9 @@ const needs = [
 
 const list = needs.map((need) => `- ${need}`).join('\n');
 
-const teamMessage = `Hi! Please connect our WhatsApp to respond.io. You will need:\n${list}\nPlease do not delete our current WhatsApp account. Check with me first.`;
+const teamMessage = `Hi! Please connect our WhatsApp to Respond.io. You will need:\n${list}\nPlease do not delete our current WhatsApp account. Check with me first.`;
 
-const ownMessage = `To connect our WhatsApp to respond.io, I need:\n${list}`;
+const ownMessage = `To connect our WhatsApp to Respond.io, I need:\n${list}`;
 
 /** On a phone, open the share sheet: it holds the chats the owner already uses. */
 const canShare = () =>
@@ -54,7 +54,7 @@ export function Setup({ onBack }: { onBack: () => void }) {
   return (
     <>
       <header className={styles.bar}>
-        <p className={styles.brand}>respond.io</p>
+        <p className={styles.brand}>Respond.io</p>
         <Button variant="quiet" onClick={onBack}>
           Back to the sandbox
         </Button>

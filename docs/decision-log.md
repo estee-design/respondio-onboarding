@@ -11,9 +11,9 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Options considered:** desktop first; mobile first.
 - **Why:** Setup is where a new workspace starts, and the available evidence places that work on desktop.
 - **Evidence:**
-  - Semrush estimates 97.1% to 100% desktop traffic to respond.io in each of its top five countries, October 2026. [Source](https://it.semrush.com/website/respond.io/overview/)
+  - Semrush estimates 97.1% to 100% desktop traffic to Respond.io in each of its top five countries, October 2026. [Source](https://it.semrush.com/website/respond.io/overview/)
   - In a study of 120 brands, desktop was 76.4% of sessions across the SaaS sites (72.3% on the typical SaaS site), January 2023 to June 2026. Tablets were excluded. [Source](https://www.siegemedia.com/research/mobile-vs-desktop-traffic-share)
-  - The respond.io mobile app has no access to channel or workspace settings, and the help page says setup is best done on the web app. [Source](https://respond.io/help/mobile-app/mobile-app-overview)
+  - The Respond.io mobile app has no access to channel or workspace settings, and the help page says setup is best done on the web app. [Source](https://respond.io/help/mobile-app/mobile-app-overview)
 - **Extended by:** decision 16, which gives phones their own layout.
 - **Still uncertain:** These figures count visits, not sign-ups. No public data on new users by device was found, so this is an assumption to check in product analytics.
 
@@ -24,8 +24,8 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Decision:** The target user is an impatient owner or manager of a small team who already sells through WhatsApp or Instagram and asks, "Will this help my daily work?"
 - **Options considered:** anyone who handles customers daily (the first idea); an owner or manager.
 - **Why:** The person who sets up the workspace is the one who meets onboarding. Agents mostly join later to reply to customers.
-- **Evidence:** respond.io describes its onboarding checklist as being for Owners and Managers. [Source](https://roadmap.respond.io/changelog/revamped-onboarding-experience)
-- **Still uncertain:** Team size, impatience and prior chat-app experience are scenario assumptions, not research findings. respond.io's mobile page describes its users as mid-market B2C teams, which may be larger than the small team assumed here. [Source](https://respond.io/mobile-app.md)
+- **Evidence:** Respond.io describes its onboarding checklist as being for Owners and Managers. [Source](https://roadmap.respond.io/changelog/revamped-onboarding-experience)
+- **Still uncertain:** Team size, impatience and prior chat-app experience are scenario assumptions, not research findings. Respond.io's mobile page describes its users as mid-market B2C teams, which may be larger than the small team assumed here. [Source](https://respond.io/mobile-app.md)
 
 ## 3. Record the first run before exploring the product
 
@@ -56,9 +56,9 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Evidence:**
   - Recorded run: the page says "delete that account first", while "Valid phone number" turns green for a personal number that is still in use.
   - Recorded run: "Continue with this number" was clicked 5 seconds after the warning appeared, and Back was pressed five times on this page.
-  - respond.io's help centre confirms that deleting the account removes chats and that history can't be imported. [Source](https://respond.io/help/whatsapp/migrating-from-whatsapp-personal-or-whatsapp-business-app)
+  - Respond.io's help centre confirms that deleting the account removes chats and that history can't be imported. [Source](https://respond.io/help/whatsapp/migrating-from-whatsapp-personal-or-whatsapp-business-app)
   - The help centre says Meta's free virtual number is for testing only, which the setup screen doesn't mention. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
-- **Still uncertain:** One run doesn't show how common this is. Owners using a personal number may also be smaller than respond.io's core customer. Against that, sign-up offers "1-10" as a team size and the check has an option for personal WhatsApp numbers, so the product already expects them.
+- **Still uncertain:** One run doesn't show how common this is. Owners using a personal number may also be smaller than Respond.io's core customer. Against that, sign-up offers "1-10" as a team size and the check has an option for personal WhatsApp numbers, so the product already expects them.
 
 ## 6. Count only real channel connections as success
 
@@ -85,7 +85,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Strength:** Evidence for the problem; Judgement on the ranking
 - **Decision:** Rank the missing early proof of value first, and fix it in Task 2.
 - **Options considered:** rewriting the WhatsApp check; letting owners try the Inbox first; shortening sign-up.
-- **Why:** Business account rules belong to WhatsApp, so respond.io can explain them but not remove them. It can control what an owner sees before facing them.
+- **Why:** Business account rules belong to WhatsApp, so Respond.io can explain them but not remove them. It can control what an owner sees before facing them.
 - **Evidence:**
   - Afterthoughts from the first run: five steps expected, about fifty felt; would give up by the fifth or tenth; liked the Inbox once inside.
   - Recording timestamps: about 33 minutes from opening sign-up to the Inbox.
@@ -101,7 +101,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** A real connection needs a business account, which is the barrier being removed. A sandbox needs nothing, and keeps practice messages away from real customers and data.
 - **Evidence:** Meta's virtual number is for testing only and still requires the Meta set-up steps. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
 - **Trade-off:** Replies are scripted, so the sandbox must always say that it is practice.
-- **Still uncertain:** respond.io's homepage has an interactive tour that needs no sign-up. It has not been compared with this idea.
+- **Still uncertain:** Respond.io's homepage has an interactive tour that needs no sign-up. It has not been compared with this idea.
 
 ## 10. Let the owner hand setup to a teammate
 
@@ -110,7 +110,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Decision:** After the sandbox, ask who will connect WhatsApp, and give the owner a ready-made message for a teammate.
 - **Options considered:** owner does everything; setup is delegated by default; owner chooses.
 - **Why:** The owner decides whether to buy, and an assistant can handle account details. Listing the requirements first avoids surprises halfway through.
-- **Evidence:** The requirements come from respond.io's help centre. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
+- **Evidence:** The requirements come from Respond.io's help centre. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
 
 ## 11. Point guides at the real controls
 

@@ -102,7 +102,7 @@ export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; o
   return (
     <div className={styles.sandbox}>
       <header className={styles.bar}>
-        <p className={styles.brand}>respond.io sandbox</p>
+        <p className={styles.brand}>Respond.io sandbox</p>
         <Button variant="quiet" onClick={onLeave}>
           Leave
         </Button>

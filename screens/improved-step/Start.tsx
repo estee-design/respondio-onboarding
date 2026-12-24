@@ -6,7 +6,7 @@ export function Start({ onOpenSandbox }: { onOpenSandbox: () => void }) {
   return (
     <>
       <header className={styles.bar}>
-        <p className={styles.brand}>respond.io</p>
+        <p className={styles.brand}>Respond.io</p>
       </header>
       <main className={styles.page}>
         <div className={styles.intro}>
