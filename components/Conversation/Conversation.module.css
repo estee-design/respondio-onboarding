@@ -39,6 +39,7 @@
 .message {
   display: grid;
   gap: var(--space-1);
+  align-self: flex-start;
   max-width: 80%;
   animation: appear var(--duration-medium) var(--ease);
 }
