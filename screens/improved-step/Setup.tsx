@@ -6,6 +6,7 @@ const needs = [
   'A phone number that can receive a text or call and is not in use on WhatsApp',
   'Admin access to your business in Meta Business Suite, or time to create one',
   'A public business website',
+  'Your legal company name and address',
 ];
 
 const list = needs.map((need) => `- ${need}`).join('\n');
