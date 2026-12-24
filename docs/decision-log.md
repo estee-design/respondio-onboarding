@@ -303,3 +303,17 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - The guide is 272px wide instead of 400px and has no picture, so it fits beside its control.
   - Loading buttons keep their colour, so the label stays readable.
 - **Known exception:** White text on Respond.io's button blue has a contrast of 4.45:1, just under the 4.5:1 accessibility guideline. It was kept to match the product.
+
+## 29. Start the prototype from Respond.io's real welcome pop-up
+
+- **Date:** 2026-12-24
+- **Strength:** Evidence for the current screens; Judgement on the changes
+- **Decision:** The prototype opens on Respond.io's own welcome pop-up, over its onboarding guide. It replaces the separate start screen.
+- **Why:** It shows the fix in its real place, so only the proposed changes stand out.
+- **Evidence:** Screenshots of the real product, taken during the trial.
+- **What changes in the flow:**
+  - The pop-up has a new main action, "Open the sandbox", beside "Explore now". An impatient owner can try the product from the first screen.
+  - The guide keeps Respond.io's own steps and adds "Answer a practice customer" before "Connect Channels". After practice it is ticked, and connecting a channel becomes the main action.
+  - Opening the Inbox without a channel shows practice chats instead of pop-ups asking to connect one.
+- **Where it differs from the real Inbox:** Lifecycle stage and assignee sit in a side panel instead of the header. All options stay visible, and no dropdown component is needed.
+- **Also:** The founder video is a placeholder, so a real person's image is not reused.
