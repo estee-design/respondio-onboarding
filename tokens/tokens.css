@@ -15,12 +15,11 @@
   --color-text-disabled: var(--dls-color-text-disabled);
 
   /* Colour: surfaces and lines */
-  --color-canvas: var(--dls-color-bg-gray);
+  --color-canvas: #f9fafb;
   --color-surface: var(--dls-color-bg-neutral);
   --color-surface-sunken: var(--dls-color-bg-gray);
   --color-surface-navigation: var(--dls-color-bg-navigation);
-  /* One step lighter than their info blue, so grey text on it stays readable. */
-  --color-surface-info: var(--dls-color-bg-blue);
+  --color-surface-info: var(--dls-color-bg-info);
   --color-overlay: var(--dls-color-bg-overlay);
   --color-border: var(--dls-color-border-default);
   --color-border-strong: var(--dls-color-border-strong);
@@ -38,8 +37,22 @@
   --color-success-soft: var(--dls-color-bg-success);
   --color-guide: var(--dls-color-bg-tooltip);
   --color-focus: var(--dls-color-border-selected);
-  --color-focus-ring: var(--dls-color-border-focused);
   --color-disabled: var(--dls-color-button-disabled);
+  --color-guide-area: rgb(157 69 217);
+
+  /* Colour: pictures and channel marks */
+  --color-picture-start: rgb(111 102 229);
+  --color-picture-end: rgb(229 226 253);
+  --color-video: rgb(38 48 63);
+  --color-whatsapp: #25d366;
+  --color-instagram: #ff0069;
+  --color-messenger: #0866ff;
+  --color-tiktok: #000000;
+  --color-telegram: #26a5e4;
+  --color-viber: #7360f2;
+  --color-line: #00c300;
+  --color-wechat: #07c160;
+  --color-email: #ea4335;
 
   /* Type */
   --font-family: 'Inter Variable', var(--dls-font-family);
@@ -47,7 +60,7 @@
   --font-size-body: 0.875rem;
   --font-size-input: 0.875rem;
   --font-size-heading: 1rem;
-  --font-size-title: 1.5rem;
+  --font-size-title: 1.25rem;
   --font-weight-regular: var(--dls-font-weight-normal);
   --font-weight-medium: var(--dls-font-weight-medium);
   --font-weight-bold: var(--dls-font-weight-semibold);
@@ -74,11 +87,15 @@
   --size-icon: var(--dls-text-icon-xs);
   --size-guide: 17rem;
   --size-rail: 3rem;
-  --size-folders: 13rem;
-  --size-dialog: 56rem;
-  --size-reading: 40rem;
-  --size-list: 17rem;
-  --size-panel: 16rem;
+  --size-folders: 14rem;
+  --size-column: 57rem;
+  --size-text: 34rem;
+  --size-picture: 17rem;
+  --size-badge: 0.875rem;
+  --size-dialog: 64.75rem;
+  --size-reading: 58rem;
+  --size-list: 19.5rem;
+  --size-panel: 15rem;
   --size-thread: 32rem;
 
   /* Shape and depth */
@@ -88,8 +105,9 @@
   --radius-medium: var(--dls-radius-rectangular-8);
   --radius-large: var(--dls-radius-modal);
   --radius-full: var(--dls-radius-rounded);
-  --shadow-guide: 0 0 16px 1px rgb(0 0 0 / 0.2);
-  --shadow-focus: 0 0 0 3px var(--color-focus-ring);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05), 0 2px 8px rgb(16 24 40 / 0.06);
+  --shadow-guide: var(--shadow-popover);
+  --shadow-focus: var(--shadow-composer-hover);
 
   /* Motion: fades and colour changes only */
   --duration-fast: var(--dls-default-transition-duration);
@@ -97,10 +115,9 @@
   --ease: var(--dls-default-transition-timing-function);
 }
 
-/* Phones: a smaller title, and a chat that fills the screen without scrolling the page. */
+/* Phones: a chat that fills the screen without scrolling the page. */
 @media (max-width: 44rem) {
   :root {
-    --font-size-title: 1.25rem;
     --size-thread: clamp(26.5rem, calc(100dvh - 16rem), 29.5rem);
   }
 }

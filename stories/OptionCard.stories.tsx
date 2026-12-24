@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { OptionCard } from '../components';
+import { ChannelIcon, OptionCard } from '../components';
 import { State, States } from './States';
 import styles from './stories.module.css';
 
@@ -56,8 +56,23 @@ export const Compact: Story = {
       <State name="With initials and time">
         <OptionCard size="compact" title="Aisha Rahman" detail="WhatsApp" initials="AR" meta="10:24" />
       </State>
+      <State name="Hover" look="hover">
+        <OptionCard size="compact" title="Hot Lead" />
+      </State>
       <State name="Selected">
-        <OptionCard size="compact" title="Aisha Rahman" detail="WhatsApp" initials="AR" meta="10:24" selected />
+        <OptionCard size="compact" title="Hot Lead" selected />
+      </State>
+      <State name="Chat with badge and footer, selected">
+        <OptionCard
+          size="compact"
+          title="Aisha Rahman"
+          detail="Hi! Is the rattan lamp available?"
+          initials="AR"
+          badge={<ChannelIcon name="whatsapp" />}
+          meta="10:24 AM"
+          footer="New Lead"
+          selected
+        />
       </State>
     </States>
   ),

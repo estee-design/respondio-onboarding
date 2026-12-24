@@ -1,10 +1,11 @@
-import type { Message } from '../../components';
+import type { ChannelName, Message } from '../../components';
 
 export interface Chat {
   id: string;
   name: string;
   initials: string;
   channel: string;
+  mark: ChannelName;
   time: string;
   messages: Message[];
   suggestedReply: string;
@@ -31,7 +32,8 @@ export const chats: Chat[] = [
     name: 'Aisha Rahman',
     initials: 'AR',
     channel: 'WhatsApp',
-    time: '10:24',
+    mark: 'whatsapp',
+    time: '10:24 AM',
     messages: [
       { id: 'a1', from: 'customer', text: 'Hi! Is the rattan lamp available? I need two before Saturday.', time: '10:24' },
     ],
@@ -43,7 +45,8 @@ export const chats: Chat[] = [
     name: 'Daniel Lee',
     initials: 'DL',
     channel: 'Instagram',
-    time: '09:51',
+    mark: 'instagram',
+    time: '9:51 AM',
     messages: [{ id: 'd1', from: 'customer', text: 'Do you ship to Penang?', time: '09:51' }],
     suggestedReply: 'Hi Daniel! Yes, we ship to Penang. What would you like to order?',
     answer: 'Great, I will pick something tonight.',
@@ -53,7 +56,8 @@ export const chats: Chat[] = [
     name: 'Mei Tan',
     initials: 'MT',
     channel: 'Email',
-    time: '09:12',
+    mark: 'email',
+    time: '9:12 AM',
     messages: [{ id: 'm1', from: 'customer', text: 'Could you send me a quote for 20 chairs?', time: '09:12' }],
     suggestedReply: 'Hi Mei! Of course. Which colour would you like, and where should we deliver them?',
     answer: 'Black, please. Delivery to our cafe in Ipoh.',

@@ -32,6 +32,18 @@
   width: var(--size-guide);
 }
 
+.bottom {
+  top: calc(100% + var(--space-4));
+  left: 0;
+  z-index: 2;
+  width: var(--size-guide);
+}
+
+.end {
+  right: 0;
+  left: auto;
+}
+
 .guide {
   position: relative;
   padding: var(--space-4);
@@ -78,6 +90,16 @@
   font-weight: var(--font-weight-bold);
 }
 
+.bottom .guide::after {
+  top: calc(var(--space-1) * -1);
+  left: var(--space-6);
+}
+
+.end .guide::after {
+  right: var(--space-6);
+  left: auto;
+}
+
 @keyframes appear {
   from {
     opacity: 0;
@@ -103,17 +125,17 @@
 
 /* Phones have no spare room, so the guide sits above the control instead of covering what is there. */
 @media (max-width: 44rem) {
-  .root {
+  .root:not(.over) {
     display: flex;
     flex-direction: column-reverse;
   }
 
-  .live {
+  .live:not(.bottom) {
     position: static;
     width: 100%;
   }
 
-  .guide {
+  .live:not(.bottom) .guide {
     margin-bottom: var(--space-4);
   }
 }

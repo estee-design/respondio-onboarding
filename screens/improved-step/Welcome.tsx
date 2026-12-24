@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Button } from '../../components';
-import { Icon, type IconName } from '../icons';
+import { Button, Icon, type IconName } from '../../components';
 import styles from '../layout.module.css';
 
 const features: { icon: IconName; name: string }[] = [
@@ -8,7 +7,7 @@ const features: { icon: IconName; name: string }[] = [
   { icon: 'broadcast', name: 'Broadcasts' },
   { icon: 'link', name: 'Integrations' },
   { icon: 'workflow', name: 'Workflows' },
-  { icon: 'inbox', name: 'Team Inbox' },
+  { icon: 'people', name: 'Team Inbox' },
   { icon: 'reports', name: 'Reports' },
 ];
 
@@ -38,14 +37,16 @@ export function Welcome({ onOpenSandbox, onClose }: { onOpenSandbox: () => void;
           Welcome to Respond.io! <span aria-hidden="true">🎉</span>
         </h1>
         <Button variant="quiet" aria-label="Close" onClick={onClose}>
-          <Icon name="close" />
+          <span className={styles.ink}>
+            <Icon name="close" />
+          </span>
         </Button>
       </header>
       <div className={styles.welcomeBody}>
         <div className={styles.section}>
           <div className={styles.intro}>
             <h2 className={styles.title}>Enjoy 7 days of full access to the Growth plan!</h2>
-            <p className={styles.lead}>Start by answering a practice customer. No channel needed yet.</p>
+            <p className={styles.lead}>See how Respond.io helps your team grow.</p>
           </div>
           <h3 className={styles.heading}>Try these features:</h3>
           <ul className={styles.features}>
@@ -59,14 +60,14 @@ export function Welcome({ onOpenSandbox, onClose }: { onOpenSandbox: () => void;
             ))}
           </ul>
         </div>
-        <div className={styles.video}>
+        <div className={styles.video} aria-hidden="true">
           <span className={styles.play}>
             <Icon name="play" />
           </span>
-          <p className={styles.hint}>Welcome video. It does not play in this prototype.</p>
         </div>
       </div>
       <footer className={styles.welcomeActions}>
+        <p className={styles.welcomeNote}>New here? Answer a practice customer first. No channel needed.</p>
         <Button onClick={onClose}>Explore now</Button>
         <Button variant="primary" onClick={onOpenSandbox}>
           Open the sandbox

@@ -134,4 +134,8 @@
   --dls-spacing-52: 52px;
   --dls-spacing-56: 56px;
   --dls-spacing-64: 64px;
+
+  /* Shadows */
+  --shadow-composer-hover: 0 4px 11.3px rgba(0, 0, 0, 0.15);
+  --shadow-popover: 0 0 16px 1px rgba(0, 0, 0, 0.2);
 }

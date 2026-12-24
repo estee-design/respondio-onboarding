@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Conversation, type ConversationProps } from '../components';
+import { ChannelIcon, Conversation, type ConversationProps } from '../components';
+import styles from './stories.module.css';
 
 /** Keeps the messages, as a real screen would, so replies appear when they are sent. */
 function LiveConversation(args: ConversationProps) {
@@ -27,6 +28,7 @@ const meta = {
   args: {
     contactName: 'Aisha Rahman',
     channel: 'WhatsApp',
+    channelIcon: <ChannelIcon name="whatsapp" />,
     note: 'Practice chat',
     suggestedReply: 'Hi Aisha! Yes, we have two left. Shall I reserve them for you?',
     messages: [
@@ -34,8 +36,12 @@ const meta = {
       { id: '2', from: 'customer', text: 'I need two before Saturday.', time: '10:24' },
     ],
   },
-  argTypes: { guide: { control: false }, messages: { control: false } },
-  render: (args) => <LiveConversation {...args} />,
+  argTypes: { channelIcon: { control: false }, controls: { control: false }, guide: { control: false }, messages: { control: false } },
+  render: (args) => (
+    <div className={styles.frame}>
+      <LiveConversation {...args} />
+    </div>
+  ),
 } satisfies Meta<typeof Conversation>;
 
 export default meta;
@@ -65,6 +71,15 @@ export const CustomerTyping: Story = {
     typing: true,
     suggestedReply: undefined,
     messages: [...meta.args.messages, { id: '3', from: 'team', text: 'Yes, we have two left.', time: 'Now' }],
+  },
+};
+
+/** Events in the chat, such as a new stage or assignee. */
+export const WithEvents: Story = {
+  name: 'With events',
+  args: {
+    suggestedReply: undefined,
+    messages: [...meta.args.messages, { id: '3', from: 'system', text: 'Lifecycle Stage Hot Lead added', time: 'Now' }],
   },
 };
 

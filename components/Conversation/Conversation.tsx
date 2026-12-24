@@ -1,11 +1,13 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Button } from '../Button/Button';
 import { CoachMark, type CoachMarkProps } from '../CoachMark/CoachMark';
+import { Icon } from '../Icon/Icon';
 import styles from './Conversation.module.css';
 
 export interface Message {
   id: string;
-  from: 'customer' | 'team';
+  /** `system` is for events in the chat, such as a new assignee. */
+  from: 'customer' | 'team' | 'system';
   text: string;
   time: string;
 }
@@ -16,6 +18,10 @@ export interface ConversationProps {
   channel: string;
   /** A note under the name, for example to say that this is a practice chat. */
   note?: string;
+  /** The mark of the channel, shown on the customer's circle and in the reply box. */
+  channelIcon?: ReactNode;
+  /** Controls for this chat, shown at the right of the header. */
+  controls?: ReactNode;
   messages: Message[];
   /** Shows that the customer is writing. */
   typing?: boolean;
@@ -32,6 +38,8 @@ export function Conversation({
   contactName,
   channel,
   note,
+  channelIcon,
+  controls,
   messages,
   typing = false,
   suggestedReply,
@@ -47,6 +55,13 @@ export function Conversation({
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [messages.length, typing]);
+
+  const avatar = (
+    <span className={styles.avatar} aria-hidden="true">
+      {contactName.charAt(0)}
+      {channelIcon && <span className={styles.badge}>{channelIcon}</span>}
+    </span>
+  );
 
   const send = (event?: FormEvent) => {
     event?.preventDefault();
@@ -66,10 +81,8 @@ export function Conversation({
   return (
     <section className={styles.conversation} aria-labelledby={`${id}-name`}>
       <header className={styles.header}>
-        <span className={styles.avatar} aria-hidden="true">
-          {contactName.charAt(0)}
-        </span>
-        <div>
+        {avatar}
+        <div className={styles.who}>
           <h2 id={`${id}-name`} className={styles.name}>
             {contactName}
           </h2>
@@ -78,58 +91,80 @@ export function Conversation({
             {note && `. ${note}`}
           </p>
         </div>
+        {controls && <div className={styles.controls}>{controls}</div>}
       </header>
 
       <div ref={log} className={styles.log} role="log" aria-label={`Messages with ${contactName}`} tabIndex={0}>
         {messages.length === 0 && !typing && <p className={styles.empty}>No messages yet</p>}
-        {messages.map((message) => (
-          <div key={message.id} className={`${styles.message} ${styles[message.from]}`}>
-            <p className={styles.bubble}>
-              <span className={styles.sender}>{message.from === 'team' ? 'You: ' : `${contactName}: `}</span>
+        {messages.length > 0 && <p className={styles.day}>Today</p>}
+        {messages.map((message) =>
+          message.from === 'system' ? (
+            <p key={message.id} className={styles.system}>
               {message.text}
             </p>
-            <span className={styles.time}>{message.time}</span>
-          </div>
-        ))}
+          ) : (
+            <div key={message.id} className={`${styles.message} ${styles[message.from]}`}>
+              {message.from === 'customer' && avatar}
+              <p className={styles.bubble} title={message.time}>
+                <span className={styles.sender}>{message.from === 'team' ? 'You: ' : `${contactName}: `}</span>
+                {message.text}
+                <span className={styles.sender}> ({message.time})</span>
+              </p>
+              {message.from === 'team' && (
+                <span className={styles.avatar} aria-hidden="true">
+                  Y
+                </span>
+              )}
+            </div>
+          ),
+        )}
         {typing && <p className={styles.typing}>{contactName} is typing…</p>}
       </div>
 
-      <CoachMark open={false} title="" {...guide}>
-        <form className={styles.composer} onSubmit={send}>
-          <label htmlFor={`${id}-reply`} className={styles.sender}>
-            Reply to {contactName}
-          </label>
-          <textarea
-            id={`${id}-reply`}
-            ref={box}
-            rows={2}
-            className={styles.box}
-            placeholder={disabled ? 'Connect a channel to reply' : 'Write a reply'}
-            value={draft}
-            disabled={disabled}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={onKeyDown}
-          />
-          <div className={styles.actions}>
-            {suggestedReply && !draft && !disabled && (
-              <Button
-                variant="quiet"
-                onClick={() => {
-                  setDraft(suggestedReply);
-                  box.current?.focus();
-                }}
-              >
-                Use a suggested reply
-              </Button>
-            )}
-            <span className={styles.send}>
+      <div className={styles.reply}>
+        <CoachMark open={false} title="" {...guide}>
+          <form className={styles.composer} onSubmit={send}>
+            <label htmlFor={`${id}-reply`} className={styles.sender}>
+              Reply to {contactName}
+            </label>
+            <div className={styles.bar}>
+              <span className={styles.via}>
+                {channelIcon && <span className={styles.mark}>{channelIcon}</span>}
+                {channel}
+              </span>
+              {suggestedReply && !draft && !disabled && (
+                <Button
+                  variant="quiet"
+                  onClick={() => {
+                    setDraft(suggestedReply);
+                    box.current?.focus();
+                  }}
+                >
+                  <Icon name="sparkle" small />
+                  Use a suggested reply
+                </Button>
+              )}
+            </div>
+            <textarea
+              id={`${id}-reply`}
+              ref={box}
+              rows={2}
+              className={styles.box}
+              placeholder={disabled ? 'Connect a channel to reply' : 'Write a reply'}
+              value={draft}
+              disabled={disabled}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={onKeyDown}
+            />
+            <div className={styles.send}>
               <Button variant="primary" type="submit" disabled={disabled || !draft.trim()}>
                 Send
+                <Icon name="send" small />
               </Button>
-            </span>
-          </div>
-        </form>
-      </CoachMark>
+            </div>
+          </form>
+        </CoachMark>
+      </div>
     </section>
   );
 }

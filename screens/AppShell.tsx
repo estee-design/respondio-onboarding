@@ -1,41 +1,57 @@
 import type { ReactNode } from 'react';
-import { Icon, type IconName } from './icons';
+import { Icon, type IconName } from '../components';
 import styles from './layout.module.css';
 
-export type Area = 'guide' | 'inbox' | 'settings';
+export type Area = 'guide' | 'inbox';
 
-const areas: { icon: IconName; area?: Area; name?: string; href?: string }[] = [
-  { icon: 'guide', area: 'guide', name: 'Onboarding guide', href: '#guide' },
-  { icon: 'dashboard' },
-  { icon: 'inbox', area: 'inbox', name: 'Inbox', href: '#sandbox' },
-  { icon: 'contacts' },
-  { icon: 'agent' },
-  { icon: 'broadcast' },
-  { icon: 'workflow' },
-  { icon: 'reports' },
-  { icon: 'settings', area: 'settings' },
+const areas: { area: Area; icon: IconName; name: string; href: string }[] = [
+  { area: 'guide', icon: 'guide', name: 'Onboarding guide', href: '#guide' },
+  { area: 'inbox', icon: 'inbox', name: 'Inbox', href: '#sandbox' },
 ];
 
-/** The frame of the real product. Only the guide and the Inbox open in this prototype. */
-export function AppShell({ current, children }: { current: Area; children: ReactNode }) {
+/** Parts of the real product that this prototype shows but does not build. They cannot be pressed or focused. */
+export const ShowOnly = ({ children, className }: { children: ReactNode; className?: string }) => (
+  <div className={className ?? styles.showOnly} inert aria-hidden="true">
+    {children}
+  </div>
+);
+
+export interface AppShellProps {
+  /** Leave out on screens that belong to neither area. */
+  current?: Area;
+  /** A bar above the screen. */
+  banner?: ReactNode;
+  /** How many of the guide's steps are done. */
+  done: number;
+  children: ReactNode;
+}
+
+/** The frame of the real product, with only the areas that open in this prototype. */
+export function AppShell({ current, banner, done, children }: AppShellProps) {
   return (
     <div className={styles.app}>
       <nav className={styles.rail} aria-label="Product areas">
-        {areas.map(({ icon, area, name, href }) => {
+        {areas.map(({ area, icon, name, href }) => {
           const active = area === current;
-          const look = `${styles.area} ${active ? styles.activeArea : ''}`;
-          return href ? (
-            <a key={icon} href={href} className={look} aria-label={name} title={name} aria-current={active ? 'page' : undefined}>
+          return (
+            <a
+              key={area}
+              href={href}
+              className={`${styles.area} ${area === 'guide' ? styles.guideArea : ''} ${active ? styles.activeArea : ''}`}
+              aria-label={name}
+              title={name}
+              aria-current={active ? 'page' : undefined}
+            >
               <Icon name={icon} />
+              {area === 'guide' && <progress className={styles.miniProgress} value={done} max={4} aria-hidden="true" />}
             </a>
-          ) : (
-            <span key={icon} className={look} aria-hidden="true">
-              <Icon name={icon} />
-            </span>
           );
         })}
       </nav>
-      <div className={styles.content}>{children}</div>
+      <div className={styles.content}>
+        {banner}
+        {children}
+      </div>
     </div>
   );
 }

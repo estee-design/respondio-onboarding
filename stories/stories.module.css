@@ -22,6 +22,11 @@
   font-size: var(--font-size-small);
 }
 
+/* Conversation fills its place, so stories give it an edge. */
+.frame {
+  border: var(--border-width) solid var(--color-border);
+}
+
 .list {
   display: grid;
   gap: var(--space-3);
@@ -42,6 +47,11 @@
 .roomAbove {
   max-width: var(--size-guide);
   padding-top: calc(var(--space-12) * 3);
+}
+
+.roomBelow {
+  max-width: var(--size-guide);
+  padding-bottom: calc(var(--space-12) * 3);
 }
 
 .roomLeft {

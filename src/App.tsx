@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AppShell } from '../screens/AppShell';
+import { ChannelPage } from '../screens/ChannelPage';
 import { Guide } from '../screens/improved-step/Guide';
 import { Sandbox } from '../screens/improved-step/Sandbox';
 import { Setup } from '../screens/improved-step/Setup';
@@ -18,6 +19,8 @@ const readScreen = (): Screen => {
 export function App() {
   const [screen, setScreen] = useState<Screen>(readScreen);
   const [practised, setPractised] = useState(false);
+  const [connected, setConnected] = useState(false);
+  const guideDone = Number(practised) + Number(connected);
 
   useEffect(() => {
     const onChange = () => {
@@ -38,22 +41,42 @@ export function App() {
   };
 
   if (screen === 'sandbox') {
-    return <Sandbox onConnect={go('setup')} onLeave={go('guide')} onFinish={() => setPractised(true)} />;
+    return (
+      <Sandbox
+        guideDone={guideDone}
+        onConnect={go('setup')}
+        onLeave={go('guide')}
+        onFinish={() => setPractised(true)}
+      />
+    );
   }
   if (screen === 'setup' || screen === 'connect') {
     return (
-      <AppShell current="settings">
-        {screen === 'setup' ? (
-          <Setup onBack={go('sandbox')} onConnect={go('connect')} />
-        ) : (
-          <ConnectWhatsApp onBack={go('setup')} onDone={go('sandbox')} />
-        )}
+      <AppShell done={guideDone}>
+        <ChannelPage>
+          {screen === 'setup' ? (
+            <Setup onBack={go('sandbox')} onConnect={go('connect')} />
+          ) : (
+            <ConnectWhatsApp
+              onBack={go('setup')}
+              onDone={() => {
+                setConnected(true);
+                go('sandbox')();
+              }}
+            />
+          )}
+        </ChannelPage>
       </AppShell>
     );
   }
   return (
     <>
-      <Guide practised={practised} onOpenSandbox={go('sandbox')} onConnect={go('setup')} />
+      <Guide
+        practised={practised}
+        connected={connected}
+        onOpenSandbox={go('sandbox')}
+        onConnect={go('setup')}
+      />
       {screen === 'welcome' && <Welcome onOpenSandbox={go('sandbox')} onClose={go('guide')} />}
     </>
   );

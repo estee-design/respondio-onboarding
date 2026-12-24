@@ -1,16 +1,4 @@
 /* Shared page layout for every screen: where things sit. How they look belongs to the components. */
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  /* Same height with or without a button. */
-  min-height: calc(var(--size-control) + var(--space-2) * 2 + var(--border-width));
-  padding: var(--space-2) var(--space-3);
-  border-bottom: var(--border-width) solid var(--color-border);
-  background: var(--color-surface);
-}
-
 .brand {
   margin: 0;
   font-size: var(--font-size-heading);
@@ -20,10 +8,7 @@
 
 .page {
   display: grid;
-  gap: var(--space-8);
-  max-width: var(--size-reading);
-  margin: 0 auto;
-  padding: var(--space-12) var(--space-6);
+  gap: var(--space-6);
 }
 
 .intro {
@@ -80,14 +65,6 @@
   gap: var(--space-4);
 }
 
-.group {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border-radius: var(--radius-medium);
-  background: var(--color-surface);
-}
-
 .heading {
   margin: 0;
   font-size: var(--font-size-body);
@@ -101,13 +78,42 @@
   gap: var(--space-3);
 }
 
-.icon {
-  display: block;
-  width: var(--space-5);
-  height: var(--space-5);
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: 0;
 }
 
-/* The frame of the real product: areas on the left, the screen beside it. */
+/* A blue box for what people need to know or prepare. */
+.callout {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-info);
+}
+
+.back {
+  display: flex;
+}
+
+.ink {
+  color: var(--color-text);
+}
+
+.accent {
+  color: var(--color-action);
+}
+
+.showOnly {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The frame of the real product: areas on the left, a practice bar on top, the screen below. */
 .app {
   display: grid;
   grid-template-columns: var(--size-rail) minmax(0, 1fr);
@@ -117,24 +123,24 @@
 .rail {
   position: sticky;
   top: 0;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-2);
   height: 100dvh;
-  padding: var(--space-4) 0;
+  padding: var(--space-3) 0;
+  overflow: hidden;
   border-right: var(--border-width) solid var(--color-border);
   background: var(--color-surface-navigation);
 }
 
 .area {
   display: grid;
-  place-items: center;
-  height: var(--size-control);
-  border-left: var(--border-width-strong) solid transparent;
-  color: var(--color-text-muted);
-}
-
-a.area {
+  flex: none;
+  place-content: center;
+  gap: var(--space-1);
+  min-height: calc(var(--space-8) + var(--space-1));
+  border-left: var(--space-1) solid transparent;
+  padding-right: var(--space-1);
   color: var(--color-text);
 }
 
@@ -143,14 +149,208 @@ a.area:hover {
 }
 
 .area.activeArea {
-  border-left-color: var(--color-action);
+  border-left-color: currentColor;
   color: var(--color-action);
 }
 
-.banner {
-  padding: var(--space-3) var(--space-6);
+.area.guideArea {
+  color: var(--color-guide-area);
+}
+
+.miniProgress {
+  width: var(--space-5);
+  height: var(--space-1);
+}
+
+.miniProgress,
+.progress progress {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  appearance: none;
+}
+
+.miniProgress::-webkit-progress-bar,
+.progress progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.miniProgress::-webkit-progress-value,
+.progress progress::-webkit-progress-value {
+  background: var(--color-guide-area);
+}
+
+.miniProgress::-moz-progress-bar,
+.progress progress::-moz-progress-bar {
+  background: var(--color-guide-area);
+}
+
+.content {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.content:has(> .practiceBar) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.practiceBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--space-12) + var(--space-2));
+  padding: var(--space-2) var(--space-3);
   background: var(--color-surface-info);
+}
+
+/* Onboarding guide */
+.guidePage {
+  display: grid;
+  grid-template-columns: minmax(0, var(--size-column)) auto;
+  align-content: start;
+  justify-content: center;
+  gap: var(--space-4) var(--space-12);
+  padding: var(--space-12) var(--space-6);
+}
+
+.guideTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.progress progress {
+  width: calc(var(--space-12) * 3);
+  height: var(--space-1);
+}
+
+.resources {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  width: var(--size-folders);
+}
+
+.resources ul {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+}
+
+.resources li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font-weight: var(--font-weight-medium);
+  list-style: none;
+}
+
+.resources a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.resources a:hover {
+  text-decoration: underline;
+}
+
+.scene,
+.orbit {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-large);
+  background: linear-gradient(160deg, var(--color-picture-start), var(--color-picture-end));
+}
+
+.scene {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.scene p {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+.scene p:nth-child(2) {
+  justify-self: end;
+  background: var(--color-action-hover);
+  color: var(--color-text-on-action);
+}
+
+.orbitCentre,
+.orbitItem {
+  position: absolute;
+  inset: 0;
+  width: 12%;
+  height: 12%;
+  margin: auto;
+}
+
+.orbitCentre {
+  display: grid;
+  place-items: center;
+  width: 17%;
+  height: 17%;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-action);
+}
+
+.orbitItem {
+  translate: calc(cos(var(--turn)) * 255%) calc(sin(var(--turn)) * 255%);
+}
+
+.orbitItem:nth-child(2) {
+  --turn: -70deg;
+}
+
+.orbitItem:nth-child(3) {
+  --turn: -30deg;
+}
+
+.orbitItem:nth-child(4) {
+  --turn: 10deg;
+}
+
+.orbitItem:nth-child(5) {
+  --turn: 50deg;
+}
+
+.orbitItem:nth-child(6) {
+  --turn: 90deg;
+}
+
+.orbitItem:nth-child(7) {
+  --turn: 130deg;
+}
+
+.orbitItem:nth-child(8) {
+  --turn: 170deg;
+}
+
+.orbitItem:nth-child(9) {
+  --turn: 210deg;
+}
+
+.orbitItem:nth-child(10) {
+  --turn: 250deg;
 }
 
 /* Welcome pop-up */
@@ -174,7 +374,7 @@ a.area:hover {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-2) var(--space-3);
 }
 
 .welcomeBar {
@@ -183,21 +383,31 @@ a.area:hover {
 }
 
 .welcomeActions {
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  padding: var(--space-3) var(--space-4);
+}
+
+.welcomeNote {
+  flex: 1;
+  margin: 0;
+  padding-left: var(--space-4);
 }
 
 .welcomeBody {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: var(--space-6);
-  padding: var(--space-5) var(--space-5) var(--space-2);
+  grid-template-columns: minmax(0, 9fr) minmax(0, 20fr);
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-4) var(--space-3) var(--space-8);
+}
+
+.welcomeBody .section {
+  align-content: start;
+  padding-top: var(--space-3);
 }
 
 .features {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
 }
@@ -219,57 +429,87 @@ a.area:hover {
 .video {
   display: grid;
   place-content: center;
-  justify-items: center;
-  gap: var(--space-3);
   aspect-ratio: 16 / 9;
-  padding: var(--space-4);
-  border-radius: var(--radius-large);
-  background: var(--color-surface-info);
-  text-align: center;
+  border-radius: var(--radius-medium);
+  background: var(--color-video);
 }
 
 .play {
-  padding: var(--space-4) var(--space-6);
-  border-radius: var(--radius-medium);
+  padding: var(--space-8) calc(var(--space-12) + var(--space-1));
+  border-radius: var(--radius-small);
   background: var(--color-action);
   color: var(--color-text-on-action);
 }
 
-/* Sandbox: the real Inbox, from left to right. */
-.sandbox,
-.workspace {
+/* Connecting a channel */
+.channelPage {
   display: grid;
+  grid-template-columns: var(--size-folders) minmax(0, 1fr);
+  background: var(--color-surface);
 }
 
-.sandbox {
-  min-height: 100dvh;
+.channelInfo {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-6);
+  border-right: var(--border-width) solid var(--color-border);
 }
 
-.workspace {
-  grid-template-rows: auto minmax(0, 1fr);
+.channelMark {
+  width: 80%;
 }
 
-.status {
+.channelName,
+.channelMore {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.channelMore {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-medium);
+}
+
+.channelSteps {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  max-width: var(--size-reading);
+  padding: var(--space-4) var(--space-12) var(--space-12);
+}
+
+.channelSteps .page {
+  /* Lines up with the word "Back". */
+  padding: 0;
+}
+
+.help {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
-  padding: var(--space-3) var(--space-5);
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-medium);
   background: var(--color-surface-info);
 }
 
-.steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
+/* Practice Inbox: the real Inbox, from left to right. */
+.practiceText {
+  flex: 1;
+  min-width: 0;
+  padding-left: var(--space-2);
+}
+
+.practiceNote {
   margin: 0;
-  padding: 0;
 }
 
 .inbox {
   display: grid;
-  grid-template-columns: var(--size-folders) var(--size-list) minmax(0, 1fr) var(--size-panel);
+  grid-template-columns: var(--size-folders) var(--size-list) minmax(0, 1fr) var(--size-rail);
   background: var(--color-surface);
 }
 
@@ -277,88 +517,287 @@ a.area:hover {
   outline: none;
 }
 
-.status .title {
-  font-size: var(--font-size-heading);
-}
-
-.status .intro {
-  flex: 1;
-  min-width: var(--size-folders);
-}
-
 .folders,
 .chats {
-  align-content: start;
-  padding: var(--space-4);
   border-right: var(--border-width) solid var(--color-border);
 }
 
-.folders {
+.columnTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(var(--space-12) + var(--space-1));
+  padding: 0 var(--space-4);
+}
+
+.folderList {
   display: grid;
+  padding: 0 var(--space-2);
+}
+
+.folder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: calc(var(--space-8) + var(--space-1));
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+button.folder {
+  cursor: pointer;
+}
+
+button.folder:hover {
+  background: var(--color-neutral-hover);
+  color: var(--color-text);
+}
+
+button.folder[aria-pressed='true'] {
+  background: var(--color-action-soft);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.emoji {
+  width: var(--space-5);
+  text-align: center;
+}
+
+.count {
+  margin-left: auto;
+}
+
+.folderHeading {
+  margin: var(--space-3) 0 var(--space-1);
+  padding: 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+}
+
+.emptyFolder .hint {
+  padding: 0 var(--space-4);
+}
+
+.chats .columnTop {
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.tab {
+  align-self: stretch;
+  display: grid;
+  align-items: center;
+  margin: 0;
+  padding: 0 var(--space-2);
+  border-bottom: var(--space-1) solid var(--color-action);
+  color: var(--color-text-action);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.chatTools {
+  display: flex;
+  flex: 1;
+  align-items: center;
   gap: var(--space-4);
 }
 
-.counts {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
+.otherTab {
+  flex: 1;
+  padding-left: var(--space-3);
   color: var(--color-text-muted);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
 }
 
-.counts li {
+.filters {
   display: flex;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4) var(--space-2);
 }
 
-.counts li span:last-child {
-  margin-left: auto;
+.toggle {
+  width: var(--space-6);
+  height: var(--space-4);
+  margin-left: var(--space-2);
+  border: var(--border-width-strong) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle at 25% 50%, var(--color-surface) 25%, var(--color-border-strong) 30%);
+}
+
+.chatList {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+}
+
+.nothing {
+  margin: var(--space-4) 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.chip {
+  white-space: nowrap;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 /* Long chats scroll inside the Conversation, so the reply box stays in view. */
 .thread {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   min-height: var(--size-thread);
   contain: size;
 }
 
-.panel {
+.threadEnd {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--space-4) var(--space-3);
+}
+
+.threadEnd span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.threadEnd .ai {
+  color: var(--color-guide-area);
+}
+
+.push {
+  flex: 1;
+}
+
+.chatActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sideTools {
   display: grid;
   align-content: start;
-  gap: var(--space-4);
-  padding: var(--space-3);
+  justify-items: center;
+  gap: var(--space-3);
+  padding-top: calc(var(--space-12) + var(--space-5));
   border-left: var(--border-width) solid var(--color-border);
 }
 
-/* Phone only: the wider layouts show every part of the Inbox at once. */
+.sideTools span {
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+}
+
+.menuRoot {
+  position: relative;
+  background: var(--color-surface);
+}
+
+/* Read aloud by screen readers before the current choice. */
+.menuName {
+  position: absolute;
+  width: var(--border-width);
+  height: var(--border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 3;
+  display: grid;
+  width: var(--size-panel);
+  padding: var(--space-2);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+
+.menuEnd {
+  right: 0;
+  left: auto;
+}
+
+/* Phone only: wider screens show the list and the chat together. */
 .tabs {
   display: none;
 }
 
+@media (max-width: 88rem) {
+  .chatActions {
+    display: none;
+  }
+}
+
 @media (max-width: 80rem) {
   .inbox {
-    grid-template-columns: var(--size-list) minmax(0, 1fr) var(--size-panel);
+    grid-template-columns: var(--size-list) minmax(0, 1fr) var(--size-rail);
   }
 
   .folders {
     display: none;
   }
+
+  .guidePage {
+    grid-template-columns: minmax(0, var(--size-column));
+  }
+
+  .resources {
+    grid-row: auto;
+    grid-column: 1;
+  }
 }
 
 @media (max-width: 64rem) {
   .inbox {
-    grid-template-rows: minmax(var(--size-thread), 1fr) auto;
-    grid-template-columns: var(--size-list) minmax(0, 1fr);
+    grid-template-columns: var(--size-panel) minmax(0, 1fr);
   }
 
-  .chats {
-    grid-row: 1 / -1;
+  .sideTools {
+    display: none;
   }
 
-  .panel {
-    grid-column: 2;
-    border-top: var(--border-width) solid var(--color-border);
-    border-left: 0;
+  .practiceBar {
+    flex-wrap: wrap;
+  }
+
+  .practiceText {
+    flex-basis: calc(100% - var(--size-folders));
+  }
+
+  .practiceBar .steps {
+    order: 1;
+    width: 100%;
+    padding-left: var(--space-2);
+  }
+
+  .channelSteps {
+    padding: var(--space-4) var(--space-6) var(--space-8);
+  }
+}
+
+@media (max-width: 56rem) {
+  .channelPage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .channelInfo {
+    display: none;
   }
 }
 
@@ -367,15 +806,31 @@ a.area:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rail {
+  .rail,
+  .threadEnd {
     display: none;
   }
 
-  .bar,
-  .banner,
-  .status {
-    padding-right: var(--space-4);
-    padding-left: var(--space-4);
+  .practiceBar {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .practiceText {
+    flex-basis: 0;
+    padding-left: 0;
+  }
+
+  .practiceBar .steps {
+    padding-left: 0;
+  }
+
+  /* The chat header already says this is a practice chat. */
+  .practiceNote {
+    display: none;
+  }
+
+  .guidePage {
+    padding: var(--space-6) var(--space-4);
   }
 
   .welcomeBody {
@@ -383,23 +838,29 @@ a.area:hover {
     padding: var(--space-4);
   }
 
-  .welcomeActions {
-    display: grid;
-    justify-content: stretch;
-    padding: var(--space-3) var(--space-4) var(--space-4);
-  }
-
   /* The video would push the actions off the screen. */
   .video {
     display: none;
   }
 
-  .page {
-    padding: var(--space-8) var(--space-4);
+  .welcomeActions {
+    display: grid;
+  }
+
+  .welcomeNote {
+    padding: 0;
+  }
+
+  .channelSteps {
+    padding: var(--space-4) var(--space-4) var(--space-8);
+  }
+
+  /* One view at a time with tabs in thumb reach, like a chat app. */
+  .content:has(> .practiceBar) {
+    grid-template-rows: auto 1fr auto;
   }
 
   .inbox {
-    grid-template-rows: minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -407,53 +868,17 @@ a.area:hover {
     border-right: 0;
   }
 
-  .panel {
-    grid-column: 1;
-    padding: var(--space-4);
-    border-top: 0;
-  }
-
-  /* One view at a time with tabs in thumb reach, like a chat app. */
-  .sandbox {
-    display: grid;
-    grid-template-rows: 1fr auto;
-  }
-
-  .status .intro {
-    min-width: 0;
-  }
-
-  .status .steps {
-    order: 1;
-    width: 100%;
-  }
-
-  .steps {
-    gap: var(--space-2) var(--space-4);
-  }
-
   .inbox:not([data-view='chats']) .chats,
-  .inbox:not([data-view='chat']) .thread,
-  .inbox:not([data-view='details']) .panel {
-    display: none;
-  }
-
-  .next {
-    display: grid;
-    grid-column: 1 / -1;
-  }
-
-  /* The chat header already says this is a practice chat. */
-  .practice {
+  .inbox:not([data-view='chat']) .thread {
     display: none;
   }
 
   .tabs {
     position: sticky;
-    z-index: 2;
+    z-index: 4;
     bottom: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-2);
     padding: var(--space-2) var(--space-4) max(var(--space-2), env(safe-area-inset-bottom));
     border-top: var(--border-width) solid var(--color-border);

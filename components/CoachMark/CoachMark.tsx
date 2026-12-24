@@ -13,8 +13,11 @@ export interface CoachMarkProps {
   /** Position in the guide, for example 1 of 3. */
   step?: number;
   total?: number;
-  /** Side of the control the guide sits on. It always moves above the control on narrow screens. */
-  placement?: 'top' | 'left';
+  /**
+   * Side of the control the guide sits on. `bottom-end` lines up with its right edge.
+   * On narrow screens `left` moves above the control.
+   */
+  placement?: 'top' | 'left' | 'bottom' | 'bottom-end';
 }
 
 export function CoachMark({ children, open, title, text, step, total, placement = 'top' }: CoachMarkProps) {
@@ -27,12 +30,15 @@ export function CoachMark({ children, open, title, text, step, total, placement 
     root.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
   }, [open]);
 
+  const below = placement.startsWith('bottom');
+  const side = below ? `${styles.bottom} ${placement === 'bottom-end' ? styles.end : ''}` : styles[placement];
+
   return (
-    <div ref={root} className={`${styles.root} ${open ? styles.open : ''}`}>
+    <div ref={root} className={`${styles.root} ${open ? styles.open : ''} ${below ? styles.over : ''}`}>
       <div role="group" aria-describedby={open ? id : undefined} className={styles.target}>
         {children}
       </div>
-      <div className={`${styles.live} ${styles[placement]}`} aria-live="polite">
+      <div className={`${styles.live} ${side}`} aria-live="polite">
         {open && (
           <div id={id} className={styles.guide}>
             {step && total && (

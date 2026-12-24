@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, ChecklistItem, OptionCard } from '../../components';
+import { Button, ChecklistItem, Icon, OptionCard } from '../../components';
 import styles from '../layout.module.css';
 
 type Step = 1 | 2 | 3 | 'finished';
@@ -88,14 +88,14 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
 
   return (
     <>
-      <header className={styles.bar}>
-        <p className={styles.brand}>Connect a channel</p>
-        {!finished && (
+      {!finished && (
+        <div className={styles.back}>
           <Button variant="quiet" onClick={onBack}>
+            <Icon name="back" small />
             Back
           </Button>
-        )}
-      </header>
+        </div>
+      )}
       <main className={styles.page}>
         <div className={styles.intro}>
           <h1 ref={titleRef} className={styles.title} tabIndex={-1}>
@@ -164,11 +164,13 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
             <h2 ref={stepHeadingRef} className={styles.heading} tabIndex={-1}>
               Step 2 of 3: Get details ready
             </h2>
-            <ul className={styles.needs}>
-              {needs.map((need) => (
-                <li key={need}>{need}</li>
-              ))}
-            </ul>
+            <div className={styles.callout}>
+              <ul className={styles.needs}>
+                {needs.map((need) => (
+                  <li key={need}>{need}</li>
+                ))}
+              </ul>
+            </div>
             <p className={styles.text}>Missing something? Copy a message that asks your boss for it.</p>
             <div className={styles.actions}>
               <Button variant="primary" onClick={() => goTo(3)}>

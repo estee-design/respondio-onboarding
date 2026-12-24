@@ -20,7 +20,7 @@ const meta = {
   },
   argTypes: { children: { control: false } },
   decorators: [
-    (Story, { args }) => <div className={args.placement === 'left' ? styles.roomLeft : styles.roomAbove}>{Story()}</div>,
+    (Story, { args }) => <div className={args.placement === 'left' ? styles.roomLeft : args.placement ? styles.roomBelow : styles.roomAbove}>{Story()}</div>,
   ],
 } satisfies Meta<typeof CoachMark>;
 
@@ -34,6 +34,9 @@ export const Above: Story = {};
 
 /** For controls at the right edge. On narrow screens it moves above the control. */
 export const Left: Story = { args: { placement: 'left' } };
+
+/** For controls at the top of the screen. `bottom-end` lines up with the right edge of the control. */
+export const Below: Story = { args: { placement: 'bottom' } };
 
 /** For a single hint that is not part of a series. */
 export const TitleOnly: Story = { name: 'Title only', args: { text: undefined, step: undefined, total: undefined } };

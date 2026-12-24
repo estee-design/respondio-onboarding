@@ -15,6 +15,10 @@ body {
   letter-spacing: var(--letter-spacing-body);
 }
 
+a {
+  color: var(--color-text-action);
+}
+
 button,
 input,
 textarea {

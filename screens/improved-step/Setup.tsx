@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, OptionCard } from '../../components';
+import { Button, Icon, OptionCard } from '../../components';
 import styles from '../layout.module.css';
 
 const needs = [
@@ -53,12 +53,12 @@ export function Setup({ onBack, onConnect }: { onBack: () => void; onConnect: ()
 
   return (
     <>
-      <header className={styles.bar}>
-        <p className={styles.brand}>Connect a channel</p>
+      <div className={styles.back}>
         <Button variant="quiet" onClick={onBack}>
+          <Icon name="back" small />
           Back to the sandbox
         </Button>
-      </header>
+      </div>
       <main className={styles.page}>
         <div className={styles.intro}>
           <h1 className={styles.title} tabIndex={-1}>
@@ -84,14 +84,16 @@ export function Setup({ onBack, onConnect }: { onBack: () => void; onConnect: ()
 
         {who && (
           <section className={styles.section} aria-labelledby="needs-heading">
-            <h2 id="needs-heading" className={styles.heading}>
-              {who === 'team' ? 'What they will need' : 'What you will need'}
-            </h2>
-            <ul className={styles.needs}>
-              {needs.map((need) => (
-                <li key={need}>{need}</li>
-              ))}
-            </ul>
+            <div className={styles.callout}>
+              <h2 id="needs-heading" className={styles.heading}>
+                {who === 'team' ? 'What they will need' : 'What you will need'}
+              </h2>
+              <ul className={styles.needs}>
+                {needs.map((need) => (
+                  <li key={need}>{need}</li>
+                ))}
+              </ul>
+            </div>
             <div className={styles.actions}>
               {who === 'team' ? (
                 <Button variant="primary" onClick={send}>
