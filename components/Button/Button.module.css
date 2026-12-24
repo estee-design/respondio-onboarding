@@ -42,7 +42,8 @@
   background: var(--color-action-soft);
 }
 
-.button:disabled {
+.button:disabled,
+.button[aria-disabled='true'] {
   background: var(--color-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);

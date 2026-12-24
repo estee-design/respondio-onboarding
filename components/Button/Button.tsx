@@ -16,6 +16,7 @@ export function Button({
   loading = false,
   disabled = false,
   type = 'button',
+  onClick,
   ...rest
 }: ButtonProps) {
   return (
@@ -23,8 +24,14 @@ export function Button({
       {...rest}
       type={type}
       className={`${styles.button} ${styles[variant]}`}
-      disabled={disabled || loading}
+      disabled={disabled}
+      // Not `disabled` while loading: that would drop keyboard focus.
+      aria-disabled={loading || undefined}
       aria-busy={loading || undefined}
+      onClick={(event) => {
+        if (loading) event.preventDefault();
+        else onClick?.(event);
+      }}
     >
       {loading && <span className={styles.spinner} aria-hidden="true" />}
       {children}

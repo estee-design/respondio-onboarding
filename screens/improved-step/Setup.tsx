@@ -3,7 +3,7 @@ import { Button, OptionCard } from '../../components';
 import styles from '../layout.module.css';
 
 const needs = [
-  'A phone number that can receive a text or call and is not in use on WhatsApp',
+  'A phone number that is not on WhatsApp, or one that uses the WhatsApp Business app',
   'Admin access to your business in Meta Business Suite, or time to create one',
   'A public business website',
   'Your legal company name and address',

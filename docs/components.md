@@ -68,10 +68,11 @@ These classes only decide where things sit. They already work on desktop and pho
 | `steps` | `ol` | A row of compact `ChecklistItem`s |
 | `section` | `section` | A part of the page with its own heading |
 | `heading` | `h2` | The heading of a section |
+| `text` | `p` | Normal text in a section, including warnings |
 | `options` | `div` with `role="group"` | A stack of `OptionCard`s |
 | `needs` | `ul` | A plain bullet list |
 | `actions` | `div` | A row of `Button`s, with an optional `hint` |
-| `hint` | `p` | Small supporting text or a status message |
+| `hint` | `p` | Small supporting text that people can skip. It can stand alone or sit in `actions` |
 
 The other classes in that file (`sandbox`, `status`, `inbox`, `chats`, `thread`, `panel`, `group`, `tabs`, `next`, `practice`) belong to the three-column Inbox. Do not use them on normal pages.
 
@@ -103,7 +104,7 @@ You only need tokens when changing a component or the shared layout. A new scree
 | --- | --- | --- | --- |
 | `children` | text | required | Start with a verb: "Open the sandbox" |
 | `variant` | `primary`, `secondary`, `quiet` | `secondary` | `primary` is the one main action. `quiet` is for low-priority actions, such as Back |
-| `loading` | boolean | `false` | Shows a spinner and blocks presses. Change the label too: "Connecting" |
+| `loading` | boolean | `false` | Shows a spinner, blocks presses and keeps keyboard focus. Change the label too: "Connecting" |
 | `disabled` | boolean | `false` | Say nearby why it is off, in a `hint` |
 | `type` | `button`, `submit` | `button` | Use `submit` inside a form |
 
@@ -129,7 +130,7 @@ It also accepts normal button attributes, such as `onClick` and `aria-label`.
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `step` | number | required | Its position in the list, starting at 1. A tick replaces it when done |
-| `title` | text | required | Start with a verb |
+| `title` | text | required | Start with a verb. For compact rows, use three words or fewer so the row fits on one line on a laptop |
 | `detail` | text | none | One short sentence. Regular size only |
 | `status` | `todo`, `current`, `done` | `todo` | Only one item is `current` at a time |
 | `size` | `regular`, `compact` | `regular` | `compact` is a one-line progress row |
@@ -248,6 +249,42 @@ It has its own `h2`, buttons and scrolling. One of its buttons is primary, so do
 />
 ```
 
+## Screens with several steps
+
+`ChecklistItem` only holds buttons, so the content of a step goes in a `section` below a compact row. Show one step at a time.
+
+```tsx
+<ol className={styles.steps}>
+  <ChecklistItem size="compact" step={1} title="Choose a number" status="done" />
+  <ChecklistItem size="compact" step={2} title="Get details ready" status="current" />
+</ol>
+<section className={styles.section}>
+  <h2 ref={stepHeading} className={styles.heading} tabIndex={-1}>
+    Step 2 of 2: Get details ready
+  </h2>
+  <p className={styles.text}>What to do in this step.</p>
+  <div className={styles.actions}>
+    <Button variant="primary" onClick={finish}>
+      I have everything
+    </Button>
+    <Button variant="quiet" onClick={goBack}>
+      Back to step 1
+    </Button>
+  </div>
+</section>
+```
+
+- "Back" in the `bar` leaves the screen. "Back to step 1" goes back one step and keeps the answers.
+- When everything is finished, remove both and leave one primary button.
+
+## Warnings
+
+There is no warning component. Until there is one:
+
+- Put the warning in a `text` paragraph next to the choice it is about, never in a `hint`.
+- Start with what to do or not do: "Do not delete anything yet."
+- Turn off the button that would let people carry on, and offer a safe choice.
+
 ## Words
 
 - Write "Respond.io" with a capital R.
@@ -258,7 +295,7 @@ It has its own `h2`, buttons and scrolling. One of its buttons is primary, so do
 ## Behaviour every screen needs
 
 - **Status messages:** put changing text, such as "Copied", in a `p` with `role="status"` that is always on the page. Screen readers miss it if the whole element appears at once.
-- **When the title changes** after a step is finished, move focus to the `h1`.
+- **When the title changes** after a step is finished, move focus to the `h1`. When only the step changes, move focus to that step's `h2`, which needs `tabIndex={-1}`.
 - **Waiting:** show `loading` on the button that was pressed. Clear any timers when the screen closes.
 - **Keyboard:** everything must work with Tab, Enter and Space. The components already do this.
 

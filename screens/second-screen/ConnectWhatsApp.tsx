@@ -3,21 +3,27 @@ import { Button, ChecklistItem, OptionCard } from '../../components';
 import styles from '../layout.module.css';
 
 type Step = 1 | 2 | 3 | 'finished';
-type NumberChoice = 'new' | 'existing';
+type NumberChoice = 'new' | 'app' | 'personal';
 
 const steps = [
-  { step: 1, title: 'Choose a phone number' },
-  { step: 2, title: 'Check you have these ready' },
+  { step: 1, title: 'Choose a number' },
+  { step: 2, title: 'Get details ready' },
   { step: 3, title: 'Log in to Meta' },
 ] as const;
 
-const needs = [
+const newNumberNeeds = [
   'Admin access to the business in Meta Business Suite',
   'A public business website',
   'The legal company name and address',
 ];
 
-const bossMessage = `Hi, I am connecting our WhatsApp to Respond.io. I am missing some of what I need. Can you help me get these?
+const appNumberNeeds = [
+  'Admin access to the business in Meta Business Suite',
+  'This phone number added to the business in Meta Business Suite',
+  'WhatsApp Business app version 2.24.17 or later, already used to chat with customers',
+];
+
+const bossMessage = (needs: string[]) => `Hi, I am connecting our WhatsApp to Respond.io. I am missing some of what I need. Can you help me get these?
 
 ${needs.map((need) => `- ${need}`).join('\n')}
 
@@ -25,8 +31,9 @@ Thank you!`;
 
 const numberStatus: Record<NumberChoice, string> = {
   new: 'You can continue with this number.',
-  existing:
-    'Warning: to use this number here, its current WhatsApp account has to be deleted. Check with your boss first, or choose a number that is not on WhatsApp to continue.',
+  app: 'You can continue and keep using the app. Meta checks how the number has been used before it approves the connection.',
+  personal:
+    'Do not delete anything yet. This number only works here after its personal WhatsApp account is deleted, and its chats can be lost. Ask your boss first, or choose another number to continue.',
 };
 
 export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone: () => void }) {
@@ -64,7 +71,7 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
 
   async function copyMessage() {
     try {
-      await navigator.clipboard.writeText(bossMessage);
+      await navigator.clipboard.writeText(bossMessage(needs));
       setCopyStatus('Message copied. Paste it into a chat or email to your boss.');
     } catch {
       setCopyStatus('Could not copy the message. Send your boss the list above instead.');
@@ -72,6 +79,7 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
   }
 
   const finished = step === 'finished';
+  const needs = choice === 'app' ? appNumberNeeds : newNumberNeeds;
 
   function statusOf(item: number) {
     if (finished || item < step) return 'done';
@@ -82,9 +90,11 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
     <>
       <header className={styles.bar}>
         <p className={styles.brand}>Respond.io</p>
-        <Button variant="quiet" onClick={onBack}>
-          Back
-        </Button>
+        {!finished && (
+          <Button variant="quiet" onClick={onBack}>
+            Back
+          </Button>
+        )}
       </header>
       <main className={styles.page}>
         <div className={styles.intro}>
@@ -113,9 +123,11 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
         {step === 1 && (
           <section className={styles.section}>
             <h2 ref={stepHeadingRef} className={styles.heading} tabIndex={-1}>
-              Step 1 of 3: Choose a phone number
+              Step 1 of 3: Choose a number
             </h2>
-            <p id="number-question" className={styles.hint}>Which number will you use?</p>
+            <p id="number-question" className={styles.text}>
+              Which number will you use?
+            </p>
             <div className={styles.options} role="group" aria-labelledby="number-question">
               <OptionCard
                 title="A number that is not on WhatsApp"
@@ -124,17 +136,23 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
                 onSelect={() => setChoice('new')}
               />
               <OptionCard
-                title="A number that is already on WhatsApp"
-                detail="Its current WhatsApp account has to be deleted first."
-                selected={choice === 'existing'}
-                onSelect={() => setChoice('existing')}
+                title="A number on the WhatsApp Business app"
+                detail="You can keep using the app."
+                selected={choice === 'app'}
+                onSelect={() => setChoice('app')}
+              />
+              <OptionCard
+                title="A number on a personal WhatsApp account"
+                detail="Check with your boss before you use this one."
+                selected={choice === 'personal'}
+                onSelect={() => setChoice('personal')}
               />
             </div>
-            <p className={styles.hint} role="status">
+            <p className={styles.text} role="status">
               {choice ? numberStatus[choice] : 'Choose a number to continue.'}
             </p>
             <div className={styles.actions}>
-              <Button variant="primary" disabled={choice !== 'new'} onClick={() => goTo(2)}>
+              <Button variant="primary" disabled={!choice || choice === 'personal'} onClick={() => goTo(2)}>
                 Continue
               </Button>
             </div>
@@ -144,14 +162,14 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
         {step === 2 && (
           <section className={styles.section}>
             <h2 ref={stepHeadingRef} className={styles.heading} tabIndex={-1}>
-              Step 2 of 3: Check you have these ready
+              Step 2 of 3: Get details ready
             </h2>
             <ul className={styles.needs}>
               {needs.map((need) => (
                 <li key={need}>{need}</li>
               ))}
             </ul>
-            <p className={styles.hint}>Missing something? Copy a message that asks your boss for it.</p>
+            <p className={styles.text}>Missing something? Copy a message that asks your boss for it.</p>
             <div className={styles.actions}>
               <Button variant="primary" onClick={() => goTo(3)}>
                 I have everything
@@ -172,7 +190,7 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
             <h2 ref={stepHeadingRef} className={styles.heading} tabIndex={-1}>
               Step 3 of 3: Log in to Meta
             </h2>
-            <p className={styles.hint}>Meta owns WhatsApp, so you confirm the connection there.</p>
+            <p className={styles.text}>Meta owns WhatsApp, so you confirm the connection there.</p>
             <p className={styles.hint}>
               This is a prototype. Meta will not open, and no real account is connected.
             </p>
@@ -195,7 +213,7 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
             <Button variant="primary" onClick={onDone}>
               Open the Inbox
             </Button>
-            <p className={styles.hint}>This is a prototype. No real account is connected.</p>
+            <p className={styles.hint}>This is a prototype. No real account is connected, so the practice Inbox opens.</p>
           </div>
         )}
       </main>
