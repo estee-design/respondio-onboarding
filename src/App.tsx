@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { Sandbox } from '../screens/improved-step/Sandbox';
 import { Setup } from '../screens/improved-step/Setup';
 import { Start } from '../screens/improved-step/Start';
+import { ConnectWhatsApp } from '../screens/second-screen/ConnectWhatsApp';
 
-type Screen = 'start' | 'sandbox' | 'setup';
+const screens = ['start', 'sandbox', 'setup', 'connect'] as const;
+type Screen = (typeof screens)[number];
 
 const readScreen = (): Screen => {
   const name = window.location.hash.slice(1);
-  return name === 'sandbox' || name === 'setup' ? name : 'start';
+  return screens.find((screen) => screen === name) ?? 'start';
 };
 
 /** The address keeps the current screen, so refresh and Back work. */
@@ -29,6 +31,7 @@ export function App() {
   };
 
   if (screen === 'sandbox') return <Sandbox onConnect={go('setup')} onLeave={go('start')} />;
-  if (screen === 'setup') return <Setup onBack={go('sandbox')} />;
+  if (screen === 'setup') return <Setup onBack={go('sandbox')} onConnect={go('connect')} />;
+  if (screen === 'connect') return <ConnectWhatsApp onBack={go('setup')} onDone={go('sandbox')} />;
   return <Start onOpenSandbox={go('sandbox')} />;
 }

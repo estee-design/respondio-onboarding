@@ -20,7 +20,7 @@ const canShare = () =>
   typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
 
 /** The screen after: the owner decides who does the setup, and sees what it takes before it starts. */
-export function Setup({ onBack }: { onBack: () => void }) {
+export function Setup({ onBack, onConnect }: { onBack: () => void; onConnect: () => void }) {
   const [who, setWho] = useState<'team' | 'me' | null>(null);
   const [copied, setCopied] = useState<'idle' | 'copied' | 'shared' | 'failed'>('idle');
 
@@ -99,14 +99,13 @@ export function Setup({ onBack }: { onBack: () => void }) {
                 </Button>
               ) : (
                 <>
-                  <Button variant="primary" disabled>
+                  <Button variant="primary" onClick={onConnect}>
                     Connect WhatsApp
                   </Button>
                   <Button onClick={send}>{sharing ? 'Send this list to myself' : 'Copy this list'}</Button>
                 </>
               )}
               <p className={styles.hint} role="status">
-                {who === 'me' && copied === 'idle' && 'Connect WhatsApp opens the next screen, which is built in Task 3.'}
                 {who === 'me' && copied === 'copied' && 'Copied. Paste it somewhere you will see it later.'}
                 {copied === 'shared' && 'Shared. You can keep using the sandbox.'}
                 {who === 'team' && copied === 'copied' && 'Paste it into a chat or email to your teammate.'}
