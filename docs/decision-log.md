@@ -315,5 +315,20 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - The pop-up has a new main action, "Open the sandbox", beside "Explore now". An impatient owner can try the product from the first screen.
   - The guide keeps Respond.io's own steps and adds "Answer a practice customer" before "Connect Channels". After practice it is ticked, and connecting a channel becomes the main action.
   - Opening the Inbox without a channel shows practice chats instead of pop-ups asking to connect one.
-- **Where it differs from the real Inbox:** Lifecycle stage and assignee sit in a side panel instead of the header. All options stay visible, and no dropdown component is needed.
+- **Changed later:** Lifecycle stage and assignee were first placed in a side panel. They are now in the chat header. See decision 30.
 - **Also:** The founder video is a placeholder, so a real person's image is not reused.
+
+## 30. Follow the real product closely, and show only what works
+
+- **Date:** 2026-12-24
+- **Updates:** decisions 28 and 29
+- **Strength:** Evidence for the layouts; Judgement on what to leave out
+- **Decision:** The welcome pop-up, guide, Inbox and WhatsApp screens follow the layouts in the recordings and screenshots.
+- **Why:** Reviewers can judge the added step, not a different design.
+- **What was decided:**
+  - The practice customer is the one added step, and it comes first in the guide. The Channel Catalog screen is skipped to save a step.
+  - Lifecycle stage and assignee sit in the chat header, as in the real Inbox.
+  - The menu shows only the two areas that work, Onboarding guide and Inbox. There is no trial bar or video caption. This leaves fewer dead ends and less noise.
+  - Guide cards use a soft shadow instead of an outline, with a progress bar, tick marks and rows that open and close. The card shadow is our own value, not one measured on Respond.io.
+- **Components:** Still five. Two small helpers draw icons.
+- **Not tested:** A real phone and a real screen reader.
