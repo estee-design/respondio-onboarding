@@ -28,8 +28,7 @@ export const chats: Chat[] = [
     channel: 'WhatsApp',
     time: '10:24',
     messages: [
-      { id: 'a1', from: 'customer', text: 'Hi! Is the rattan lamp still available?', time: '10:23' },
-      { id: 'a2', from: 'customer', text: 'I need two before Saturday.', time: '10:24' },
+      { id: 'a1', from: 'customer', text: 'Hi! Is the rattan lamp available? I need two before Saturday.', time: '10:24' },
     ],
     suggestedReply: 'Hi Aisha! Yes, we have two left. I can deliver them on Friday. Shall I reserve them for you?',
     answer: 'Yes please! How do I pay?',

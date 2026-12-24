@@ -14,6 +14,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - Semrush estimates 97.1% to 100% desktop traffic to respond.io in each of its top five countries, October 2026. [Source](https://it.semrush.com/website/respond.io/overview/)
   - In a study of 120 brands, desktop was 76.4% of sessions across the SaaS sites (72.3% on the typical SaaS site), January 2023 to June 2026. Tablets were excluded. [Source](https://www.siegemedia.com/research/mobile-vs-desktop-traffic-share)
   - The respond.io mobile app has no access to channel or workspace settings, and the help page says setup is best done on the web app. [Source](https://respond.io/help/mobile-app/mobile-app-overview)
+- **Extended by:** decision 16, which gives phones their own layout.
 - **Still uncertain:** These figures count visits, not sign-ups. No public data on new users by device was found, so this is an assumption to check in product analytics.
 
 ## 2. Focus on an owner or manager, not an agent
@@ -159,3 +160,18 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** These were the most useful parts of the Inbox in the first run, and shorter guides are finished more often.
 - **Evidence:** Chameleon's 2025 data shows 72% completion for three-step tours, 74% for four steps and 16% for seven or more. [Source](https://www.chameleon.io/blog/mastering-product-tours)
 - **Still uncertain:** Chameleon sells tour software, and its data covers tours in general, not sandboxes.
+
+## 16. Make the sandbox work fully on a phone, in the browser
+
+- **Date:** 2026-12-24
+- **Extends:** decisions 1 and 9
+- **Strength:** Evidence for the problem; Judgement for the solution
+- **Decision:** Give the sandbox its own phone layout: one view at a time, tabs at the bottom, larger touch targets, and the share menu for handing over setup.
+- **Options considered:** keep the stacked desktop layout; a phone layout in the browser; a sandbox inside the native app.
+- **Why:** Today a phone visitor is told to use a computer. Someone without one nearby waits, perhaps until the next working day. Trying the product is light enough for a phone even if setup is not. The browser was chosen over the app because a download adds a step before any value.
+- **Evidence:**
+  - Phone screenshot, 2026-12-24: "Limited features on mobile devices", asking the user to switch to a desktop browser. [Screenshot](evidence/1c-phone-sent-to-desktop.jpg)
+  - The help centre says people without an account must create one on desktop first. [Source](https://respond.io/help/mobile-app/installing-respondio-mobile-app)
+  - The mobile app has the Inbox but no channel or workspace settings. [Source](https://respond.io/help/mobile-app/mobile-app-overview)
+- **What testing the first version showed:** it fitted a phone but was about 2.5 screens tall, and the guide covered the customer's message.
+- **Still uncertain:** How many new visitors arrive by phone. Decision 1 suggests a small share, but the message itself may be one reason it is small. The effect on conversion is not measured.

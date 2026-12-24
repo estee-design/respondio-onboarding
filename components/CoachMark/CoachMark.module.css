@@ -1,6 +1,6 @@
 .root {
   position: relative;
-  scroll-margin: var(--space-12);
+  scroll-margin: var(--space-12) 0 calc(var(--space-12) * 2);
 }
 
 .target {
@@ -97,5 +97,22 @@
     right: auto;
     bottom: calc(var(--space-1) * -1);
     left: var(--space-6);
+  }
+}
+
+/* Phones have no spare room, so the guide sits above the control instead of covering what is there. */
+@media (max-width: 44rem) {
+  .root {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .live {
+    position: static;
+    width: 100%;
+  }
+
+  .guide {
+    margin-bottom: var(--space-4);
   }
 }

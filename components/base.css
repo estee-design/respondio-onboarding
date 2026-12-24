@@ -21,6 +21,11 @@ textarea {
   color: inherit;
 }
 
+input,
+textarea {
+  font-size: var(--font-size-input);
+}
+
 :focus-visible {
   outline: var(--border-width-strong) solid var(--color-focus);
   outline-offset: var(--border-width-strong);

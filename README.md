@@ -6,7 +6,7 @@
 
 ## Task 1: Find the problem
 
-**How this was tested.** I signed up for a trial on 24 December 2026 and recorded the whole run on desktop, thinking aloud, before exploring the product. I played an impatient owner of a small team who already sells through a personal WhatsApp number. This is one person's run: it shows where a new user can get stuck, not how many do.
+**How this was tested.** I signed up for a trial on 24 December 2026 and recorded the whole run on desktop, thinking aloud, before exploring the product. I played an impatient owner of a small team who already sells through a personal WhatsApp number. Later I opened respond.io on my phone too. This is one person's run: it shows where a new user can get stuck, not how many do.
 
 **What the run looked like**
 
@@ -26,15 +26,21 @@ Times come from the recording timestamps and include short gaps between recordin
 - **What goes wrong:**
   - The question "will this help my daily work?" is only answered after the hardest setup step. There was no sample conversation to try.
   - The guide doesn't teach by doing. A five-step tour sat in the bottom-right corner and used pictures of a busy inbox, while mine said it was empty. I expected it to point at the buttons themselves.
+  - **On a phone, the first message is to go elsewhere.** Opening app.respond.io shows "Limited features on mobile devices" and asks me to use a desktop browser. The message can be closed, but it offers nothing to do on the phone. The help centre goes further: without an account, "[you need to first create one on your desktop](https://respond.io/help/mobile-app/installing-respondio-mobile-app)".
   - The setup screens are full of text, although the Inbox itself is easy to understand at first glance.
 - **In my words:** I expected about five steps and it felt like fifty. As a small business owner I would have given up by the fifth or tenth. I liked the Inbox a lot once I got there, and I would rather explore that than spend my effort on setup.
-- **Who is affected:** Every new owner or manager who wants to judge the product before committing, especially those without WhatsApp Business and Meta accounts.
+- **In my words, on the phone:** Without a computer at hand, I would probably wait until the next working day.
+- **Who is affected:** Every new owner or manager who wants to judge the product before committing, especially people on a phone and those without WhatsApp Business and Meta accounts.
 - **Why it matters to them:** They pay the full setup cost before knowing whether it is worth it.
-- **Why it matters to respond.io:** The strongest part of the product is hidden behind the weakest part of the journey. The trial lasts 7 days, so time spent on setup is time not spent seeing value.
+- **Why it matters to respond.io:** The strongest part of the product is hidden behind the weakest part of the journey. The trial lasts 7 days, so time spent on setup is time not spent seeing value. Someone who has to wait for a computer may not come back, which would lower conversion. I have no data on how often that happens.
 
 | "Successfully connected", with no mention of the test number | The tour shows a busy inbox over an empty one |
 | --- | --- |
 | ![Success page after connecting a virtual WhatsApp number](docs/evidence/2a-connected-with-test-number.jpg) | ![Empty Inbox with a tour card showing sample conversations](docs/evidence/2b-empty-inbox-tour.jpg) |
+
+**On a phone, the sign-in page sends people to a computer**
+
+<img src="docs/evidence/1c-phone-sent-to-desktop.jpg" alt="Sign-in page on a phone, covered by a message asking the user to switch to a desktop browser" width="280">
 
 ### Issue 2: Connecting WhatsApp tells owners to delete their account, and the check doesn't check
 
@@ -70,7 +76,7 @@ Times come from the recording timestamps and include short gaps between recordin
 
 ### Ranking
 
-1. **No way to try the product before setup (Issue 1):** it affects every new owner and makes all the other delays feel worse.
+1. **No way to try the product before setup (Issue 1):** it affects every new owner, on a computer or a phone, and makes all the other delays feel worse.
 2. **Connecting WhatsApp (Issue 2):** it is the exact point where I would have quit, and it risks real data loss, but it mainly stops people without business accounts.
 3. **Long sign-up (Issue 3):** it annoyed me but didn't stop me. By the last page I had accepted it.
 
@@ -112,6 +118,7 @@ The same 15 minutes is still too long for an owner who hasn't seen the product. 
 
 - **Main number:** the share of new visitors who connect a real channel within 7 days. Sandbox chats and test numbers do not count.
 - **Early signal:** the time until someone sends their first reply, practice or real. In my run a real Inbox took about 33 minutes. The target is under 2 minutes.
+- **For phone visitors:** the same numbers split by `device_type`. The sandbox should let more phone visitors send a practice reply on the first visit, and more of them connect a real channel within 7 days.
 - **For admins:** median active minutes from opening the WhatsApp page to `channel_connected`, for people who chose `teammate`. The target is 10 minutes or less.
 - **Guardrails:** trial starts must not fall, and `first_customer_reply_sent` must not fall. If people enjoy the sandbox and never connect, the fix has only moved the problem.
 - **What tells me it worked:** in an A/B test, half of new visitors start with the sandbox and half see today's flow. The main number rises by at least 20% relative to today's flow (for example, from 10% to 12%), the result is statistically significant and no guardrail gets worse. I don't know respond.io's real numbers, so both the 20% and the example are placeholders until the baseline is measured.
@@ -125,6 +132,7 @@ The same 15 minutes is still too long for an owner who hasn't seen the product. 
 | | Today | Improved |
 | --- | --- | --- |
 | First thing to do | Sign up, then connect a channel | Answer a practice customer |
+| On a phone | Asked to use a desktop browser | The whole sandbox works in the phone's browser, with nothing to install |
 | Needed before seeing the Inbox working | Account, email code, seven answers, a channel | Nothing |
 | Effort to reach a first reply | About 33 minutes in my run | Three clicks, or type your own reply |
 | Guidance | A tour in the corner, using pictures | Guides that point at the real controls, one at a time |
@@ -134,14 +142,16 @@ The same 15 minutes is still too long for an owner who hasn't seen the product. 
 ### What to click
 
 1. **Before:** the start screen offers one main action, "Open the sandbox".
-2. **The improved step:** reply to Aisha, label her as a Hot Lead and assign the chat. The whole path takes five clicks, including opening the sandbox.
-3. **After:** choose who connects WhatsApp. "Someone on my team" gives you a message to send them, with everything they need.
+2. **The improved step:** reply to Aisha, label her as a Hot Lead and assign the chat. The whole path takes five clicks on a computer and six taps on a phone, including opening the sandbox.
+3. **After:** choose who connects WhatsApp. "Someone on my team" gives you a message to send them, with everything they need. On a phone it opens the share menu, so it can go straight into a chat.
 
 ### Main decisions and trade-offs
 
 - **A sandbox, not a real test channel.** A shared WhatsApp number would still depend on Meta's business rules, and practice messages could reach real people. The trade-off is that replies are scripted, so every screen says these are practice chats.
 - **Outside the live product and before sign-up.** Owners can judge the product without giving any details, and practice data never mixes with real customer data. The trade-off is that respond.io learns less about people who leave early.
 - **Three tasks only: reply, label, assign.** These are the parts of the Inbox I found useful straight away. AI Agents and templates are left out to keep it short. In Chameleon's 2025 data, [three-step tours were completed 72% of the time, against 16% for seven steps or more](https://www.chameleon.io/blog/mastering-product-tours).
+- **Built for the phone, not shrunk to fit.** On a phone the sandbox shows one view at a time (Chats, Chat, Details) with tabs in thumb reach, and guides sit above the control instead of covering the message. It runs in the browser because an app download would be one more step before seeing any value. The trade-off is one extra tap and a layout to maintain.
+- **A next step for people without a computer.** They can try the sandbox now, then send the setup list to a teammate or to themselves. Real setup may still be easier on a computer, but the decision no longer has to wait for one.
 - **Guides never block the screen.** People can ignore them and explore, and tasks can be done in any order.
 - **Handing over setup is a main option.** The person who buys is often not the person who configures. The message also asks the teammate not to delete the current WhatsApp account, which addresses the worst moment in Issue 2.
 - **Low motion and short copy.** The audience is impatient and working, so movement is limited to fades and each guide has one sentence of explanation.
@@ -153,7 +163,7 @@ The same 15 minutes is still too long for an owner who hasn't seen the product. 
 
 ### With more time
 
-- Test it with five owners who sell through a personal WhatsApp number.
+- Test it with five owners who sell through a personal WhatsApp number, some of them on their own phones.
 - Fill the practice chats with examples from the owner's own industry.
 - Carry the sandbox choices, such as lead stages, into the real workspace.
 - Shorten sign-up (Issue 3) by asking only what changes the setup.

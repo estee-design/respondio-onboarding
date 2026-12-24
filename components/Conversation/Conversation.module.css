@@ -130,3 +130,9 @@
     opacity: 0;
   }
 }
+
+@media (max-width: 44rem) {
+  .conversation {
+    padding: var(--space-4);
+  }
+}

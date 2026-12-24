@@ -8,16 +8,40 @@ const needs = [
   'A public business website',
 ];
 
-const message = `Hi! Please connect our WhatsApp to respond.io. You will need:\n${needs
-  .map((need) => `- ${need}`)
-  .join('\n')}\nPlease do not delete our current WhatsApp account. Check with me first.`;
+const list = needs.map((need) => `- ${need}`).join('\n');
+
+const teamMessage = `Hi! Please connect our WhatsApp to respond.io. You will need:\n${list}\nPlease do not delete our current WhatsApp account. Check with me first.`;
+
+const ownMessage = `To connect our WhatsApp to respond.io, I need:\n${list}`;
+
+/** On a phone, open the share sheet: it holds the chats the owner already uses. */
+const canShare = () =>
+  typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
 
 /** The screen after: the owner decides who does the setup, and sees what it takes before it starts. */
 export function Setup({ onBack }: { onBack: () => void }) {
   const [who, setWho] = useState<'team' | 'me' | null>(null);
-  const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [copied, setCopied] = useState<'idle' | 'copied' | 'shared' | 'failed'>('idle');
 
-  const copy = async () => {
+  const [sharing] = useState(canShare);
+  const message = who === 'me' ? ownMessage : teamMessage;
+
+  const choose = (next: 'team' | 'me') => {
+    setWho(next);
+    setCopied('idle');
+  };
+
+  const send = async () => {
+    if (sharing) {
+      try {
+        await navigator.share({ text: message });
+        setCopied('shared');
+        return;
+      } catch (error) {
+        // Closing the share sheet is a choice, not a failure.
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
     try {
       await navigator.clipboard.writeText(message);
       setCopied('copied');
@@ -47,13 +71,13 @@ export function Setup({ onBack }: { onBack: () => void }) {
             title="Someone on my team"
             detail="Send them what they need. You keep using the sandbox."
             selected={who === 'team'}
-            onSelect={() => setWho('team')}
+            onSelect={() => choose('team')}
           />
           <OptionCard
             title="I will do it"
             detail="Check what you need first."
             selected={who === 'me'}
-            onSelect={() => setWho('me')}
+            onSelect={() => choose('me')}
           />
         </div>
 
@@ -69,18 +93,23 @@ export function Setup({ onBack }: { onBack: () => void }) {
             </ul>
             <div className={styles.actions}>
               {who === 'team' ? (
-                <Button variant="primary" onClick={copy}>
-                  {copied === 'copied' ? 'Copied' : 'Copy setup message'}
+                <Button variant="primary" onClick={send}>
+                  {sharing ? 'Send setup message' : copied === 'copied' ? 'Copied' : 'Copy setup message'}
                 </Button>
               ) : (
-                <Button variant="primary" disabled>
-                  Connect WhatsApp
-                </Button>
+                <>
+                  <Button variant="primary" disabled>
+                    Connect WhatsApp
+                  </Button>
+                  <Button onClick={send}>{sharing ? 'Send this list to myself' : 'Copy this list'}</Button>
+                </>
               )}
               <p className={styles.hint} role="status">
-                {who === 'me' && 'This opens the next screen, which is built in Task 3.'}
+                {who === 'me' && copied === 'idle' && 'Connect WhatsApp opens the next screen, which is built in Task 3.'}
+                {who === 'me' && copied === 'copied' && 'Copied. Paste it somewhere you will see it later.'}
+                {copied === 'shared' && 'Shared. You can keep using the sandbox.'}
                 {who === 'team' && copied === 'copied' && 'Paste it into a chat or email to your teammate.'}
-                {who === 'team' && copied === 'failed' && 'Copying was blocked by your browser. Select the list above instead.'}
+                {copied === 'failed' && 'Copying was blocked by your browser. Select the list above instead.'}
               </p>
             </div>
           </section>

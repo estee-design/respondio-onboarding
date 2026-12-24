@@ -3,6 +3,15 @@ import { Button, ChecklistItem, CoachMark, Conversation, OptionCard, type Messag
 import styles from './layout.module.css';
 import { chats, stages, team } from './sampleChats';
 
+/** On a phone the Inbox shows one of these at a time. Wider screens show all three. */
+type View = 'chats' | 'chat' | 'details';
+
+const views: { key: View; label: string }[] = [
+  { key: 'chats', label: 'Chats' },
+  { key: 'chat', label: 'Chat' },
+  { key: 'details', label: 'Details' },
+];
+
 interface Progress {
   messages: Message[];
   replied: boolean;
@@ -24,8 +33,10 @@ export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; o
   const [activeId, setActiveId] = useState(chats[0].id);
   const [progress, setProgress] = useState(startingProgress);
   const [done, setDone] = useState({ reply: false, stage: false, owner: false });
+  const [view, setView] = useState<View>('chat');
   const timers = useRef<number[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
+  const inbox = useRef<HTMLDivElement>(null);
 
   useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), []);
 
@@ -34,6 +45,12 @@ export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; o
 
   const update = (id: string, change: (current: Progress) => Partial<Progress>) =>
     setProgress((all) => ({ ...all, [id]: { ...all[id], ...change(all[id]) } }));
+
+  const show = (next: View) => {
+    setView(next);
+    window.scrollTo(0, 0);
+    inbox.current?.focus({ preventScroll: true });
+  };
 
   const reply = (text: string) => {
     const first = !state.replied;
@@ -60,14 +77,14 @@ export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; o
   };
 
   const tasks = [
-    { key: 'reply', title: 'Reply to a customer' },
-    { key: 'stage', title: 'Label the lead' },
-    { key: 'owner', title: 'Assign the chat' },
+    { key: 'reply', title: 'Reply' },
+    { key: 'stage', title: 'Label' },
+    { key: 'owner', title: 'Assign' },
   ] as const;
   const current = tasks.find((task) => !done[task.key])?.key;
   const finished = !current;
 
-  // On a phone the last task sits far below the heading, so bring the result into view.
+  // Bring the result into view, wherever the last task was finished.
   useEffect(() => {
     if (!finished) return;
     window.scrollTo(0, 0);
@@ -79,10 +96,11 @@ export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; o
     setProgress(startingProgress());
     setDone({ reply: false, stage: false, owner: false });
     setActiveId(chats[0].id);
+    setView('chat');
   };
 
   return (
-    <>
+    <div className={styles.sandbox}>
       <header className={styles.bar}>
         <p className={styles.brand}>respond.io sandbox</p>
         <Button variant="quiet" onClick={onLeave}>
@@ -95,10 +113,10 @@ export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; o
             <h1 ref={heading} className={styles.title} tabIndex={-1}>
               {finished ? 'You handled your first customer' : 'Answer your first customer'}
             </h1>
-            <p className={styles.lead}>
+            <p className={`${styles.lead} ${finished ? '' : styles.practice}`}>
               {finished
                 ? 'You replied, labelled the lead and assigned the chat. Next, do it with your own customers.'
-                : 'These are practice chats. Nothing you send reaches a real person.'}
+                : 'Practice chats. No real person gets your replies.'}
             </p>
           </div>
           {finished ? (
@@ -123,7 +141,7 @@ export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; o
           )}
         </div>
 
-        <div className={styles.inbox}>
+        <div ref={inbox} className={styles.inbox} data-view={view} tabIndex={-1}>
           <div className={`${styles.section} ${styles.chats}`} role="group" aria-labelledby="chats-heading">
             <h2 id="chats-heading" className={styles.heading}>
               Chats
@@ -138,29 +156,34 @@ export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; o
                   initials={item.initials}
                   meta={item.time}
                   selected={item.id === activeId}
-                  onSelect={() => setActiveId(item.id)}
+                  onSelect={() => {
+                    setActiveId(item.id);
+                    setView('chat');
+                  }}
                 />
               ))}
             </div>
           </div>
 
-          <Conversation
-            key={chat.id}
-            contactName={chat.name}
-            channel={chat.channel}
-            note="Practice chat"
-            messages={state.messages}
-            typing={state.typing}
-            suggestedReply={state.replied ? undefined : chat.suggestedReply}
-            onSend={reply}
-            guide={{
-              open: current === 'reply' && !state.typing,
-              step: 1,
-              total: 3,
-              title: 'Reply here',
-              text: 'WhatsApp, Instagram and email all arrive in this one place.',
-            }}
-          />
+          <div className={styles.thread}>
+            <Conversation
+              key={chat.id}
+              contactName={chat.name}
+              channel={chat.channel}
+              note="Practice chat"
+              messages={state.messages}
+              typing={state.typing}
+              suggestedReply={state.replied ? undefined : chat.suggestedReply}
+              onSend={reply}
+              guide={{
+                open: current === 'reply' && !state.typing,
+                step: 1,
+                total: 3,
+                title: 'Reply here',
+                text: 'All your channels arrive here.',
+              }}
+            />
+          </div>
 
           <div className={styles.panel}>
             <CoachMark
@@ -224,6 +247,25 @@ export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; o
           </div>
         </div>
       </main>
-    </>
+      <nav className={styles.tabs} aria-label="Inbox views">
+        {view !== 'details' && done.reply && !finished && (
+          <div className={styles.next}>
+            <Button variant="primary" onClick={() => show('details')}>
+              {current === 'stage' ? 'Next: label this lead' : 'Next: assign this chat'}
+            </Button>
+          </div>
+        )}
+        {views.map((item) => (
+          <Button
+            key={item.key}
+            variant={item.key === view ? 'secondary' : 'quiet'}
+            aria-current={item.key === view ? 'true' : undefined}
+            onClick={() => show(item.key)}
+          >
+            {item.label}
+          </Button>
+        ))}
+      </nav>
+    </div>
   );
 }
