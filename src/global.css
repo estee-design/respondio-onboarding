@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  padding: var(--space-8) var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+h1 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-title);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
+a {
+  color: var(--color-link);
+}

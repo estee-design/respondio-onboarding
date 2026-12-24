@@ -1,0 +1,17 @@
+/* Single source of truth for design values. Starting values only: the real
+   palette, type and spacing are set in Step 2, after the problem is chosen. */
+:root {
+  --color-text: #1c1f23;
+  --color-text-muted: #5b636e;
+  --color-surface: #ffffff;
+  --color-link: #1f5fd6;
+
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-body: 1rem;
+  --font-size-title: 1.5rem;
+  --line-height-body: 1.5;
+
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-8: 2rem;
+}
