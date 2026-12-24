@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import tokensCss from '../tokens/tokens.css?raw';
-import styles from './gallery.module.css';
+import tokensCss from '../../tokens/tokens.css?raw';
+import styles from './tokens.module.css';
 
 /** Token names come from tokens.css itself, so this page cannot fall out of date. */
 const names = (prefix: string) => [
@@ -41,10 +41,6 @@ function TokenList({ prefix, property, text }: { prefix: string; property: strin
 
 export const Colours = () => <TokenList prefix="--color-" property="background" />;
 export const Spacing = () => <TokenList prefix="--space-" property="width" />;
-export const Sizes = () => <TokenList prefix="--radius-" property="border-radius" />;
-export const Type = () => (
-  <>
-    <TokenList prefix="--font-size-" property="font-size" text="Connect WhatsApp" />
-    <TokenList prefix="--font-weight-" property="font-weight" text="Connect WhatsApp" />
-  </>
-);
+export const Corners = () => <TokenList prefix="--radius-" property="border-radius" />;
+export const TextSizes = () => <TokenList prefix="--font-size-" property="font-size" text="Connect WhatsApp" />;
+export const TextWeights = () => <TokenList prefix="--font-weight-" property="font-weight" text="Connect WhatsApp" />;

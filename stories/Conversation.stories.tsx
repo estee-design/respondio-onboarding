@@ -1,8 +1,28 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Conversation } from '../components';
+import { Conversation, type ConversationProps } from '../components';
 
+/** Keeps the messages, as a real screen would, so replies appear when they are sent. */
+function LiveConversation(args: ConversationProps) {
+  const [sent, setSent] = useState<string[]>([]);
+  const replies = sent.map((text, index) => ({ id: `r${index}`, from: 'team' as const, text, time: 'Now' }));
+  return (
+    <Conversation
+      {...args}
+      messages={[...args.messages, ...replies]}
+      suggestedReply={sent.length ? undefined : args.suggestedReply}
+      onSend={(text) => setSent([...sent, text])}
+    />
+  );
+}
+
+/**
+ * **Use it for** showing one chat with a customer and letting the user reply.
+ *
+ * **Do not use it for** notes, comments or help chat.
+ */
 const meta = {
-  title: 'Components/Conversation',
+  title: 'Messaging/Conversation',
   component: Conversation,
   args: {
     contactName: 'Aisha Rahman',
@@ -14,23 +34,36 @@ const meta = {
       { id: '2', from: 'customer', text: 'I need two before Saturday.', time: '10:24' },
     ],
   },
+  argTypes: { guide: { control: false }, messages: { control: false } },
+  render: (args) => <LiveConversation {...args} />,
 } satisfies Meta<typeof Conversation>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const WaitingForReply: Story = {};
+export const TryIt: Story = { name: 'Try it' };
+
+/** Use the suggested reply or write one, then send it. */
+export const WaitingForReply: Story = { name: 'Waiting for a reply' };
+
+/** A CoachMark can point at the reply box. */
 export const WithGuide: Story = {
-  args: {
-    guide: { open: true, step: 1, total: 3, title: 'Reply here', text: 'Every channel arrives in this one place.' },
-  },
+  name: 'With a guide',
+  args: { guide: { open: true, step: 1, total: 3, title: 'Reply here', text: 'All your channels arrive here.' } },
 };
+
+/** The customer is writing back. */
 export const CustomerTyping: Story = {
+  name: 'Customer typing',
   args: {
     typing: true,
     suggestedReply: undefined,
     messages: [...meta.args.messages, { id: '3', from: 'team', text: 'Yes, we have two left.', time: 'Now' }],
   },
 };
+
+/** No messages yet. */
 export const Empty: Story = { args: { messages: [], suggestedReply: undefined } };
+
+/** The reply box is off until a channel is connected. */
 export const Disabled: Story = { args: { disabled: true } };

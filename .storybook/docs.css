@@ -1,0 +1,12 @@
+/* White example panels on the grey page, like the prototype's own cards. */
+.sbdocs .sbdocs-preview {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+/* On phones the options table scrolls on its own, so the page does not. */
+.options-table {
+  overflow-x: auto;
+}

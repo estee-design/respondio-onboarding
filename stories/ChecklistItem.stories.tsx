@@ -1,21 +1,61 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, ChecklistItem } from '../components';
+import styles from './stories.module.css';
 
+/**
+ * **Use it for** steps done in order, where people need to see what is finished and what is next.
+ *
+ * **Do not use it for** choices (use OptionCard) or plain bullet lists.
+ */
 const meta = {
-  title: 'Components/ChecklistItem',
+  title: 'Progress and guidance/ChecklistItem',
   component: ChecklistItem,
-  args: { step: 1, title: 'Answer a practice customer', detail: 'Three quick tasks. No phone number needed.' },
-  decorators: [(Story) => <ol>{Story()}</ol>],
+  args: {
+    step: 2,
+    title: 'Answer a practice customer',
+    detail: 'Three quick tasks. No phone number needed.',
+    status: 'current',
+    size: 'regular',
+  },
+  argTypes: { action: { control: false } },
 } satisfies Meta<typeof ChecklistItem>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const NotStarted: Story = {};
-export const Current: Story = {
-  args: { status: 'current', action: <Button variant="primary">Open the sandbox</Button> },
+export const TryIt: Story = {
+  name: 'Try it',
+  render: (args) => (
+    <ol className={styles.list}>
+      <ChecklistItem {...args} />
+    </ol>
+  ),
 };
-export const Done: Story = { args: { status: 'done' } };
-export const Compact: Story = { args: { size: 'compact', title: 'Reply to a customer' } };
-export const CompactCurrent: Story = { args: { size: 'compact', title: 'Reply to a customer', status: 'current' } };
-export const CompactDone: Story = { args: { size: 'compact', title: 'Reply to a customer', status: 'done' } };
+
+/** Done, current and not started. Only the current step has a button. */
+export const Regular: Story = {
+  render: () => (
+    <ol className={styles.list}>
+      <ChecklistItem step={1} status="done" title="Create your account" />
+      <ChecklistItem
+        step={2}
+        status="current"
+        title="Answer a practice customer"
+        detail="Three quick tasks. No phone number needed."
+        action={<Button variant="primary">Open the sandbox</Button>}
+      />
+      <ChecklistItem step={3} title="Connect your real channels" detail="When you are ready." />
+    </ol>
+  ),
+};
+
+/** A one-line progress row: done, current and not started. Keep titles to three words or fewer. */
+export const Compact: Story = {
+  render: () => (
+    <ol className={styles.row}>
+      <ChecklistItem size="compact" step={1} status="done" title="Reply" />
+      <ChecklistItem size="compact" step={2} status="current" title="Label" />
+      <ChecklistItem size="compact" step={3} title="Assign" />
+    </ol>
+  ),
+};
