@@ -220,6 +220,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Options considered:** a sandbox open to anyone; a sandbox after sign-up.
 - **Why:** An account lets Respond.io know who is using the sandbox, which helps protect it from misuse, for example by competitors. Asking for some details before a free trial is also fair.
 - **Evidence:** In the first run, sign-up took about 4 of the 33 minutes. Most of the wait came after it, so the main delay is still removed.
+- **New owner target:** First practice reply within about 5 minutes, including sign-up. That allows about 4 minutes for sign-up as recorded and 1 minute for three clicks. This is a judgement, not a tested time.
 - **Trade-off:** Owners still go through the full sign-up (Issue 3) before they can try the Inbox. Shortening it is listed under "With more time".
 - **Also changed:** On a phone, today's "use a desktop" message would need to move to after the sandbox.
 
