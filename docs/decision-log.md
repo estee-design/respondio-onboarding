@@ -289,3 +289,17 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Options considered:** a separate gallery; Storybook only.
 - **Why:** A separate gallery was built and removed the same day because it repeated Storybook. One place is easier for other teams to find and for us to keep up to date.
 - **What moved into Storybook:** grouped components, when to use each one, named states, and colours, type and spacing read from `tokens/tokens.css`.
+
+## 28. Match Respond.io's real look
+
+- **Date:** 2026-12-24
+- **Strength:** Evidence for the values; Judgement on the differences
+- **Decision:** The five components use colours, sizes and spacing measured on Respond.io's own Workflows page.
+- **Why:** The improved step should look like it belongs in the real product.
+- **How:** The measured values sit in `tokens/respondio.css`, and the names in `tokens/tokens.css` point to them. A change to Respond.io's look is made in one place, and component names stay the same.
+- **Where it differs, and why:**
+  - Links, quiet buttons and the tick use darker shades, because the originals are too light for small text and icons.
+  - Buttons are 44px high on touch screens instead of 32px, so they are easy to tap.
+  - The guide is 272px wide instead of 400px and has no picture, so it fits beside its control.
+  - Loading buttons keep their colour, so the label stays readable.
+- **Known exception:** White text on Respond.io's button blue has a contrast of 4.45:1, just under the 4.5:1 accessibility guideline. It was kept to match the product.
