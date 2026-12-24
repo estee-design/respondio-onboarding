@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, OptionCard } from '../../components';
-import styles from './layout.module.css';
+import styles from '../layout.module.css';
 
 const needs = [
   'A phone number that can receive a text or call and is not in use on WhatsApp',

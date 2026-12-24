@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, ChecklistItem, CoachMark, Conversation, OptionCard, type Message } from '../../components';
-import styles from './layout.module.css';
+import styles from '../layout.module.css';
 import { chats, stages, team } from './sampleChats';
 
 /** On a phone the Inbox shows one of these at a time. Wider screens show all three. */

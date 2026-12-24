@@ -1,5 +1,5 @@
 import { Button, ChecklistItem } from '../../components';
-import styles from './layout.module.css';
+import styles from '../layout.module.css';
 
 /** The screen before, right after sign-up: one clear thing to do, and an honest view of what follows. */
 export function Start({ onOpenSandbox }: { onOpenSandbox: () => void }) {

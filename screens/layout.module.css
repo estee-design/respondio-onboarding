@@ -1,4 +1,4 @@
-/* Layout only: where things sit. How they look belongs to the components. */
+/* Shared page layout for every screen: where things sit. How they look belongs to the components. */
 .bar {
   display: flex;
   align-items: center;
