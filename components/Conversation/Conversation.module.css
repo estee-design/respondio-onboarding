@@ -79,13 +79,19 @@
   display: grid;
   gap: var(--space-2);
   padding: var(--space-3);
-  border: var(--border-width) solid var(--color-border-strong);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-medium);
-  background: var(--color-surface);
+  background: var(--color-surface-sunken);
+  transition: border-color var(--duration-fast) var(--ease);
+}
+
+.composer:hover {
+  border-color: var(--color-border-hover);
 }
 
 .composer:focus-within {
-  border-color: var(--color-action);
+  border-color: var(--color-focus);
+  box-shadow: var(--shadow-focus);
 }
 
 .box {

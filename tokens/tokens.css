@@ -1,58 +1,73 @@
-/* The only place where design values are defined. Components and screens use
-   these names, never raw values. `npm run check:tokens` enforces that. */
+/* The names that components and screens use, never raw values. `npm run check:tokens` enforces
+   that. Most point to a Respond.io value in respondio.css. Raw values here were measured
+   without a Respond.io name, or are our own choice. */
+@import './respondio.css';
+
 :root {
   /* Colour: text */
-  --color-text: #1b1f27;
-  --color-text-muted: #566073;
-  --color-text-on-action: #ffffff;
-  --color-text-on-guide: #ffffff;
-  --color-text-on-guide-muted: #ccd3e0;
+  --color-text: var(--dls-color-text-primary);
+  --color-text-muted: var(--dls-color-text-secondary);
+  --color-text-on-action: var(--dls-color-text-neutral);
+  --color-text-on-guide: var(--dls-color-text-neutral);
+  --color-text-on-guide-muted: rgb(206 210 215);
+  /* Darker than the button blue, which is too light for small text on grey. */
+  --color-text-action: var(--dls-color-button-primary-on-hover);
+  --color-text-disabled: var(--dls-color-text-disabled);
 
   /* Colour: surfaces and lines */
-  --color-canvas: #f4f6fa;
-  --color-surface: #ffffff;
-  --color-surface-sunken: #eef1f6;
-  --color-border: #d8dee8;
-  --color-border-strong: #838da1;
+  --color-canvas: var(--dls-color-bg-gray);
+  --color-surface: var(--dls-color-bg-neutral);
+  --color-surface-sunken: var(--dls-color-bg-gray);
+  --color-border: var(--dls-color-border-default);
+  --color-border-strong: var(--dls-color-border-strong);
+  --color-border-hover: var(--dls-color-border-on-hover);
 
   /* Colour: meaning */
-  --color-action: #1a62e6;
-  --color-action-hover: #154fbd;
-  --color-action-soft: #e9f0fe;
-  --color-success: #14754a;
-  --color-success-soft: #e2f4ea;
-  --color-guide: #1b1f27;
-  --color-focus: #1a62e6;
-  --color-disabled: #e3e7ee;
-  --color-text-disabled: #6b7486;
+  --color-action: var(--dls-color-button-primary);
+  --color-action-hover: var(--dls-color-button-primary-on-hover);
+  --color-action-pressed: var(--dls-color-button-primary-pressed);
+  --color-action-soft: var(--dls-color-bg-blue);
+  --color-action-soft-pressed: var(--dls-color-bg-blue-on-hover);
+  --color-neutral-hover: var(--dls-color-button-secondary-on-hover);
+  --color-neutral-pressed: var(--dls-color-button-secondary-pressed);
+  --color-success: var(--dls-color-button-success-on-hover);
+  --color-success-soft: var(--dls-color-bg-success);
+  --color-guide: var(--dls-color-bg-tooltip);
+  --color-focus: var(--dls-color-border-selected);
+  --color-focus-ring: var(--dls-color-border-focused);
+  --color-disabled: var(--dls-color-button-disabled);
 
   /* Type */
-  --font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family: 'Inter Variable', var(--dls-font-family);
   --font-size-small: 0.8125rem;
-  --font-size-body: 0.9375rem;
-  --font-size-input: 0.9375rem;
-  --font-size-heading: 1.125rem;
-  --font-size-title: 1.75rem;
-  --font-weight-regular: 400;
-  --font-weight-medium: 550;
-  --font-weight-bold: 650;
+  --font-size-body: 0.875rem;
+  --font-size-input: 0.875rem;
+  --font-size-heading: 1rem;
+  --font-size-title: 1.5rem;
+  --font-weight-regular: var(--dls-font-weight-normal);
+  --font-weight-medium: var(--dls-font-weight-medium);
+  --font-weight-bold: var(--dls-font-weight-semibold);
+  --line-height-control: 1rem;
   --line-height-tight: 1.25;
-  --line-height-body: 1.5;
+  --line-height-body: 1.45;
+  --letter-spacing-body: -0.09px;
+  --letter-spacing-heading: -0.18px;
 
-  /* Spacing: 4px steps */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
+  /* Spacing */
+  --space-1: var(--dls-spacing-4);
+  --space-2: var(--dls-spacing-8);
+  --space-3: var(--dls-spacing-12);
+  --space-control: var(--dls-spacing-14);
+  --space-4: var(--dls-spacing-16);
+  --space-5: var(--dls-spacing-20);
+  --space-6: var(--dls-spacing-24);
+  --space-8: var(--dls-spacing-32);
+  --space-12: var(--dls-spacing-48);
 
   /* Sizes */
-  --size-control: 2.5rem;
+  --size-control: 2rem;
   --size-marker: 1.75rem;
-  --size-icon: 1rem;
+  --size-icon: var(--dls-text-icon-xs);
   --size-guide: 17rem;
   --size-reading: 40rem;
   --size-list: 17rem;
@@ -62,22 +77,23 @@
   /* Shape and depth */
   --border-width: 1px;
   --border-width-strong: 2px;
-  --radius-small: 0.375rem;
-  --radius-medium: 0.625rem;
-  --radius-large: 0.875rem;
-  --radius-full: 999px;
-  --shadow-guide: 0 0.5rem 1.5rem rgb(27 31 39 / 0.22);
+  --radius-small: var(--dls-radius-button);
+  --radius-medium: var(--dls-radius-rectangular-8);
+  --radius-large: var(--dls-radius-modal);
+  --radius-full: var(--dls-radius-rounded);
+  --shadow-guide: 0 0 16px 1px rgb(0 0 0 / 0.2);
+  --shadow-focus: 0 0 0 3px var(--color-focus-ring);
 
   /* Motion: fades and colour changes only */
-  --duration-fast: 150ms;
+  --duration-fast: var(--dls-default-transition-duration);
   --duration-medium: 220ms;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease: var(--dls-default-transition-timing-function);
 }
 
 /* Phones: a smaller title, and a chat that fills the screen without scrolling the page. */
 @media (max-width: 44rem) {
   :root {
-    --font-size-title: 1.375rem;
+    --font-size-title: 1.25rem;
     --size-thread: clamp(26.5rem, calc(100dvh - 16rem), 29.5rem);
   }
 }

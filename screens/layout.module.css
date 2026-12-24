@@ -5,14 +5,16 @@
   justify-content: space-between;
   gap: var(--space-4);
   /* Same height with or without a button. */
-  min-height: calc(var(--size-control) + var(--space-3) * 2 + var(--border-width));
-  padding: var(--space-3) var(--space-6);
+  min-height: calc(var(--size-control) + var(--space-2) * 2 + var(--border-width));
+  padding: var(--space-2) var(--space-3);
   border-bottom: var(--border-width) solid var(--color-border);
   background: var(--color-surface);
 }
 
 .brand {
   margin: 0;
+  font-size: var(--font-size-heading);
+  letter-spacing: var(--letter-spacing-heading);
   font-weight: var(--font-weight-bold);
 }
 

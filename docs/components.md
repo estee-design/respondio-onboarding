@@ -9,7 +9,7 @@ To see every component, state and token, and try them out, open [Storybook](http
 1. **Only use the five components below.** Do not write your own button, card, list item, tooltip or chat.
 2. **Do not write new styles.** No new CSS files, no `style={}`, no `className` on a component. Components do not accept `className` or `style`.
 3. **Arrange the page with the shared layout classes** in `screens/layout.module.css`. The list is in [Page layout](#page-layout).
-4. **Never type a raw colour, size or font.** They all live in `tokens/tokens.css`.
+4. **Never type a raw colour, size or font.** Use the names in `tokens/tokens.css`. Do not use the `--dls-` names in `tokens/respondio.css` directly. They hold the values measured in Respond.io.
 5. **One primary button on the screen at a time.** Everything else is `secondary` or `quiet`.
 6. **If something is missing, stop and ask for it.** Do not build a one-off version. See [When something is missing](#when-something-is-missing).
 
@@ -86,6 +86,7 @@ You only need tokens when changing a component or the shared layout. A new scree
 | Page background, card background | `--color-canvas`, `--color-surface` |
 | Lines around cards, lines around controls | `--color-border`, `--color-border-strong` |
 | Main action, selected background | `--color-action`, `--color-action-soft` |
+| Blue text on white or grey | `--color-text-action` |
 | Finished | `--color-success`, `--color-success-soft` |
 | Space inside a group of related things | `--space-2` or `--space-3` |
 | Space inside a card | `--space-4` or `--space-5` |
@@ -110,7 +111,7 @@ You only need tokens when changing a component or the shared layout. A new scree
 
 It also accepts normal button attributes, such as `onClick` and `aria-label`.
 
-**States:** default, hover, focus, loading, disabled.
+**States:** default, hover, pressed, focus, loading, disabled.
 
 ```tsx
 <div className={styles.actions}>
@@ -175,7 +176,7 @@ It renders an `li`, so its parent must be an `ol`.
 | `initials` | one or two letters | none | Replaces the round marker. For people and chats |
 | `meta` | text | none | A short label on the right, such as a time |
 
-**States:** default, hover, focus, selected, disabled.
+**States:** default, hover, pressed, focus, selected, disabled.
 
 Put the cards in a labelled group, so screen readers announce the question.
 
@@ -234,7 +235,7 @@ Leave space above the control. On wide screens the guide covers what is there.
 | `disabled` | boolean | `false` | Turns the reply box off, with the text "Connect a channel to reply" |
 | `guide` | `CoachMark` props | none | Points a guide at the reply box |
 
-**States:** waiting for a reply, with a guide, customer typing, empty, disabled.
+**States:** waiting for a reply, reply box hover, reply box focus, with a guide, customer typing, empty, disabled.
 
 It has its own `h2`, buttons and scrolling. One of its buttons is primary, so do not add another primary button beside it.
 

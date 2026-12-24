@@ -23,7 +23,11 @@
 }
 
 .card:hover {
-  border-color: var(--color-border-strong);
+  border-color: var(--color-border-hover);
+}
+
+.card:active {
+  background: var(--color-action-soft-pressed);
 }
 
 .card[aria-pressed='true'] {
@@ -88,6 +92,11 @@
 .meta {
   flex: none;
   align-self: start;
+}
+
+.card:active .detail,
+.card:active .meta {
+  color: var(--color-text);
 }
 
 .card:disabled .detail,

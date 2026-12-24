@@ -4,11 +4,11 @@
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--size-control);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-1) var(--space-control);
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-small);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-tight);
+  line-height: var(--line-height-control);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease),
@@ -16,38 +16,55 @@
 }
 
 .primary {
+  border-color: var(--color-action);
   background: var(--color-action);
   color: var(--color-text-on-action);
 }
 
 .primary:hover {
+  border-color: var(--color-action-hover);
   background: var(--color-action-hover);
 }
 
-.secondary {
-  background: var(--color-surface);
-  border-color: var(--color-border-strong);
+.primary:active {
+  border-color: var(--color-action-pressed);
+  background: var(--color-action-pressed);
 }
 
-.secondary:hover {
-  background: var(--color-surface-sunken);
+.secondary {
+  border-color: var(--color-border);
+  background: transparent;
+}
+
+.secondary:hover,
+.quiet:hover {
+  background: var(--color-neutral-hover);
+}
+
+.secondary:active,
+.quiet:active {
+  background: var(--color-neutral-pressed);
 }
 
 .quiet {
   background: transparent;
-  color: var(--color-action);
+  color: var(--color-text-action);
 }
 
-.quiet:hover {
-  background: var(--color-action-soft);
+.quiet:active {
+  color: var(--color-action-pressed);
 }
 
-.button:disabled,
-.button[aria-disabled='true'] {
+.button:disabled {
   background: var(--color-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);
   cursor: not-allowed;
+}
+
+/* Loading keeps the button's colours, so its label stays readable. */
+.button[aria-disabled='true'] {
+  cursor: progress;
 }
 
 .spinner {

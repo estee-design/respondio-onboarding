@@ -30,6 +30,9 @@ export const Regular: Story = {
       <State name="Hover" look="hover">
         <OptionCard title="Someone on my team" detail="Send them what they need." />
       </State>
+      <State name="Pressed" look="active">
+        <OptionCard title="Someone on my team" detail="Send them what they need." />
+      </State>
       <State name="Focus" look="focus-visible">
         <OptionCard title="Someone on my team" detail="Send them what they need." />
       </State>

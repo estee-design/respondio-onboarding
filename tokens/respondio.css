@@ -1,0 +1,137 @@
+/* Values read from Respond.io's Workflows page on 24 December 2026. Reference only:
+   components use the names in tokens.css, which point here. */
+:root {
+  /* Type */
+  --dls-font-family: Inter, "Inter Fallback", Arial, sans-serif;
+  --dls-font-weight-normal: 400;
+  --dls-font-weight-medium: 500;
+  --dls-font-weight-semibold: 600;
+  --dls-font-weight-bold: 700;
+
+  /* Text */
+  --dls-color-text-primary: hsl(210, 13%, 18%);
+  --dls-color-text-secondary: hsl(213, 13%, 44%);
+  --dls-color-text-tertiary: hsl(212, 10%, 63%);
+  --dls-color-text-neutral: hsl(0 0% 100%);
+  --dls-color-text-disabled: hsl(240 2% 57%);
+  --dls-color-text-selected: hsl(218 100% 55%);
+  --dls-color-text-link: hsl(218 100% 63%);
+  --dls-color-text-success: hsl(135 58% 41%);
+  --dls-color-text-warning: hsl(33 100% 49%);
+  --dls-color-text-danger: hsl(3 100% 59%);
+  --dls-color-text-respond-ai: hsl(241 100% 72%);
+
+  /* Icons */
+  --dls-color-icon-primary: hsl(210, 13%, 18%);
+  --dls-color-icon-secondary: hsl(213, 13%, 44%);
+  --dls-color-icon-tertiary: hsl(240 2% 73%);
+  --dls-color-icon-disabled: hsl(240 2% 57%);
+  --dls-color-icon-selected: hsl(218 100% 55%);
+
+  /* Surfaces */
+  --dls-color-bg-neutral: hsl(0 0% 100%);
+  --dls-color-bg-navigation: hsl(218 100% 97%);
+  --dls-color-bg-nav-active: hsl(218 100% 55%);
+  --dls-color-bg-gray: hsl(240 4% 95%);
+  --dls-color-bg-gray-darker: hsl(240 3% 89%);
+  --dls-color-bg-gray-pressed: hsl(240 2% 81%);
+  --dls-color-bg-blue: hsl(218 100% 97%);
+  --dls-color-bg-blue-on-hover: hsl(218 100% 95%);
+  --dls-color-bg-info: hsl(218 100% 95%);
+  --dls-color-bg-success: hsl(135 58% 91%);
+  --dls-color-bg-warning: hsl(34 100% 91%);
+  --dls-color-bg-warning-subtle: hsl(33 100% 96%);
+  --dls-color-bg-error: hsl(4 100% 91%);
+  --dls-color-bg-respond-ai: hsl(240, 100%, 97%);
+  --dls-color-bg-avatar: hsl(218 100% 95%);
+  --dls-color-bg-badge-primary: hsl(218 100% 63%);
+  --dls-color-bg-tooltip: hsl(240 2% 25%);
+  --dls-color-bg-overlay: hsl(0, 0%, 0%, .4);
+
+  /* Tag backgrounds (raw HSL channels in the app, wrapped here) */
+  --dls-color-bg-tag-grey: hsl(240, 4%, 95%);
+  --dls-color-bg-tag-red: hsl(3, 100%, 96%);
+  --dls-color-bg-tag-yellow: hsl(48, 100%, 95%);
+  --dls-color-bg-tag-orange: hsl(34, 100%, 91%);
+  --dls-color-bg-tag-green: hsl(133, 54%, 95%);
+  --dls-color-bg-tag-blue: hsl(218, 100%, 97%);
+  --dls-color-bg-tag-indigo: hsl(240, 100%, 97%);
+  --dls-color-bg-tag-purple: hsl(279, 70%, 96%);
+
+  /* Borders */
+  --dls-color-border-default: hsl(214, 13%, 24%, .16);
+  --dls-color-border-strong: hsl(240 2% 57%);
+  --dls-color-border-on-hover: hsl(218 100% 79%);
+  --dls-color-border-selected: hsl(218 100% 55%);
+  --dls-color-border-focused: hsl(218, 100%, 39%, .08); /* raw channels in the app, wrapped here */
+  --dls-color-border-danger: hsl(3 100% 59%);
+  --dls-color-border-success: hsl(135 59% 49%);
+  --dls-color-border-warning: hsl(33 100% 49%);
+
+  /* Buttons */
+  --dls-color-button-primary: hsl(218 100% 55%);
+  --dls-color-button-primary-on-hover: hsl(218 100% 47%);
+  --dls-color-button-primary-pressed: hsl(218 100% 39%);
+  --dls-color-button-danger: hsl(3 100% 51%);
+  --dls-color-button-danger-on-hover: hsl(3 100% 43%);
+  --dls-color-button-danger-pressed: hsl(3 100% 35%);
+  --dls-color-button-warning: hsl(33 100% 49%);
+  --dls-color-button-warning-on-hover: hsl(33 100% 33%);
+  --dls-color-button-warning-pressed: hsl(33 100% 25%);
+  --dls-color-button-success: hsl(135 58% 41%);
+  --dls-color-button-success-on-hover: hsl(135 59% 33%);
+  --dls-color-button-success-pressed: hsl(135 58% 25%);
+  --dls-color-button-respond-ai: hsl(241 100% 72%);
+  --dls-color-button-respond-ai-on-hover: hsl(241, 74%, 66%);
+  --dls-color-button-respond-ai-pressed: hsl(242, 39%, 40%);
+  --dls-color-button-secondary: hsl(0 0% 100%);
+  --dls-color-button-secondary-on-hover: hsl(240, 2%, 33%, .08);
+  --dls-color-button-secondary-pressed: hsl(240, 2%, 33%, .16);
+  --dls-color-button-tertiary-on-hover: hsl(240, 2%, 33%, .08);
+  --dls-color-button-tertiary-pressed: hsl(240, 2%, 33%, .16);
+  --dls-color-button-disabled: hsl(240 3% 89%);
+
+  /* Radius */
+  --dls-radius-rectangular-4: 4px;
+  --dls-radius-rectangular-8: 8px;
+  --dls-radius-button: 8px;
+  --dls-radius-modal: 8px;
+  --dls-radius-alert: 8px;
+  --dls-radius-rounded: 128px;
+
+  /* Icon sizes */
+  --dls-text-icon-xxs: 10px;
+  --dls-text-icon-xs: 16px;
+  --dls-text-icon-sm: 18px;
+  --dls-text-icon-md: 20px;
+  --dls-text-icon-lg: 22px;
+  --dls-text-icon-xl: 24px;
+  --dls-text-icon-xxl: 48px;
+  --dls-text-icon-3xl: 62px;
+
+  /* Motion */
+  --dls-default-transition-duration: .15s;
+  --dls-default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+
+  /* Spacing */
+  --dls-spacing-0: 0;
+  --dls-spacing-2: 2px;
+  --dls-spacing-4: 4px;
+  --dls-spacing-6: 6px;
+  --dls-spacing-8: 8px;
+  --dls-spacing-10: 10px;
+  --dls-spacing-12: 12px;
+  --dls-spacing-14: 14px;
+  --dls-spacing-16: 16px;
+  --dls-spacing-20: 20px;
+  --dls-spacing-24: 24px;
+  --dls-spacing-28: 28px;
+  --dls-spacing-32: 32px;
+  --dls-spacing-36: 36px;
+  --dls-spacing-40: 40px;
+  --dls-spacing-44: 44px;
+  --dls-spacing-48: 48px;
+  --dls-spacing-52: 52px;
+  --dls-spacing-56: 56px;
+  --dls-spacing-64: 64px;
+}

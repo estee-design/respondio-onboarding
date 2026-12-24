@@ -34,7 +34,7 @@
 
 .guide {
   position: relative;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4);
   border-radius: var(--radius-medium);
   background: var(--color-guide);
   box-shadow: var(--shadow-guide);
@@ -70,10 +70,11 @@
 .step,
 .text {
   color: var(--color-text-on-guide-muted);
-  font-size: var(--font-size-small);
 }
 
 .title {
+  font-size: var(--font-size-heading);
+  letter-spacing: var(--letter-spacing-heading);
   font-weight: var(--font-weight-bold);
 }
 

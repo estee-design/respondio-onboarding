@@ -46,6 +46,12 @@ export const TryIt: Story = { name: 'Try it' };
 /** Use the suggested reply or write one, then send it. */
 export const WaitingForReply: Story = { name: 'Waiting for a reply' };
 
+/** The pointer is over the reply box. */
+export const ReplyBoxHover: Story = { name: 'Reply box hover', parameters: { pseudo: { hover: ['form'] } } };
+
+/** The reply box is selected, ready to type. */
+export const ReplyBoxFocus: Story = { name: 'Reply box focus', parameters: { pseudo: { focusWithin: ['form'] } } };
+
 /** A CoachMark can point at the reply box. */
 export const WithGuide: Story = {
   name: 'With a guide',

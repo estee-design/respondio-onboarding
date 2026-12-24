@@ -25,6 +25,9 @@ const allStates = (variant: ButtonProps['variant'], label: string, loadingLabel:
     <State name="Hover" look="hover">
       <Button variant={variant}>{label}</Button>
     </State>
+    <State name="Pressed" look="active">
+      <Button variant={variant}>{label}</Button>
+    </State>
     <State name="Focus" look="focus-visible">
       <Button variant={variant}>{label}</Button>
     </State>

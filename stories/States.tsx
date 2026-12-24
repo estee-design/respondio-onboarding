@@ -9,7 +9,7 @@ export const States = ({ children, wide = false }: { children: ReactNode; wide?:
 interface StateProps {
   name: string;
   /** Forces a style that otherwise only shows while someone uses the control. */
-  look?: 'hover' | 'focus-visible';
+  look?: 'hover' | 'active' | 'focus-visible';
   children: ReactNode;
 }
 
