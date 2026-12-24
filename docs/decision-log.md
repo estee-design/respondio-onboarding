@@ -54,7 +54,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Options considered:** the WhatsApp step; no proof of value before setup; the long sign-up.
 - **Why:** It is the only point where the tester said they would quit, it risks losing chat history, and it blocks the first checklist task.
 - **Evidence:**
-  - Recorded run: the page says "delete that account first", while "Valid phone number" turns green for a personal number that is still in use.
+  - Recorded run: the page says "delete that account first", in the middle of setup. (Corrected in decision 18.)
   - Recorded run: "Continue with this number" was clicked 5 seconds after the warning appeared, and Back was pressed five times on this page.
   - Respond.io's help centre confirms that deleting the account removes chats and that history can't be imported. [Source](https://respond.io/help/whatsapp/migrating-from-whatsapp-personal-or-whatsapp-business-app)
   - The help centre says Meta's free virtual number is for testing only, which the setup screen doesn't mention. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
@@ -101,7 +101,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** A real connection needs a business account, which is the barrier being removed. A sandbox needs nothing, and keeps practice messages away from real customers and data.
 - **Evidence:** Meta's virtual number is for testing only and still requires the Meta set-up steps. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
 - **Trade-off:** Replies are scripted, so the sandbox must always say that it is practice.
-- **Still uncertain:** Respond.io's homepage has an interactive tour that needs no sign-up. It has not been compared with this idea.
+- **Still uncertain:** Respond.io's homepage has an interactive tour that needs no sign-up. See decision 19.
 
 ## 10. Let the owner hand setup to a teammate
 
@@ -175,3 +175,38 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - The mobile app has the Inbox but no channel or workspace settings. [Source](https://respond.io/help/mobile-app/mobile-app-overview)
 - **What testing the first version showed:** it fitted a phone but was about 2.5 screens tall, and the guide covered the customer's message.
 - **Still uncertain:** How many new visitors arrive by phone. Decision 1 suggests a small share, but the message itself may be one reason it is small. The effect on conversion is not measured.
+
+## 17. Measure steps that already exist, and mark test numbers
+
+- **Date:** 2026-12-24
+- **Updates:** decision 12
+- **Strength:** Judgement
+- **Decision:** The main funnel uses five steps already in Respond.io: sign-up started, sign-up completed, Connect Channel clicked, channel connected, first reply sent. Each saves a timestamp and the duration since the step before. The main number is the share of new sign-ups who connect a real channel within 7 days. Sandbox events are extras.
+- **Options considered:** start the funnel in the sandbox; use steps that exist today.
+- **Why:** The sandbox is only one proposed fix. Existing steps can be recorded before and after any change.
+- **Why test numbers are marked (`is_test_number`):** In the recorded run, Meta's free virtual number reached the success page, so it would count as connected. It can't be used with real customers. Counting it would make the fix look better than it is.
+- **Evidence:** Meta's virtual number is for testing only. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
+- **Still uncertain:** Event names are examples, because Respond.io's own tracking can't be seen. The 20% target is a judgement until the real starting number is known.
+
+## 18. Treat the issues as free trial problems, and redefine Issue 2
+
+- **Date:** 2026-12-24
+- **Replaces:** the Issue 2 description in decision 5
+- **Strength:** Judgement
+- **Decision:** Judge every step as someone still deciding on a free trial. Issue 2 is now "Users find out what they need too late".
+- **Why:** For a paid account, business details and a longer setup are reasonable. The steps aren't wrong, but they come too early. Accepting only business accounts is also fair, so the problem is the timing.
+- **Correction:** An earlier version said the eligibility check passed a number that was still in use. That was wrong. A virtual number had already been set up on Meta's page outside the recording, so the green "Valid phone number" was correct.
+- **Also changed:** An empty Inbox on a new account is expected, so it is no longer an issue. Being web-first is reasonable, so the phone message is a side note.
+
+## 19. Offer a sandbox as well as the homepage tour
+
+- **Date:** 2026-12-24
+- **Updates:** the open question in decision 9
+- **Strength:** Proxy
+- **Decision:** Keep the sandbox, although the homepage has an interactive tour with no sign-up.
+- **Why:** The tour has 19 steps, starts with connecting channels and mostly moves on with "Next". The sandbox asks people to do three tasks themselves.
+- **Evidence:**
+  - Opinions formed by trying a product predicted purchases better than opinions formed from advertising. The study is from 1983, with 79 students and a snack product. [Source](https://www.researchgate.net/publication/258847090_Attitude-Behavior_Consistency_The_Impact_of_Product_Trial_Versus_Advertising)
+  - At one software company, using the free trial more often encouraged people to subscribe, but exploring a wider variety of software lowered it. [Source](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3945909)
+- **Evidence against:** In one vendor report, interactive demos did better than sandboxes at turning visitors into leads. Sandboxes were only 3.5% of its sample. [Source](https://www.hockeystack.com/lab-blog-posts/the-impact-of-product-experiences-on-the-buyer-journey)
+- **Still uncertain:** Nothing here proves that a sandbox beats a tour. Only the first 12 of the 19 steps were viewed. The two should be tested against each other.
