@@ -1,17 +1,81 @@
-/* Single source of truth for design values. Starting values only: the real
-   palette, type and spacing are set in Step 2, after the problem is chosen. */
+/* The only place where design values are defined. Components and screens use
+   these names, never raw values. `npm run check:tokens` enforces that. */
 :root {
-  --color-text: #1c1f23;
-  --color-text-muted: #5b636e;
-  --color-surface: #ffffff;
-  --color-link: #1f5fd6;
+  /* Colour: text */
+  --color-text: #1b1f27;
+  --color-text-muted: #566073;
+  --color-text-on-action: #ffffff;
+  --color-text-on-guide: #ffffff;
+  --color-text-on-guide-muted: #ccd3e0;
 
-  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-size-body: 1rem;
-  --font-size-title: 1.5rem;
+  /* Colour: surfaces and lines */
+  --color-canvas: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #eef1f6;
+  --color-border: #d8dee8;
+  --color-border-strong: #838da1;
+
+  /* Colour: meaning */
+  --color-action: #1a62e6;
+  --color-action-hover: #154fbd;
+  --color-action-soft: #e9f0fe;
+  --color-success: #14754a;
+  --color-success-soft: #e2f4ea;
+  --color-guide: #1b1f27;
+  --color-focus: #1a62e6;
+  --color-disabled: #e3e7ee;
+  --color-text-disabled: #6b7486;
+
+  /* Type */
+  --font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-small: 0.8125rem;
+  --font-size-body: 0.9375rem;
+  --font-size-heading: 1.125rem;
+  --font-size-title: 1.75rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 550;
+  --font-weight-bold: 650;
+  --line-height-tight: 1.25;
   --line-height-body: 1.5;
 
+  /* Spacing: 4px steps */
+  --space-1: 0.25rem;
   --space-2: 0.5rem;
+  --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Sizes */
+  --size-control: 2.5rem;
+  --size-marker: 1.75rem;
+  --size-icon: 1rem;
+  --size-guide: 17rem;
+  --size-reading: 40rem;
+  --size-list: 17rem;
+  --size-panel: 16rem;
+  --size-thread: 32rem;
+
+  /* Shape and depth */
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --radius-small: 0.375rem;
+  --radius-medium: 0.625rem;
+  --radius-large: 0.875rem;
+  --radius-full: 999px;
+  --shadow-guide: 0 0.5rem 1.5rem rgb(27 31 39 / 0.22);
+
+  /* Motion: fades and colour changes only */
+  --duration-fast: 150ms;
+  --duration-medium: 220ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-medium: 0ms;
+  }
 }

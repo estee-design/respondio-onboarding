@@ -1,0 +1,33 @@
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import styles from './Button.module.css';
+
+export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'style'> {
+  /** What pressing the button does, starting with a verb. */
+  children: ReactNode;
+  /** `primary` for the one main action on a screen, `secondary` for the rest, `quiet` for low-priority actions. */
+  variant?: 'primary' | 'secondary' | 'quiet';
+  /** Shows a spinner and blocks presses while something is in progress. */
+  loading?: boolean;
+}
+
+export function Button({
+  children,
+  variant = 'secondary',
+  loading = false,
+  disabled = false,
+  type = 'button',
+  ...rest
+}: ButtonProps) {
+  return (
+    <button
+      {...rest}
+      type={type}
+      className={`${styles.button} ${styles[variant]}`}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+    >
+      {loading && <span className={styles.spinner} aria-hidden="true" />}
+      {children}
+    </button>
+  );
+}

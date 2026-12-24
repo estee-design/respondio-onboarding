@@ -1,0 +1,101 @@
+.root {
+  position: relative;
+  scroll-margin: var(--space-12);
+}
+
+.target {
+  border-radius: var(--radius-medium);
+  transition: box-shadow var(--duration-medium) var(--ease);
+}
+
+.open .target {
+  box-shadow:
+    0 0 0 var(--space-1) var(--color-surface),
+    0 0 0 calc(var(--space-1) + var(--border-width-strong)) var(--color-action);
+}
+
+.live {
+  position: absolute;
+  z-index: 1;
+  width: min(var(--size-guide), 100%);
+  pointer-events: none;
+}
+
+.top {
+  bottom: calc(100% + var(--space-5));
+  left: 0;
+}
+
+.left {
+  top: 0;
+  right: calc(100% + var(--space-5));
+  width: var(--size-guide);
+}
+
+.guide {
+  position: relative;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-guide);
+  box-shadow: var(--shadow-guide);
+  color: var(--color-text-on-guide);
+  animation: appear var(--duration-medium) var(--ease);
+}
+
+.guide::after {
+  position: absolute;
+  width: var(--space-3);
+  height: var(--space-3);
+  background: var(--color-guide);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.top .guide::after {
+  bottom: calc(var(--space-1) * -1);
+  left: var(--space-6);
+}
+
+.left .guide::after {
+  top: var(--space-5);
+  right: calc(var(--space-1) * -1);
+}
+
+.step,
+.title,
+.text {
+  margin: 0;
+}
+
+.step,
+.text {
+  color: var(--color-text-on-guide-muted);
+  font-size: var(--font-size-small);
+}
+
+.title {
+  font-weight: var(--font-weight-bold);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 64rem) {
+  .left {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + var(--space-5));
+    left: 0;
+    width: min(var(--size-guide), 100%);
+  }
+
+  .left .guide::after {
+    top: auto;
+    right: auto;
+    bottom: calc(var(--space-1) * -1);
+    left: var(--space-6);
+  }
+}

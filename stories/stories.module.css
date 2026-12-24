@@ -1,0 +1,12 @@
+/* Room around a CoachMark so the guide is visible in its story. */
+.guideRoom {
+  max-width: var(--size-guide);
+  margin-left: calc(var(--size-guide) + var(--space-8));
+  padding-top: calc(var(--space-12) * 3);
+}
+
+@media (max-width: 64rem) {
+  .guideRoom {
+    margin-left: 0;
+  }
+}

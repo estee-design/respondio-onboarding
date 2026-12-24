@@ -7,10 +7,12 @@
     "dev": "vite",
     "storybook": "storybook dev -p 6006",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && vite build && storybook build -o dist/storybook",
-    "preview": "vite preview"
+    "build": "npm run typecheck && npm run check:tokens && vite build && storybook build -o dist/storybook",
+    "preview": "vite preview",
+    "check:tokens": "node scripts/check-tokens.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -22,6 +24,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "storybook": "^11.1.0",
+    "storybook-addon-pseudo-states": "^11.1.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   }

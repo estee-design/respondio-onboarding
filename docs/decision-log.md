@@ -47,7 +47,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 ## 5. Rank the WhatsApp connection step as the most important issue (draft)
 
 - **Date:** 2026-12-24
-- **Status:** Proposed; waiting for afterthoughts from the first run
+- **Status:** Replaced by decision 8
 - **Strength:** Evidence that the problem exists; Judgement on the ranking
 - **Decision:** Fix the "simple eligibility check" for WhatsApp in Task 2.
 - **Options considered:** the WhatsApp step; no proof of value before setup; the long sign-up.
@@ -62,7 +62,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 ## 6. Count only real channel connections as success
 
 - **Date:** 2026-12-24
-- **Status:** Proposed
+- **Status:** Partly replaced by decision 12. Counting only real channels still stands.
 - **Strength:** Judgement
 - **Decision:** The main number is the share of workspaces that start connecting WhatsApp and connect any real channel in their first session.
 - **Options considered:** completing the eligibility check; connecting WhatsApp only; connecting any real channel.
@@ -76,3 +76,62 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Decision:** Use cropped screenshots instead of linking the recordings, because the repo will be public.
 - **Why:** The recordings show account details.
 - **Trade-off:** Reviewers see stills instead of the full run.
+
+## 8. Fix "no way to try the product before setup" instead of the WhatsApp step
+
+- **Date:** 2026-12-24
+- **Replaces:** decision 5
+- **Strength:** Evidence for the problem; Judgement on the ranking
+- **Decision:** Rank the missing early proof of value first, and fix it in Task 2.
+- **Options considered:** rewriting the WhatsApp check; letting owners try the Inbox first; shortening sign-up.
+- **Why:** Business account rules belong to WhatsApp, so respond.io can explain them but not remove them. It can control what an owner sees before facing them.
+- **Evidence:**
+  - Afterthoughts from the first run: five steps expected, about fifty felt; would give up by the fifth or tenth; liked the Inbox once inside.
+  - Recording timestamps: about 33 minutes from opening sign-up to the Inbox.
+  - The Inbox tour used pictures of sample chats while the real Inbox was empty.
+- **Still uncertain:** One person's run. "Fifty steps" is how it felt, not a count.
+
+## 9. Use a sandbox outside the live product, before sign-up
+
+- **Date:** 2026-12-24
+- **Strength:** Judgement
+- **Decision:** Owners practise in a separate sandbox with sample customers. They sign up only if they like it.
+- **Options considered:** give trial users a ready-connected virtual account; use Meta's free test number; a separate sandbox.
+- **Why:** A real connection needs a business account, which is the barrier being removed. A sandbox needs nothing, and keeps practice messages away from real customers and data.
+- **Evidence:** Meta's virtual number is for testing only and still requires the Meta set-up steps. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
+- **Trade-off:** Replies are scripted, so the sandbox must always say that it is practice.
+- **Still uncertain:** respond.io's homepage has an interactive tour that needs no sign-up. It has not been compared with this idea.
+
+## 10. Let the owner hand setup to a teammate
+
+- **Date:** 2026-12-24
+- **Strength:** Judgement
+- **Decision:** After the sandbox, ask who will connect WhatsApp, and give the owner a ready-made message for a teammate.
+- **Options considered:** owner does everything; setup is delegated by default; owner chooses.
+- **Why:** The owner decides whether to buy, and an assistant can handle account details. Listing the requirements first avoids surprises halfway through.
+- **Evidence:** The requirements come from respond.io's help centre. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
+
+## 11. Point guides at the real controls
+
+- **Date:** 2026-12-24
+- **Strength:** Evidence for the problem; Judgement on the solution
+- **Decision:** Show one guide at a time, attached to the control it explains.
+- **Options considered:** a corner tour, as today; a video; attached guides.
+- **Why:** In the first run the corner tour was read as separate from the screen. Doing the task teaches it, and the task itself moves the guide on.
+- **Trade-off:** An attached guide covers part of the screen. It never blocks the control being explained.
+
+## 12. Measure real connections within 7 days
+
+- **Date:** 2026-12-24
+- **Replaces:** the main number in decision 6
+- **Strength:** Judgement
+- **Decision:** The main number is the share of new visitors who connect a real channel within 7 days.
+- **Why:** The owner may now hand setup to someone else, so "in the first session" would miss successful hand-overs. Seven days matches the trial.
+- **Guardrail:** Trial starts must not fall now that people can try the product without one.
+
+## 13. Keep the interface calm: low variety, low motion, medium density
+
+- **Date:** 2026-12-24
+- **Strength:** Judgement
+- **Decision:** On a scale of 1 to 10, layout variety is 2, motion 3 and density 4.
+- **Why:** This is a work tool for someone in a hurry on a laptop. A familiar three-column inbox is quick to understand, and fades don't slow anyone down. Most work tools are denser, but the first run found the setup screens too heavy with text.
