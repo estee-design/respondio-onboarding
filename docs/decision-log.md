@@ -238,3 +238,52 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** A first reply shows someone really using the product, while a connected channel is only setup. Paid plans show the value to Respond.io. The conversion target is lower because paying also depends on price and budget.
 - **Considered and left out:** sandbox events, a separate admin time target and counting only owners. They made the plan harder to follow and the three numbers answer the main question.
 - **Still uncertain:** Both targets and the 14 days are judgements until the real starting numbers are known.
+
+## 22. Build the admin's WhatsApp connection as the second screen
+
+- **Date:** 2026-12-24
+- **Strength:** Judgement
+- **Decision:** The Task 3 screen is where an admin connects WhatsApp, after the owner hands over the setup.
+- **Options considered:** the WhatsApp connection step; another onboarding screen.
+- **Why:** It continues the same journey and serves the second user from decision 14.
+- **How it was tested:** A new AI coding session got only the prompt and `docs/components.md`. Its output was saved before any correction, so the changes can be compared.
+- **Still uncertain:** The updated instructions have not been tried in a second new session.
+
+## 23. Treat WhatsApp Business app numbers differently from personal ones
+
+- **Date:** 2026-12-24
+- **Strength:** Evidence
+- **Decision:** Ask whether the number is not on WhatsApp, on the WhatsApp Business app, or on a personal account.
+- **Why:** Only a personal number needs its account deleted first. A WhatsApp Business app number may be able to keep its app.
+- **Evidence:** Respond.io's help centre describes this. [Source](https://respond.io/help/whatsapp/whatsapp-coexistence) The screenshot from the first run says the same (`docs/evidence/1a-delete-account-first.jpg`).
+- **Correction:** Our prompt for the second screen, and the requirement list in Issue 2, had implied that any number on WhatsApp was a problem. Both were corrected.
+
+## 24. Stay at five components, with no warning component yet
+
+- **Date:** 2026-12-24
+- **Strength:** Judgement
+- **Decision:** Show warnings as normal-size text through a shared layout class.
+- **Options considered:** a new warning component; small grey hint text; normal-size text.
+- **Why:** The AI tool used small grey text, which was too weak for a warning about deleting an account. Only one screen needs a warning today, and a new component should serve at least two.
+- **Still open:** Add a warning component if another screen needs one.
+
+## 25. Fix shared faults in the component, not in the screen
+
+- **Date:** 2026-12-24
+- **Strength:** Evidence
+- **Decision:** `Button` now keeps keyboard focus while it is loading.
+- **Why:** The second screen showed that focus was lost during the wait. Fixing `Button` helps every screen that uses it.
+
+## 26. Give the phone chat more height
+
+- **Date:** 2026-12-24
+- **Strength:** Evidence
+- **Decision:** The chat is taller on phones that have room for it.
+- **Why:** The first guide cut off the customer's message, so people could not read what they were replying to.
+
+## 27. Add a gallery that shows only what exists
+
+- **Date:** 2026-12-24
+- **Strength:** Judgement
+- **Decision:** A gallery page shows the existing components and tokens, next to Storybook.
+- **Why:** It gives other teams a quick overview. Token values are read from `tokens/tokens.css`, so they cannot go out of date.

@@ -52,7 +52,7 @@ For reference, the message shown on a phone:
 ### Issue 2: Users find out what they need too late
 
 - **Where:** Onboarding checklist → Connect Channel → WhatsApp Business Platform (API) → “simple eligibility check”.
-- **What the user sees:** The onboarding checklist only says “Connect Channel”. After clicking it, the user learns they need a phone number not used on WhatsApp, Meta Business access, a website and company details.
+- **What the user sees:** The onboarding checklist only says “Connect Channel”. After clicking it, the user learns they need a phone number that isn’t on a personal WhatsApp account, Meta Business access, a website and company details.
 - **What goes wrong:** Only accepting business accounts is reasonable. The problem is the timing.
   - The checklist doesn’t say what to prepare. If something is missing, the user has to stop halfway and go and get it.
   - Someone with a personal number is told to “delete that account first” in the middle of setup. That is a big decision to face without warning.
