@@ -1,8 +1,8 @@
-// Fails if a component or screen uses a raw colour, size or font instead of a token.
+// Fails if a component, screen or the gallery uses a raw colour, size or font instead of a token.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const files = ['components', 'screens'].flatMap((dir) =>
+const files = ['components', 'screens', 'gallery'].flatMap((dir) =>
   readdirSync(dir, { recursive: true })
     .filter((name) => /\.(css|tsx)$/.test(name))
     .map((name) => join(dir, name)),

@@ -2,7 +2,7 @@
 
 Use this file to build a new onboarding screen. It is written for designers, engineers and AI coding tools. You should not need to ask anyone or open the component source.
 
-To see every component and state, open [Storybook](https://respondio-onboarding-sandy.vercel.app/storybook).
+To see the components in use, open the [component gallery](https://respondio-onboarding-sandy.vercel.app/gallery). For every prop and state, open [Storybook](https://respondio-onboarding-sandy.vercel.app/storybook).
 
 ## The rules
 

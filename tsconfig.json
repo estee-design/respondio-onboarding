@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "components", "screens", "stories", ".storybook", "vite.config.ts"]
+  "include": ["src", "components", "screens", "gallery", "stories", ".storybook", "vite.config.ts"]
 }
