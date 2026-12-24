@@ -1,7 +1,7 @@
 # Improving respond.io onboarding
 
-- **Prototype:** _link added after the first deployment_
-- **Storybook:** _link added after the first deployment_
+- **Prototype:** https://respondio-onboarding-sandy.vercel.app
+- **Storybook:** https://respondio-onboarding-sandy.vercel.app/storybook
 - **Decision log:** [docs/decision-log.md](docs/decision-log.md)
 
 ## Task 1: Find the problem
