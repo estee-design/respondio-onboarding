@@ -281,9 +281,10 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Decision:** The chat is taller on phones that have room for it.
 - **Why:** The first guide cut off the customer's message, so people could not read what they were replying to.
 
-## 27. Add a gallery that shows only what exists
+## 27. Improve Storybook instead of adding a separate gallery
 
 - **Date:** 2026-12-24
 - **Strength:** Judgement
-- **Decision:** A gallery page shows the existing components and tokens, next to Storybook.
-- **Why:** It gives other teams a quick overview. Token values are read from `tokens/tokens.css`, so they cannot go out of date.
+- **Decision:** Drop the gallery page that was tried for Task 3, and improve the existing Storybook instead.
+- **Options considered:** a standalone component gallery; Storybook only.
+- **Why:** The gallery did the same job as Storybook. One place is easier for other teams to find and for us to keep up to date.
