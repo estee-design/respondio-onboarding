@@ -176,7 +176,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **What testing the first version showed:** it fitted a phone but was about 2.5 screens tall, and the guide covered the customer's message.
 - **Still uncertain:** How many new visitors arrive by phone. Decision 1 suggests a small share, but the message itself may be one reason it is small. The effect on conversion is not measured.
 
-## 17. Measure steps that already exist, and mark test numbers
+## 17. Measure steps that already exist, and mark virtual numbers
 
 - **Date:** 2026-12-24
 - **Updates:** decision 12
@@ -184,7 +184,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Decision:** The main funnel uses five steps already in Respond.io: sign-up started, sign-up completed, Connect Channel clicked, channel connected, first reply sent. Each saves a timestamp and the duration since the step before. The main number is the share of new sign-ups who connect a real channel within 7 days. Sandbox events are extras.
 - **Options considered:** start the funnel in the sandbox; use steps that exist today.
 - **Why:** The sandbox is only one proposed fix. Existing steps can be recorded before and after any change.
-- **Why test numbers are marked (`is_test_number`):** In the recorded run, Meta's free virtual number reached the success page, so it would count as connected. It can't be used with real customers. Counting it would make the fix look better than it is.
+- **Why virtual numbers are marked (`is_virtual_number`):** In the recorded run, Meta's free virtual number reached the success page, so it would count as connected. It can't be used with real customers. Counting it would make the fix look better than it is.
 - **Evidence:** Meta's virtual number is for testing only. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
 - **Still uncertain:** Event names are examples, because Respond.io's own tracking can't be seen. The 20% target is a judgement until the real starting number is known.
 
