@@ -135,3 +135,27 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Strength:** Judgement
 - **Decision:** On a scale of 1 to 10, layout variety is 2, motion 3 and density 4.
 - **Why:** This is a work tool for someone in a hurry on a laptop. A familiar three-column inbox is quick to understand, and fades don't slow anyone down. Most work tools are denser, but the first run found the setup screens too heavy with text.
+
+## 14. Design for two people: the owner decides, the admin sets up
+
+- **Date:** 2026-12-24
+- **Extends:** decisions 2 and 10
+- **Strength:** Judgement on the split; Proxy for the time target
+- **Decision:** Keep the owner as the main user. Treat the admin or assistant as a second user with a different goal, and aim for 10 minutes or less of active work to connect a real channel.
+- **Options considered:** one journey for everyone; separate journeys for owner and admin.
+- **Why:** An owner who is still deciding leaves when stuck. An admin who was asked to do the setup, with accounts ready, keeps going. The same 15 minutes is acceptable to one and not to the other.
+- **Evidence:**
+  - SleekFlow, a direct competitor, states approximately 10–15 minutes to connect the WhatsApp Business API. [Source](https://help.sleekflow.io/en_US/whatsapp/connecting-your-whatsapp-business-api-account?kb_language=en_US)
+  - Whautomate states 5 to 15 minutes when documents and the phone number are ready. [Source](https://whautomate.com/whatsapp-embedded-signup)
+  - Userpilot's 2025 benchmark of 547 companies gives about 1 day 12 hours from sign-up to first value. [Source](https://userpilot.com/blog/time-to-value)
+- **Still uncertain:** The admin's 10 to 15 minutes is an estimate, not a recorded run. The competitor figures are their own claims. The Userpilot figure counts elapsed time, and its pages disagree on whether it is an average or a median.
+
+## 15. Keep the sandbox to three tasks
+
+- **Date:** 2026-12-24
+- **Strength:** Proxy
+- **Decision:** Reply, label, assign. Nothing else is guided.
+- **Options considered:** the current five-step tour; three tasks; a longer path that includes AI Agents and templates.
+- **Why:** These were the most useful parts of the Inbox in the first run, and shorter guides are finished more often.
+- **Evidence:** Chameleon's 2025 data shows 72% completion for three-step tours, 74% for four steps and 16% for seven or more. [Source](https://www.chameleon.io/blog/mastering-product-tours)
+- **Still uncertain:** Chameleon sells tour software, and its data covers tours in general, not sandboxes.

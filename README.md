@@ -80,6 +80,22 @@ Times come from the recording timestamps and include short gaps between recordin
 
 I first ranked the WhatsApp step highest because it had the most dramatic moment. Looking back at the whole journey changed my mind: that step hurts so much because nothing before it had shown me a reason to continue.
 
+### Two people, two time limits
+
+| | Owner | Admin or assistant |
+| --- | --- | --- |
+| Goal | Decide whether respond.io is worth it | Finish the setup they were asked to do |
+| If they get stuck | Leaves | Keeps trying |
+| Starts with | Often a personal WhatsApp number | The business accounts already prepared |
+| Time in my run | About 33 minutes to the Inbox | Not measured. My estimate is 10 to 15 minutes |
+| Target | First practice reply in under 2 minutes | Real channel connected in 10 minutes or less of active work |
+
+**Is 10 to 15 minutes good for the admin?** Yes, it is normal for this task, if the accounts are ready. SleekFlow, a direct competitor, says connecting the WhatsApp Business API takes [approximately 10–15 minutes](https://help.sleekflow.io/en_US/whatsapp/connecting-your-whatsapp-business-api-account?kb_language=en_US). Whautomate says [5 to 15 minutes](https://whautomate.com/whatsapp-embedded-signup) when the documents and phone number are ready. These are the companies' own claims, not independent tests.
+
+Across software generally, Userpilot's 2025 benchmark of 547 companies puts the typical time from sign-up to first value at [about a day and a half](https://userpilot.com/blog/time-to-value). That counts elapsed time, including nights and breaks, so it is background only and does not show that 15 minutes of active work is fast.
+
+The same 15 minutes is still too long for an owner who hasn't seen the product. That is why the two journeys are separated.
+
 ### How to measure it
 
 **Funnel**, in PostHog or Pendo. Count people until the trial starts, then link them to their workspace.
@@ -96,6 +112,7 @@ I first ranked the WhatsApp step highest because it had the most dramatic moment
 
 - **Main number:** the share of new visitors who connect a real channel within 7 days. Sandbox chats and test numbers do not count.
 - **Early signal:** the time until someone sends their first reply, practice or real. In my run a real Inbox took about 33 minutes. The target is under 2 minutes.
+- **For admins:** median active minutes from opening the WhatsApp page to `channel_connected`, for people who chose `teammate`. The target is 10 minutes or less.
 - **Guardrails:** trial starts must not fall, and `first_customer_reply_sent` must not fall. If people enjoy the sandbox and never connect, the fix has only moved the problem.
 - **What tells me it worked:** in an A/B test, half of new visitors start with the sandbox and half see today's flow. The main number rises by at least 20% relative to today's flow (for example, from 10% to 12%), the result is statistically significant and no guardrail gets worse. I don't know respond.io's real numbers, so both the 20% and the example are placeholders until the baseline is measured.
 
@@ -124,7 +141,7 @@ I first ranked the WhatsApp step highest because it had the most dramatic moment
 
 - **A sandbox, not a real test channel.** A shared WhatsApp number would still depend on Meta's business rules, and practice messages could reach real people. The trade-off is that replies are scripted, so every screen says these are practice chats.
 - **Outside the live product and before sign-up.** Owners can judge the product without giving any details, and practice data never mixes with real customer data. The trade-off is that respond.io learns less about people who leave early.
-- **Three tasks only: reply, label, assign.** These are the parts of the Inbox I found useful straight away. AI Agents and templates are left out to keep it short.
+- **Three tasks only: reply, label, assign.** These are the parts of the Inbox I found useful straight away. AI Agents and templates are left out to keep it short. In Chameleon's 2025 data, [three-step tours were completed 72% of the time, against 16% for seven steps or more](https://www.chameleon.io/blog/mastering-product-tours).
 - **Guides never block the screen.** People can ignore them and explore, and tasks can be done in any order.
 - **Handing over setup is a main option.** The person who buys is often not the person who configures. The message also asks the teammate not to delete the current WhatsApp account, which addresses the worst moment in Issue 2.
 - **Low motion and short copy.** The audience is impatient and working, so movement is limited to fades and each guide has one sentence of explanation.
