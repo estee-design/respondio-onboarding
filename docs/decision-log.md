@@ -43,3 +43,36 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Options considered:** plain HTML and CSS; separate Vercel projects for the prototype and Storybook; one combined project.
 - **Why:** Typed props give other teams and AI tools a clear contract for each component. One deployment keeps the prototype and Storybook on the same version.
 - **Trade-off:** If either build fails, neither is updated.
+
+## 5. Rank the WhatsApp connection step as the most important issue (draft)
+
+- **Date:** 2026-12-24
+- **Status:** Proposed; waiting for afterthoughts from the first run
+- **Strength:** Evidence that the problem exists; Judgement on the ranking
+- **Decision:** Fix the "simple eligibility check" for WhatsApp in Task 2.
+- **Options considered:** the WhatsApp step; no proof of value before setup; the long sign-up.
+- **Why:** It is the only point where the tester said they would quit, it risks losing chat history, and it blocks the first checklist task.
+- **Evidence:**
+  - Recorded run: the page says "delete that account first", while "Valid phone number" turns green for a personal number that is still in use.
+  - Recorded run: "Continue with this number" was clicked 5 seconds after the warning appeared, and Back was pressed five times on this page.
+  - respond.io's help centre confirms that deleting the account removes chats and that history can't be imported. [Source](https://respond.io/help/whatsapp/migrating-from-whatsapp-personal-or-whatsapp-business-app)
+  - The help centre says Meta's free virtual number is for testing only, which the setup screen doesn't mention. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
+- **Still uncertain:** One run doesn't show how common this is. Owners using a personal number may also be smaller than respond.io's core customer. Against that, sign-up offers "1-10" as a team size and the check has an option for personal WhatsApp numbers, so the product already expects them.
+
+## 6. Count only real channel connections as success
+
+- **Date:** 2026-12-24
+- **Status:** Proposed
+- **Strength:** Judgement
+- **Decision:** The main number is the share of workspaces that start connecting WhatsApp and connect any real channel in their first session.
+- **Options considered:** completing the eligibility check; connecting WhatsApp only; connecting any real channel.
+- **Why:** Completing the check proves nothing, because it currently passes everyone. Counting any channel means that guiding someone to a better first channel is a success.
+- **Still uncertain:** The 20% target is a placeholder until the real baseline is known.
+
+## 7. Keep personal details out of the evidence
+
+- **Date:** 2026-12-24
+- **Strength:** Judgement
+- **Decision:** Use cropped screenshots instead of linking the recordings, because the repo will be public.
+- **Why:** The recordings show account details.
+- **Trade-off:** Reviewers see stills instead of the full run.
