@@ -209,7 +209,8 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - Opinions formed by trying a product predicted purchases better than opinions formed from advertising. The study is from 1983, with 79 students and a snack product. [Source](https://www.researchgate.net/publication/258847090_Attitude-Behavior_Consistency_The_Impact_of_Product_Trial_Versus_Advertising)
   - At one software company, using the free trial more often encouraged people to subscribe, but exploring a wider variety of software lowered it. [Source](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3945909)
 - **Evidence against:** In one vendor report, interactive demos did better than sandboxes at turning visitors into leads. Sandboxes were only 3.5% of its sample. [Source](https://www.hockeystack.com/lab-blog-posts/the-impact-of-product-experiences-on-the-buyer-journey)
-- **Still uncertain:** Nothing here proves that a sandbox beats a tour. Only the first 12 of the 19 steps were viewed. The two should be tested against each other.
+- **Still uncertain:** Nothing here proves that a sandbox beats a tour. Only the first 12 of the 19 steps were viewed.
+- **Changed later:** The sandbox moved to after sign-up (decision 20), so the two now do different jobs. The tour helps a visitor decide to sign up, and the sandbox helps a new user decide to continue with setup. A direct comparison is no longer needed.
 
 ## 20. Open the sandbox after sign-up, not before
 
