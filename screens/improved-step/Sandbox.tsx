@@ -29,7 +29,7 @@ const startingProgress = (): Record<string, Progress> =>
   );
 
 /** The improved step: do the daily work first, with guides that point at the real controls. */
-export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; onLeave: () => void }) {
+export function Sandbox({ onConnect, onLeave }: { onConnect: () => void; onLeave: () => void }) {
   const [activeId, setActiveId] = useState(chats[0].id);
   const [progress, setProgress] = useState(startingProgress);
   const [done, setDone] = useState({ reply: false, stage: false, owner: false });
@@ -121,8 +121,8 @@ export function Sandbox({ onStartTrial, onLeave }: { onStartTrial: () => void; o
           </div>
           {finished ? (
             <div className={styles.actions}>
-              <Button variant="primary" onClick={onStartTrial}>
-                Start free trial
+              <Button variant="primary" onClick={onConnect}>
+                Connect my channels
               </Button>
               <Button onClick={restart}>Try again</Button>
             </div>

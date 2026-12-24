@@ -28,7 +28,7 @@ export function App() {
     window.location.hash = next;
   };
 
-  if (screen === 'sandbox') return <Sandbox onStartTrial={go('setup')} onLeave={go('start')} />;
+  if (screen === 'sandbox') return <Sandbox onConnect={go('setup')} onLeave={go('start')} />;
   if (screen === 'setup') return <Setup onBack={go('sandbox')} />;
   return <Start onOpenSandbox={go('sandbox')} />;
 }

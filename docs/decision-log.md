@@ -101,6 +101,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** A real connection needs a business account, which is the barrier being removed. A sandbox needs nothing, and keeps practice messages away from real customers and data.
 - **Evidence:** Meta's virtual number is for testing only and still requires the Meta set-up steps. [Source](https://respond.io/help/whatsapp/whatsapp-business-api-quick-start)
 - **Trade-off:** Replies are scripted, so the sandbox must always say that it is practice.
+- **Changed later:** The sandbox now comes after sign-up. See decision 20.
 - **Still uncertain:** Respond.io's homepage has an interactive tour that needs no sign-up. See decision 19.
 
 ## 10. Let the owner hand setup to a teammate
@@ -209,3 +210,29 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - At one software company, using the free trial more often encouraged people to subscribe, but exploring a wider variety of software lowered it. [Source](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3945909)
 - **Evidence against:** In one vendor report, interactive demos did better than sandboxes at turning visitors into leads. Sandboxes were only 3.5% of its sample. [Source](https://www.hockeystack.com/lab-blog-posts/the-impact-of-product-experiences-on-the-buyer-journey)
 - **Still uncertain:** Nothing here proves that a sandbox beats a tour. Only the first 12 of the 19 steps were viewed. The two should be tested against each other.
+
+## 20. Open the sandbox after sign-up, not before
+
+- **Date:** 2026-12-24
+- **Replaces:** the "before sign-up" part of decision 9
+- **Strength:** Judgement
+- **Decision:** People create an account first, then try the sandbox. Only connecting a channel is left until later.
+- **Options considered:** a sandbox open to anyone; a sandbox after sign-up.
+- **Why:** An account lets Respond.io know who is using the sandbox, which helps protect it from misuse, for example by competitors. Asking for some details before a free trial is also fair.
+- **Evidence:** In the first run, sign-up took about 4 of the 33 minutes. Most of the wait came after it, so the main delay is still removed.
+- **Trade-off:** Owners still go through the full sign-up (Issue 3) before they can try the Inbox. Shortening it is listed under "With more time".
+- **Also changed:** On a phone, today's "use a desktop" message would need to move to after the sandbox.
+
+## 21. Measure first replies and paid plans, not only connections
+
+- **Date:** 2026-12-24
+- **Replaces:** the main number in decisions 12 and 17
+- **Strength:** Judgement
+- **Decision:** The fix worked if all three are true:
+  - `signup_completed` stays the same or rises.
+  - `first_reply_rate` (`first_reply_sent` ÷ `signup_completed`, within 7 days) rises by 20% or more.
+  - `conversion_rate` (`plan_purchased` ÷ `signup_completed`, within 14 days) rises by 10% or more.
+- **Options considered:** channel connection rate; first reply rate; tracking owners only.
+- **Why:** A first reply shows someone really using the product, while a connected channel is only setup. Paid plans show the value to Respond.io. The conversion target is lower because paying also depends on price and budget.
+- **Considered and left out:** sandbox events, a separate admin time target and counting only owners. They made the plan harder to follow and the three numbers answer the main question.
+- **Still uncertain:** Both targets and the 14 days are judgements until the real starting numbers are known.

@@ -4,7 +4,7 @@ import { Button, ChecklistItem } from '../components';
 const meta = {
   title: 'Components/ChecklistItem',
   component: ChecklistItem,
-  args: { step: 1, title: 'Answer a practice customer', detail: 'Three quick tasks. No sign-up needed.' },
+  args: { step: 1, title: 'Answer a practice customer', detail: 'Three quick tasks. No phone number needed.' },
   decorators: [(Story) => <ol>{Story()}</ol>],
 } satisfies Meta<typeof ChecklistItem>;
 
