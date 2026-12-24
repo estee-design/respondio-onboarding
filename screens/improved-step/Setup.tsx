@@ -54,7 +54,7 @@ export function Setup({ onBack, onConnect }: { onBack: () => void; onConnect: ()
   return (
     <>
       <header className={styles.bar}>
-        <p className={styles.brand}>Respond.io</p>
+        <p className={styles.brand}>Connect a channel</p>
         <Button variant="quiet" onClick={onBack}>
           Back to the sandbox
         </Button>

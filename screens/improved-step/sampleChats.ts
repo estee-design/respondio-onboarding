@@ -12,7 +12,12 @@ export interface Chat {
   answer: string;
 }
 
-export const stages = ['New Lead', 'Hot Lead', 'Payment', 'Customer'];
+export const stages = [
+  { name: 'New Lead', emoji: '🆕' },
+  { name: 'Hot Lead', emoji: '🔥' },
+  { name: 'Payment', emoji: '💵' },
+  { name: 'Customer', emoji: '🤩' },
+];
 
 export const team = [
   { id: 'you', name: 'You', initials: 'Y', role: 'Owner' },

@@ -101,14 +101,162 @@
   gap: var(--space-3);
 }
 
-/* Sandbox */
+.icon {
+  display: block;
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+/* The frame of the real product: areas on the left, the screen beside it. */
+.app {
+  display: grid;
+  grid-template-columns: var(--size-rail) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  height: 100dvh;
+  padding: var(--space-4) 0;
+  border-right: var(--border-width) solid var(--color-border);
+  background: var(--color-surface-navigation);
+}
+
+.area {
+  display: grid;
+  place-items: center;
+  height: var(--size-control);
+  border-left: var(--border-width-strong) solid transparent;
+  color: var(--color-text-muted);
+}
+
+a.area {
+  color: var(--color-text);
+}
+
+a.area:hover {
+  background: var(--color-action-soft-pressed);
+}
+
+.area.activeArea {
+  border-left-color: var(--color-action);
+  color: var(--color-action);
+}
+
+.banner {
+  padding: var(--space-3) var(--space-6);
+  background: var(--color-surface-info);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Welcome pop-up */
+.welcome {
+  width: min(var(--size-dialog), calc(100% - var(--space-8)));
+  max-width: none;
+  max-height: calc(100dvh - var(--space-8));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.welcome::backdrop {
+  background: var(--color-overlay);
+}
+
+.welcomeBar,
+.welcomeActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+}
+
+.welcomeBar {
+  justify-content: space-between;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.welcomeActions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.welcomeBody {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-6);
+  padding: var(--space-5) var(--space-5) var(--space-2);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.featureIcon {
+  padding: var(--space-2);
+  border-radius: var(--radius-medium);
+  background: var(--color-action-soft);
+  color: var(--color-action);
+}
+
+.video {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  aspect-ratio: 16 / 9;
+  padding: var(--space-4);
+  border-radius: var(--radius-large);
+  background: var(--color-surface-info);
+  text-align: center;
+}
+
+.play {
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-medium);
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+}
+
+/* Sandbox: the real Inbox, from left to right. */
+.sandbox,
+.workspace {
+  display: grid;
+}
+
+.sandbox {
+  min-height: 100dvh;
+}
+
+.workspace {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
 .status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4) var(--space-8);
-  padding: var(--space-5) var(--space-6) 0;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-surface-info);
 }
 
 .steps {
@@ -121,19 +269,65 @@
 
 .inbox {
   display: grid;
-  grid-template-columns: var(--size-list) minmax(0, 1fr) var(--size-panel);
-  align-items: start;
-  gap: var(--space-5);
-  padding: var(--space-5) var(--space-6) var(--space-8);
+  grid-template-columns: var(--size-folders) var(--size-list) minmax(0, 1fr) var(--size-panel);
+  background: var(--color-surface);
 }
 
 .inbox:focus {
   outline: none;
 }
 
+.status .title {
+  font-size: var(--font-size-heading);
+}
+
+.status .intro {
+  flex: 1;
+  min-width: var(--size-folders);
+}
+
+.folders,
+.chats {
+  align-content: start;
+  padding: var(--space-4);
+  border-right: var(--border-width) solid var(--color-border);
+}
+
+.folders {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.counts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-muted);
+}
+
+.counts li {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.counts li span:last-child {
+  margin-left: auto;
+}
+
+/* Long chats scroll inside the Conversation, so the reply box stays in view. */
+.thread {
+  display: grid;
+  min-height: var(--size-thread);
+  contain: size;
+}
+
 .panel {
   display: grid;
-  gap: var(--space-6);
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border-left: var(--border-width) solid var(--color-border);
 }
 
 /* Phone only: the wider layouts show every part of the Inbox at once. */
@@ -141,22 +335,63 @@
   display: none;
 }
 
+@media (max-width: 80rem) {
+  .inbox {
+    grid-template-columns: var(--size-list) minmax(0, 1fr) var(--size-panel);
+  }
+
+  .folders {
+    display: none;
+  }
+}
+
 @media (max-width: 64rem) {
   .inbox {
+    grid-template-rows: minmax(var(--size-thread), 1fr) auto;
     grid-template-columns: var(--size-list) minmax(0, 1fr);
+  }
+
+  .chats {
+    grid-row: 1 / -1;
   }
 
   .panel {
     grid-column: 2;
+    border-top: var(--border-width) solid var(--color-border);
+    border-left: 0;
   }
 }
 
 @media (max-width: 44rem) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail {
+    display: none;
+  }
+
   .bar,
-  .status,
-  .inbox {
+  .banner,
+  .status {
     padding-right: var(--space-4);
     padding-left: var(--space-4);
+  }
+
+  .welcomeBody {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4);
+  }
+
+  .welcomeActions {
+    display: grid;
+    justify-content: stretch;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+
+  /* The video would push the actions off the screen. */
+  .video {
+    display: none;
   }
 
   .page {
@@ -164,44 +399,43 @@
   }
 
   .inbox {
+    grid-template-rows: minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chats {
+    border-right: 0;
   }
 
   .panel {
     grid-column: 1;
+    padding: var(--space-4);
+    border-top: 0;
   }
 
   /* One view at a time with tabs in thumb reach, like a chat app. */
   .sandbox {
     display: grid;
-    grid-template-rows: auto 1fr auto;
-    min-height: 100dvh;
+    grid-template-rows: 1fr auto;
   }
 
-  .status {
-    padding-top: var(--space-4);
+  .status .intro {
+    min-width: 0;
+  }
+
+  .status .steps {
+    order: 1;
+    width: 100%;
   }
 
   .steps {
     gap: var(--space-2) var(--space-4);
   }
 
-  .inbox {
-    padding-top: var(--space-4);
-    padding-bottom: var(--space-4);
-  }
-
   .inbox:not([data-view='chats']) .chats,
   .inbox:not([data-view='chat']) .thread,
   .inbox:not([data-view='details']) .panel {
     display: none;
-  }
-
-
-  /* The messages scroll inside the chat, so the reply box stays in view. */
-  .thread {
-    display: grid;
-    grid-template-rows: var(--size-thread);
   }
 
   .next {

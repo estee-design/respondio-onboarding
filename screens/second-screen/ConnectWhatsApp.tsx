@@ -89,7 +89,7 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
   return (
     <>
       <header className={styles.bar}>
-        <p className={styles.brand}>Respond.io</p>
+        <p className={styles.brand}>Connect a channel</p>
         {!finished && (
           <Button variant="quiet" onClick={onBack}>
             Back

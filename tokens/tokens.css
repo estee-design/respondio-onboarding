@@ -18,6 +18,10 @@
   --color-canvas: var(--dls-color-bg-gray);
   --color-surface: var(--dls-color-bg-neutral);
   --color-surface-sunken: var(--dls-color-bg-gray);
+  --color-surface-navigation: var(--dls-color-bg-navigation);
+  /* One step lighter than their info blue, so grey text on it stays readable. */
+  --color-surface-info: var(--dls-color-bg-blue);
+  --color-overlay: var(--dls-color-bg-overlay);
   --color-border: var(--dls-color-border-default);
   --color-border-strong: var(--dls-color-border-strong);
   --color-border-hover: var(--dls-color-border-on-hover);
@@ -69,6 +73,9 @@
   --size-marker: 1.75rem;
   --size-icon: var(--dls-text-icon-xs);
   --size-guide: 17rem;
+  --size-rail: 3rem;
+  --size-folders: 13rem;
+  --size-dialog: 56rem;
   --size-reading: 40rem;
   --size-list: 17rem;
   --size-panel: 16rem;

@@ -66,13 +66,18 @@ export function Conversation({
   return (
     <section className={styles.conversation} aria-labelledby={`${id}-name`}>
       <header className={styles.header}>
-        <h2 id={`${id}-name`} className={styles.name}>
-          {contactName}
-        </h2>
-        <p className={styles.note}>
-          {channel}
-          {note && `. ${note}`}
-        </p>
+        <span className={styles.avatar} aria-hidden="true">
+          {contactName.charAt(0)}
+        </span>
+        <div>
+          <h2 id={`${id}-name`} className={styles.name}>
+            {contactName}
+          </h2>
+          <p className={styles.note}>
+            {channel}
+            {note && `. ${note}`}
+          </p>
+        </div>
       </header>
 
       <div ref={log} className={styles.log} role="log" aria-label={`Messages with ${contactName}`} tabIndex={0}>

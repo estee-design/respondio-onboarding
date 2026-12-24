@@ -5,14 +5,28 @@
   height: 100%;
   min-height: var(--size-thread);
   padding: var(--space-5);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-large);
   background: var(--color-surface);
 }
 
 .header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   padding-bottom: var(--space-3);
   border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  border-radius: var(--radius-full);
+  background: var(--color-action-soft);
+  color: var(--color-text-action);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
 }
 
 .name {
@@ -82,7 +96,7 @@
   padding: var(--space-3);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-medium);
-  background: var(--color-surface-sunken);
+  background: var(--color-surface);
   transition: border-color var(--duration-fast) var(--ease);
 }
 

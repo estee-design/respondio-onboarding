@@ -59,7 +59,7 @@ These classes only decide where things sit. They already work on desktop and pho
 | Class | Put it on | Use it for |
 | --- | --- | --- |
 | `bar` | `header` | The strip at the top of the page |
-| `brand` | `p` in `bar` | The product name |
+| `brand` | `p` in `bar` | The product name, or the area the screen belongs to |
 | `page` | `main` | A centred column with space between its children |
 | `intro` | `div` | Groups the title and lead |
 | `title` | `h1` | The page title. One per screen |
@@ -74,7 +74,9 @@ These classes only decide where things sit. They already work on desktop and pho
 | `actions` | `div` | A row of `Button`s, with an optional `hint` |
 | `hint` | `p` | Small supporting text that people can skip. It can stand alone or sit in `actions` |
 
-The other classes in that file (`sandbox`, `status`, `inbox`, `chats`, `thread`, `panel`, `group`, `tabs`, `next`, `practice`) belong to the three-column Inbox. Do not use them on normal pages.
+The other classes in that file belong to the practice Inbox, the welcome pop-up and the product frame. Do not use them on normal pages.
+
+`screens/AppShell.tsx` adds the product frame, with the areas down the left side. `src/App.tsx` puts it around a screen, so a new page does not add it itself. The frame and the welcome pop-up are parts of the prototype's screens, not components.
 
 ## Tokens
 
