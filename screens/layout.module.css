@@ -143,7 +143,14 @@
   color: var(--color-text);
 }
 
-a.area:hover {
+button.area {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.area:hover {
   background: var(--color-action-soft-pressed);
 }
 
@@ -379,7 +386,7 @@ a.area:hover {
 }
 
 .welcomeActions {
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-5);
 }
 
 .welcomeNote {

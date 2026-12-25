@@ -68,6 +68,8 @@ export interface SandboxProps {
   onPractice: (change: (now: Practice) => Practice) => void;
   /** How many of the guide's steps are done. */
   guideDone: number;
+  /** True for a moment after people press Connect channel. */
+  connecting: boolean;
   /** True once a channel is connected, so the bar stops asking for one. */
   connected: boolean;
   onConnect: () => void;
@@ -77,7 +79,7 @@ export interface SandboxProps {
 }
 
 /** The improved step: do the daily work first, with guides that point at the real controls. */
-export function Sandbox({ practice, onPractice, guideDone, connected, onConnect, onLeave, onFinish }: SandboxProps) {
+export function Sandbox({ practice, onPractice, guideDone, connecting, connected, onConnect, onLeave, onFinish }: SandboxProps) {
   const [activeId, setActiveId] = useState(chats[0].id);
   const { chats: progress, done, guiding, asked } = practice;
   const [view, setView] = useState<View>('chat');
@@ -223,6 +225,11 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
     if (!guiding) heading.current?.focus({ preventScroll: true });
   }, [guiding]);
 
+  // The pressed button goes away once a channel is connected, or straight away in the menus.
+  useEffect(() => {
+    if (connecting || connected) heading.current?.focus({ preventScroll: true });
+  }, [connecting, connected]);
+
   // Bring the result into view, wherever the last task was finished.
   useEffect(() => {
     if (!finished) return;
@@ -241,10 +248,10 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
   const practiceBar = (
     <header className={styles.practiceBar}>
       {/* On phones the button below already says it, so the title only shows once there is no button. */}
-      <div className={`${styles.practiceText} ${connected ? '' : styles.spokenOnPhone}`} aria-live="polite">
-        <Icon name={connected || finished ? 'circle-tick' : 'info'} />
+      <div className={`${styles.practiceText} ${connected || connecting ? '' : styles.spokenOnPhone}`} aria-live="polite">
+        <Icon name={connected || (finished && !connecting) ? 'circle-tick' : 'info'} />
         <h1 ref={heading} className={styles.heading} tabIndex={-1}>
-          {connected ? 'Your channel is connected' : finished ? 'Well done! Connect your channel now' : 'Connect your channel now'}
+          {connected ? 'Sample channel connected' : connecting ? 'Connecting a sample channel' : finished ? 'Well done! Connect your channel now' : 'Connect your channel now'}
         </h1>
       </div>
       {/* With a mouse, the first two show only an icon and unfold their name on hover or keyboard focus. */}
@@ -272,8 +279,8 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
           </Button>
         </div>
         {!connected && (
-          <Button variant="primary" onClick={onConnect}>
-            Connect channel
+          <Button variant="primary" loading={connecting} onClick={onConnect}>
+            {connecting ? 'Connecting' : 'Connect channel'}
           </Button>
         )}
       </div>
@@ -396,8 +403,16 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
   );
 
   return (
-    <AppShell current="inbox" connected={connected} done={guideDone} banner={practiceBar}>
-      {prompting && <ConnectPrompt onConnect={onConnect} onClose={() => setPrompting(false)} />}
+    <AppShell current="inbox" onConnect={connected || connecting ? undefined : onConnect} done={guideDone} banner={practiceBar}>
+      {prompting && (
+        <ConnectPrompt
+          onConnect={() => {
+            setPrompting(false);
+            onConnect();
+          }}
+          onClose={() => setPrompting(false)}
+        />
+      )}
       <main ref={inbox} className={styles.inbox} data-view={view} tabIndex={-1}>
         <section className={styles.folders} aria-labelledby="folders-heading">
           <div className={styles.columnTop}>
@@ -428,7 +443,7 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
               </Fragment>
             ))}
           </div>
-          {!connected && (
+          {!connected && !connecting && (
             <div className={styles.foldersEnd}>
               <Button onClick={onConnect}>
                 <Icon name="link" small />

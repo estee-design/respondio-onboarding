@@ -30,7 +30,7 @@ export interface GuideProps {
 export function Guide({ practised, connected, seen, onOpenSandbox, onPractiseAgain, onConnect }: GuideProps) {
   const done = Number(practised) + Number(connected);
   return (
-    <AppShell current="guide" connected={connected} done={done}>
+    <AppShell current="guide" onConnect={connected ? undefined : onConnect} done={done}>
       <main className={styles.guidePage}>
         <div className={styles.guideTop}>
           <h1 className={styles.title} tabIndex={-1}>
@@ -76,9 +76,11 @@ export function Guide({ practised, connected, seen, onOpenSandbox, onPractiseAga
             title="Connect Channels to unify messaging and calls"
             detail="Chat and call customers from apps like WhatsApp, Messenger, and TikTok, connected as Channels in one unified inbox."
             action={
-              <Button variant={practised && !connected ? 'primary' : 'secondary'} onClick={onConnect}>
-                Connect Channel
-              </Button>
+              !connected && (
+                <Button variant={practised ? 'primary' : 'secondary'} onClick={onConnect}>
+                  Connect Channel
+                </Button>
+              )
             }
             picture={
               <div className={styles.orbit}>
