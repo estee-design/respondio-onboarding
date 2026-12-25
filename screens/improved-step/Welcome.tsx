@@ -11,7 +11,7 @@ const features: { icon: IconName; name: string }[] = [
   { icon: 'reports', name: 'Reports' },
 ];
 
-/** The first thing a new user sees today, plus one new action: try the Inbox straight away. */
+/** The first thing a new user sees today. Explore now opens the practice Inbox straight away, not the checklist behind it. */
 export function Welcome({ onOpenSandbox, onClose }: { onOpenSandbox: () => void; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -68,9 +68,9 @@ export function Welcome({ onOpenSandbox, onClose }: { onOpenSandbox: () => void;
       </div>
       <footer className={styles.welcomeActions}>
         <p className={styles.welcomeNote}>New here? Answer a practice customer first. No channel needed.</p>
-        <Button onClick={onClose}>Explore now</Button>
+        <Button onClick={onClose}>Onboarding checklist</Button>
         <Button variant="primary" onClick={onOpenSandbox}>
-          Open the sandbox
+          Explore now
         </Button>
       </footer>
     </dialog>
