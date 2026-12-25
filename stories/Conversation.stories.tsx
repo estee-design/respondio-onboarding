@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChannelIcon, Conversation, type ConversationProps } from '../components';
+import { Button, ChannelIcon, Conversation, Icon, type ConversationProps } from '../components';
 import styles from './stories.module.css';
 
 /** Keeps the messages, as a real screen would, so replies appear when they are sent. */
@@ -61,7 +61,29 @@ export const ReplyBoxFocus: Story = { name: 'Reply box focus', parameters: { pse
 /** A CoachMark can point at the reply box. */
 export const WithGuide: Story = {
   name: 'With a guide',
-  args: { guide: { open: true, step: 1, total: 3, title: 'Reply here', text: 'All your channels arrive here.' } },
+  args: { guide: { open: true, step: 1, total: 4, title: 'Reply here', text: 'Use a suggested reply, then press Send.' } },
+};
+
+/** Controls for this chat, such as its stage and assignee. They wrap under the name on phones. */
+export const WithControls: Story = {
+  name: 'With controls',
+  args: {
+    controls: (
+      <>
+        <Button>
+          New Lead
+          <Icon name="next" small />
+        </Button>
+        <Button>
+          Unassigned
+          <Icon name="down" small />
+        </Button>
+        <Button aria-label="Contact details">
+          <Icon name="contacts" />
+        </Button>
+      </>
+    ),
+  },
 };
 
 /** The customer is writing back. */

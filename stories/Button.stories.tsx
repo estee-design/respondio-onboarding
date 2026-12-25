@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, type ButtonProps } from '../components';
+import { Button, Icon, type ButtonProps } from '../components';
 import { State, States } from './States';
 
 /**
@@ -54,3 +54,29 @@ export const Secondary: Story = { render: () => allStates('secondary', 'Copy thi
 
 /** Low-priority actions, such as Back or Leave. */
 export const Quiet: Story = { render: () => allStates('quiet', 'Back', 'Loading') };
+
+/** An icon can sit before or after the words. A button with only an icon needs an `aria-label`. */
+export const WithIcon: Story = {
+  name: 'With an icon',
+  render: () => (
+    <States>
+      <State name="Before the words">
+        <Button>
+          <Icon name="play" small />
+          Show guide
+        </Button>
+      </State>
+      <State name="After the words">
+        <Button variant="primary">
+          Send
+          <Icon name="send" small />
+        </Button>
+      </State>
+      <State name="Icon only">
+        <Button aria-label="Contact details">
+          <Icon name="contacts" />
+        </Button>
+      </State>
+    </States>
+  ),
+};

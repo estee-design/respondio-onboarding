@@ -171,7 +171,7 @@ It renders an `li`, so its parent must be an `ol`.
     step={2}
     status="current"
     title="Answer a practice customer"
-    detail="Three quick tasks."
+    detail="Answer a sample chat and try the main Inbox tools."
     action={
       <Button variant="primary" onClick={open}>
         Open the sandbox
@@ -233,9 +233,9 @@ Put the cards in a labelled group, so screen readers announce the question.
 | `title` | text | required | Start with a verb: "Choose Hot Lead" |
 | `text` | text | none | Why it helps, in one short sentence |
 | `step`, `total` | numbers | none | Give both to show "2 of 3". With `onNext`, the count moves into that button: "Next (2/3)" |
-| `placement` | `top`, `top-end`, `left`, `bottom`, `bottom-end` | `top` | Use `bottom` for controls at the top of the screen. The `-end` ones line up with the control's right edge. `left` needs about 18rem free beside the control. On narrow screens it moves above the control |
+| `placement` | `top`, `top-end`, `left`, `bottom`, `bottom-end` | `top` | Use `bottom` for controls at the top of the screen. The `-end` ones line up with the control's right edge. `left` needs about 27rem free beside the control. On narrow screens it moves above the control |
 
-**States:** open above, open left, open below, title only, with buttons, spotlight, closed.
+**States:** open above, open left, open below, open below at the right edge, title only, with buttons, last step, spotlight, closed.
 
 Next must never mark a task as done. Only doing the task does that.
 
@@ -267,7 +267,7 @@ Leave space above the control. On wide screens the guide covers what is there.
 | `disabled` | boolean | `false` | Turns the reply box off, with the text "Connect a channel to reply" |
 | `guide` | `CoachMark` props | none | Points a guide at the reply box |
 
-**States:** waiting for a reply, reply box hover, reply box focus, with a guide, customer typing, with events, empty, disabled.
+**States:** waiting for a reply, reply box hover, reply box focus, with a guide, with controls, customer typing, with events, empty, disabled.
 
 It has its own `h2`, buttons and scrolling. One of its buttons is primary, so do not add another primary button beside it.
 

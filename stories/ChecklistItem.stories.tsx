@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, ChecklistItem } from '../components';
+import { Button, ChecklistItem, Icon } from '../components';
+import layout from '../screens/layout.module.css';
 import styles from './stories.module.css';
 
 /**
@@ -14,11 +15,11 @@ const meta = {
   args: {
     step: 2,
     title: 'Answer a practice customer',
-    detail: 'Three quick tasks. No phone number needed.',
+    detail: 'Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed.',
     status: 'current',
     size: 'regular',
   },
-  argTypes: { action: { control: false } },
+  argTypes: { action: { control: false }, picture: { control: false } },
 } satisfies Meta<typeof ChecklistItem>;
 
 export default meta;
@@ -42,10 +43,54 @@ export const Regular: Story = {
         step={2}
         status="current"
         title="Answer a practice customer"
-        detail="Three quick tasks. No phone number needed."
+        detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
         action={<Button variant="primary">Open the sandbox</Button>}
       />
       <ChecklistItem step={3} title="Connect your real channels" detail="When you are ready." />
+    </ol>
+  ),
+};
+
+/** A small decorative picture beside the detail. Narrow screens leave it out. */
+export const WithPicture: Story = {
+  name: 'With a picture',
+  render: () => (
+    <ol className={styles.list}>
+      <ChecklistItem
+        step={1}
+        status="current"
+        title="Answer a practice customer"
+        detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
+        action={<Button variant="primary">Open the sandbox</Button>}
+        picture={
+          <div className={layout.scene}>
+            <p>Is the rattan lamp available?</p>
+            <p>Yes, we have two left!</p>
+            <p>Great, how do I pay?</p>
+          </div>
+        }
+      />
+    </ol>
+  ),
+};
+
+/** Finished steps stay open to people who want to go back. */
+export const DoneWithAction: Story = {
+  name: 'Done, with an action',
+  render: () => (
+    <ol className={styles.list}>
+      <ChecklistItem
+        step={1}
+        status="done"
+        title="Answer a practice customer"
+        detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
+        action={
+          <Button>
+            <Icon name="play" small />
+            Practise again
+          </Button>
+        }
+      />
     </ol>
   ),
 };
@@ -54,9 +99,9 @@ export const Regular: Story = {
 export const Compact: Story = {
   render: () => (
     <ol className={styles.row}>
-      <ChecklistItem size="compact" step={1} status="done" title="Reply" />
-      <ChecklistItem size="compact" step={2} status="current" title="Label" />
-      <ChecklistItem size="compact" step={3} title="Assign" />
+      <ChecklistItem size="compact" step={1} status="done" title="Choose a number" />
+      <ChecklistItem size="compact" step={2} status="current" title="Get details ready" />
+      <ChecklistItem size="compact" step={3} title="Log in to Meta" />
     </ol>
   ),
 };
@@ -69,7 +114,7 @@ export const FinishAStep: Story = {
     return (
       <div className={styles.states}>
         <ol className={styles.row}>
-          {['Reply', 'Label', 'Assign'].map((title, index) => (
+          {['Choose a number', 'Get details ready', 'Log in to Meta'].map((title, index) => (
             <ChecklistItem
               key={title}
               size="compact"

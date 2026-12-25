@@ -13,10 +13,10 @@ const meta = {
   component: CoachMark,
   args: {
     open: true,
-    step: 2,
-    total: 3,
+    step: 4,
+    total: 4,
     title: 'Choose Hot Lead',
-    text: 'This customer is ready to buy. A label helps you follow up.',
+    text: 'Lifecycle stages show who is browsing and who is ready to buy.',
     children: <OptionCard size="compact" title="Hot Lead" />,
   },
   argTypes: { children: { control: false } },
@@ -39,6 +39,9 @@ export const Left: Story = { args: { placement: 'left' } };
 /** For controls at the top of the screen. `bottom-end` lines up with the right edge of the control. */
 export const Below: Story = { args: { placement: 'bottom' } };
 
+/** Lines up with the right edge of the control, for controls near the right of the screen. */
+export const BelowRight: Story = { name: 'Below, right edge', args: { placement: 'bottom-end' } };
+
 /** For a single hint that is not part of a series. */
 export const TitleOnly: Story = { name: 'Title only', args: { text: undefined, step: undefined, total: undefined } };
 
@@ -48,6 +51,12 @@ export const Closed: Story = { args: { open: false } };
 /** For a series that people can move through. Leave out Back on the first step. */
 export const WithButtons: Story = {
   name: 'With buttons',
+  args: { step: 2, onBack: () => {}, onNext: () => {}, onSkip: () => {} },
+};
+
+/** The last step says "Got it!". */
+export const LastStep: Story = {
+  name: 'Last step',
   args: { onBack: () => {}, onNext: () => {}, onSkip: () => {} },
 };
 
