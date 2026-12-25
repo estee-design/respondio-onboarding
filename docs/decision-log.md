@@ -457,7 +457,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Strength:** Judgement
 - **Decision:** With a mouse, "Show guide" and "Onboarding checklist" show only an icon. They open to the full button on hover or keyboard focus.
 - **Why:** It keeps the bar quiet, so "Connect channel" stands out. That button never moves.
-- **Touch screens and phones:** The buttons keep their names, because these devices can't hover.
+- **Touch screens:** Larger touch screens keep the names, because they can't hover. Phones show icons only. See decision 46.
 - **Trade-off:** People using a mouse have to hover to read the names.
 - **Still uncertain:** The timings (200ms to open, 120ms to close) are our own.
 
@@ -507,3 +507,12 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Other changes:**
   - The checklist always keeps room for the scrollbar, so the page doesn't jump when a step opens.
   - Phones get a menu button at the top right, with the same areas as the side menu. The "Inbox" button beside the checklist title looked out of place, so it was removed.
+
+## 46. On phones, show the title and use icon buttons in the top bar
+
+- **Date:** 2026-12-25
+- **Updates:** decisions 38 and 41
+- **Strength:** Judgement
+- **Decision:** On phones, the Inbox top bar shows its title, "Connect your channel now". Its buttons are icons only.
+- **Why:** The title tells people what to do next. There isn't room on a phone for both the title and the button names.
+- **Trade-off:** Phones can't hover, so people don't see the button names. Screen readers still read them.

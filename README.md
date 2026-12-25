@@ -154,18 +154,17 @@ The event names are based on assumption, `duration` is the time since the step b
 
 ### What to click
 
-1. **Before:** after sign-up, a welcome pop-up opens over the onboarding checklist. Choose “Open the sandbox”. The checklist also starts with this step.
-2. **The improved step:** follow the four-step guide: reply to Aisha, assign the chat, check her contact details and mark her as a Hot Lead. It takes nine clicks or taps in total, including opening the sandbox.
-3. **After:** a pop-up invites you to connect a channel. Choose “Connect channel”, then who connects WhatsApp. “I will do it” leads to the second screen (Task 3). “Someone on my team” gives you a message to send them, with everything they need. On a phone it opens the share menu, so it can go straight into a chat.
+1. **Before:** after sign-up, a welcome pop-up opens over the onboarding checklist. Choose “Explore now” to go straight to the practice Inbox. The checklist also starts with this step.
+2. **The improved step:** follow the four-step guide: reply to Aisha, assign the chat, check her contact details and mark her as a Hot Lead. It takes nine clicks or taps in total, including “Explore now”.
+3. **After:** a pop-up invites you to connect a channel. The setup itself is not in this prototype, so “Connect channel” only shows a short message that says so.
 
 ### Main decisions and trade-offs
 
 - **A sandbox, not a real test channel.** A shared WhatsApp number would still depend on Meta’s business rules, and practice messages could reach real people. The trade-off is that replies are scripted, so the chat is marked “Practice chat” and the first guide says no real person gets the reply.
 - **After sign-up, before connecting a channel.** An account lets Respond.io know who is using the sandbox, which helps protect it from misuse, for example by competitors. Practice data stays separate from real customer data. The trade-off is that owners still go through the full sign-up (Issue 3) before they can try the Inbox.
 - **Four tasks only: reply, assign, contact details, lifecycle stage.** These cover the daily work with a new customer message. Closing a chat, AI Agents and templates are left out to keep it short.
-- **Built for the phone, not shrunk to fit.** On a phone the sandbox shows one view at a time (Chats or Chat) with tabs in thumb reach, and each guide sits next to the control it explains. It runs in the browser because an app download would be one more step before seeing any value. The trade-off is a second layout to maintain.
-- **A next step for people without a computer.** They can try the sandbox now, then send the setup list to a teammate or to themselves. Real setup may still be easier on a computer, but the decision no longer has to wait for one.
-- **Handing over setup is a main option.** The person who buys is often not the person who configures. The message lists everything needed before setup starts, which addresses Issue 2, and asks the teammate not to delete the current WhatsApp account.
+- **Built for the phone, not shrunk to fit.** On a phone the sandbox shows one view at a time. A back arrow in the chat opens the chat list, as chat apps do, and each guide sits next to the control it explains. It runs in the browser because an app download would be one more step before seeing any value. The trade-off is a second layout to maintain.
+- **Only the fix for Issue 1.** Connecting a channel is not the main thing I chose to solve, so those pages are left out. The “Connect channel” buttons stay, to show where the next step would be. The trade-off is that the prototype doesn’t show the setup or how an owner hands it to a teammate.
 - **Low motion and short copy.** The audience is impatient and working, so motion is small and only shows what just changed, and each guide has no more than three short sentences.
 
 ### Limits of this prototype
@@ -185,7 +184,7 @@ This prototype is a lite version of the idea. If with more time I would work on:
 
 ### Components
 
-Button, ChecklistItem, CoachMark, OptionCard and Conversation, each with its states in Storybook. Every colour, size and font comes from `tokens/tokens.css`, and `npm run check:tokens` fails the build if a raw value is used. The Inbox folder list, menus, pop-ups and page frame are parts of the screens, built with the same tokens. If the set grows, a pop-up would be the first one to add, because two screens use one.
+Button, ChecklistItem, CoachMark, OptionCard and Conversation, each with its states in Storybook. Every colour, size and font comes from `tokens/tokens.css`, and `npm run check:tokens` fails the build if a raw value is used. The Inbox folder list, menus, pop-ups and page frame are parts of the screens, built with the same tokens. If the set grows, a pop-up would be the first one to add, because the screens already draw three.
 
 ## Task 3: Make it reusable
 
@@ -229,9 +228,11 @@ To test the instructions, I had an AI tool (Claude Code) build a second onboardi
   - The warning about deleting an account was too easy to miss. It is now normal text and starts with “Do not delete anything yet”.
   - Keyboard focus was lost while the button was loading. I fixed this in the shared Button, so every screen gets the fix.
 - **What I added to the instructions:** rules for warnings, screens with several steps, and where keyboard focus goes. Later I restyled every component to match Respond.io, and this screen needed only small changes.
-- **Not tested yet:** the updated instructions with another new AI session.
+- **Second test:** after updating the instructions, I asked another new AI session to build a different screen, “Set up an AI Agent”. It used only our components and passed the type and token checks the first time. It also raised nine questions and showed two faults in our code. All are now fixed or listed as known gaps.
 
 The exact prompt and every correction are in [docs/prompt.md](docs/prompt.md).
+
+The second screen is shown only in [Storybook](https://respondio-onboarding-sandy.vercel.app/storybook/?path=/docs/second-screen-connect-whatsapp--docs), because the prototype focuses on Issue 1. The second test is in [docs/guide-test](docs/guide-test/README.md).
 
 ## Run it locally
 
