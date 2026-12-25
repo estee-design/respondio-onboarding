@@ -238,7 +238,8 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
 
   const practiceBar = (
     <header className={styles.practiceBar}>
-      <div className={styles.practiceText} aria-live="polite">
+      {/* On phones the button below already says it, so the title only shows once there is no button. */}
+      <div className={`${styles.practiceText} ${connected ? '' : styles.spokenOnPhone}`} aria-live="polite">
         <Icon name={connected || finished ? 'circle-tick' : 'info'} />
         <h1 ref={heading} className={styles.heading} tabIndex={-1}>
           {connected ? 'Your channel is connected' : finished ? 'Well done! Connect your channel now' : 'Connect your channel now'}
@@ -456,7 +457,7 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
                   selected={item.id === activeId}
                   onSelect={() => {
                     setActiveId(item.id);
-                    setView('chat');
+                    if (view === 'chats') show('chat');
                   }}
                 />
               );
@@ -482,6 +483,7 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
             channel={chat.channel}
             channelIcon={<ChannelIcon name={chat.mark} />}
             note="Practice chat"
+            onBack={() => show('chats')}
             controls={
               <>
                 {stageMenu}
@@ -511,18 +513,6 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
           </div>
         </div>
       </main>
-      <nav className={styles.tabs} aria-label="Inbox views">
-        {(['chats', 'chat'] as const).map((name) => (
-          <Button
-            key={name}
-            variant={name === view ? 'secondary' : 'quiet'}
-            aria-current={name === view ? 'true' : undefined}
-            onClick={() => show(name)}
-          >
-            {name === 'chats' ? 'Chats' : 'Chat'}
-          </Button>
-        ))}
-      </nav>
     </AppShell>
   );
 }

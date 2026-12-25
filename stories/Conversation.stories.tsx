@@ -86,6 +86,9 @@ export const WithControls: Story = {
   },
 };
 
+/** On phones a back arrow leads to the chat list. Wider screens show the list beside the chat, so it is hidden there. */
+export const WithBack: Story = { name: 'With a back arrow', args: { onBack: () => {} } };
+
 /** The customer is writing back. */
 export const CustomerTyping: Story = {
   name: 'Customer typing',

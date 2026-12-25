@@ -270,6 +270,7 @@ Leave space above the control. On wide screens the guide covers what is there.
 | `messages` | list of messages | required | Each has `id`, `from` (`customer`, `team` or `system` for events), `text` and `time` |
 | `channelIcon` | `ChannelIcon` | none | Shown on the customer's circle and in the reply box |
 | `controls` | content | none | Controls for this chat, at the right of the header |
+| `onBack` | function | none | Adds a back arrow on phones only. Use it when the chat list is a separate view there |
 | `onSend` | function | none | Receives the text. Your screen adds it to `messages` |
 | `note` | text | none | Shown under the name instead of the channel. Always use it to say when a chat is not real |
 | `suggestedReply` | text | none | Adds a button that fills in the reply box |

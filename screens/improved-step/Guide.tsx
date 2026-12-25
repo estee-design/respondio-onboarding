@@ -40,6 +40,13 @@ export function Guide({ practised, connected, seen, onOpenSandbox, onPractiseAga
             <progress value={Number(seen.practised) + Number(seen.connected)} max={4} aria-label="Steps done" />
             <span>{done} of 4</span>
           </div>
+          {/* Phones have no side menu, so this leads to the other area. */}
+          <span className={styles.phoneOnly}>
+            <Button onClick={onOpenSandbox}>
+              <Icon name="inbox" small />
+              Inbox
+            </Button>
+          </span>
         </div>
         <ol className={styles.list}>
           <ChecklistItem

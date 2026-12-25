@@ -37,6 +37,16 @@
   width: var(--size-badge);
 }
 
+.back {
+  --space-control: var(--space-1);
+  display: none;
+  margin: 0 calc(var(--space-3) * -1);
+}
+
+.back button {
+  min-width: var(--size-control);
+}
+
 .controls {
   display: flex;
   flex: 1;
@@ -264,5 +274,11 @@
   /* Spreads them out, and keeps a wrapped one at the right edge so its guide stays on screen. */
   .controls > :not(:first-child) {
     margin-left: auto;
+  }
+}
+
+@media (max-width: 44rem) {
+  .back {
+    display: flex;
   }
 }
