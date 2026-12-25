@@ -1,5 +1,6 @@
-import { Button, ChannelIcon, ChecklistItem, Icon, type ChannelName } from '../../components';
+import { Button, ChannelIcon, ChecklistItem, Icon, ProgressBar, type ChannelName } from '../../components';
 import { AppShell, guideSteps } from '../AppShell';
+import { PhoneMenu } from '../PhoneMenu';
 import styles from '../layout.module.css';
 import { AgentBenefits, AgentPicture, InviteTeammates, LifecyclePicture, LifecycleStages } from './GuideExtras';
 
@@ -35,14 +36,15 @@ export interface GuideProps {
 export function Guide({ practised, seen, learned, onOpenSandbox, onPractiseAgain, onConnect, onLearned, notHere }: GuideProps) {
   const done = Number(practised) + Number(learned);
   return (
-    <AppShell current="guide" onConnect={onConnect} done={done}>
+    <AppShell current="guide" done={done}>
       <main className={styles.guidePage}>
         <div className={styles.guideTop}>
           <h1 className={styles.title} tabIndex={-1}>
             <span aria-hidden="true">👋 </span>Hello! Let’s get started.
           </h1>
+          <PhoneMenu current="guide" done={done} />
           <div className={styles.progress}>
-            <progress value={Number(seen) + Number(learned)} max={guideSteps} aria-label="Steps done" />
+            <ProgressBar label="Steps done" value={Number(seen) + Number(learned)} max={guideSteps} />
             <span>{done} of {guideSteps}</span>
           </div>
         </div>

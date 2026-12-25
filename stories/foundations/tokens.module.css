@@ -25,7 +25,8 @@
 
 .background,
 .width,
-.border-radius {
+.border-radius,
+.box-shadow {
   height: var(--space-12);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-small);
@@ -42,6 +43,16 @@
   width: calc(var(--space-12) * 2);
   border-color: var(--color-border-strong);
   background: var(--color-action-soft);
+}
+
+.box-shadow {
+  width: calc(var(--space-12) * 2);
+  border: 0;
+  background: var(--color-surface);
+}
+
+.logo {
+  width: var(--space-6);
 }
 
 .word {

@@ -14,6 +14,8 @@
   --color-text-on-guide-quiet: rgb(172 177 185);
   /* Darker than the button blue, which is too light for small text on grey. */
   --color-text-action: var(--dls-color-button-primary-on-hover);
+  /* Respond.io's red for text is too light for small text, so this is its darker button red. */
+  --color-text-error: var(--dls-color-button-danger-on-hover);
   --color-text-disabled: var(--dls-color-text-disabled);
 
   /* Colour: surfaces and lines */
@@ -26,6 +28,7 @@
   --color-border: var(--dls-color-border-default);
   --color-border-strong: var(--dls-color-border-strong);
   --color-border-hover: var(--dls-color-border-on-hover);
+  --color-border-error: var(--dls-color-border-danger);
 
   /* Colour: meaning */
   --color-action: var(--dls-color-button-primary);
@@ -119,7 +122,18 @@
   --radius-full: var(--dls-radius-rounded);
   --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05), 0 2px 8px rgb(16 24 40 / 0.06);
   --shadow-guide: var(--shadow-popover);
+  /* Our own value: menus are softer than Respond.io's pop-ups, with a thin edge so they still stand out. */
+  --shadow-menu: 0 0 0 1px rgb(16 24 40 / 0.06), 0 4px 12px rgb(16 24 40 / 0.08);
   --shadow-focus: var(--shadow-composer-hover);
+
+  --opacity-faint: 0.4;
+  --opacity-picture: 0.85;
+
+  /* What sits on top of what: menus and messages, then a guide with the page dimmed behind it. */
+  --layer-menu: 3;
+  --layer-dim: 10;
+  --layer-lit: 11;
+  --layer-guide: 12;
 
   /* Motion: small and short, and only when something changed. Our own values, except the first
      duration and curve. Leaving is faster than arriving. */
@@ -129,6 +143,9 @@
   --duration-medium: 200ms;
   --duration-expand: 320ms;
   --duration-fill: 500ms;
+  /* These two repeat, only while something is happening. */
+  --duration-spin: 800ms;
+  --duration-type: 1200ms;
   --ease: var(--dls-default-transition-timing-function);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --move-small: 6px;

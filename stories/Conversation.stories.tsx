@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, ChannelIcon, Conversation, Icon, type ConversationProps } from '../components';
+import { ChannelIcon, Conversation, Menu, OptionCard, type ConversationProps } from '../components';
+import { stages, team } from '../screens/improved-step/sampleChats';
 import styles from './stories.module.css';
 
 /** Keeps the messages, as a real screen would, so replies appear when they are sent. */
@@ -61,26 +62,32 @@ export const ReplyBoxFocus: Story = { name: 'Reply box focus', parameters: { pse
 /** A CoachMark can point at the reply box. */
 export const WithGuide: Story = {
   name: 'With a guide',
-  args: { guide: { open: true, step: 1, total: 4, title: 'Reply here', text: 'Use a suggested reply, then press Send.' } },
+  args: {
+    guide: {
+      open: true,
+      placement: 'top-end',
+      step: 1,
+      total: 4,
+      title: 'Welcome to your Inbox\u00a0🚀',
+      text: 'Aisha is waiting. Use a suggested reply, then press Send. This is practice, so no real person gets it.',
+      onNext: () => {},
+      onSkip: () => {},
+    },
+  },
 };
 
-/** Controls for this chat, such as its stage and assignee. They wrap under the name on phones. */
+/** Menus for this chat: its stage and who takes care of it. They go under the name on phones. */
 export const WithControls: Story = {
   name: 'With controls',
   args: {
     controls: (
       <>
-        <Button>
-          New Lead
-          <Icon name="next" small />
-        </Button>
-        <Button>
-          Unassigned
-          <Icon name="down" small />
-        </Button>
-        <Button aria-label="Contact details">
-          <Icon name="contacts" />
-        </Button>
+        <Menu name="Lifecycle stage" value="🆕 New Lead" icon="next">
+          {(close) => stages.map(({ name, emoji }) => <OptionCard key={name} size="compact" title={`${emoji} ${name}`} onSelect={close} />)}
+        </Menu>
+        <Menu name="Assigned to" value="Unassigned" icon="down">
+          {(close) => team.map(({ name, role, initials }) => <OptionCard key={name} size="compact" title={name} detail={role} initials={initials} onSelect={close} />)}
+        </Menu>
       </>
     ),
   },
@@ -107,9 +114,3 @@ export const WithEvents: Story = {
     messages: [...meta.args.messages, { id: '3', from: 'system', text: 'Lifecycle Stage Hot Lead added', time: 'Now' }],
   },
 };
-
-/** No messages yet. */
-export const Empty: Story = { args: { messages: [], suggestedReply: undefined } };
-
-/** The reply box is off until a channel is connected. */
-export const Disabled: Story = { args: { disabled: true } };

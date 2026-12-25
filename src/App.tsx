@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Toast } from '../components';
 import { Guide } from '../screens/improved-step/Guide';
 import { Sandbox, startingPractice } from '../screens/improved-step/Sandbox';
-import { Toast } from '../screens/Toast';
 import { Welcome } from '../screens/improved-step/Welcome';
 
 const screens = ['welcome', 'guide', 'inbox'] as const;
@@ -60,7 +60,6 @@ export function App() {
           onPractice={setPractice}
           guideDone={Number(practised) + Number(learned)}
           onConnect={connect}
-          onLeave={go('guide')}
           onFinish={() => setPractised(true)}
         />
       ) : (
@@ -68,7 +67,11 @@ export function App() {
           practised={practised}
           seen={seen}
           learned={learned}
-          onOpenSandbox={go('inbox')}
+          onOpenSandbox={() => {
+            // Also the way back to a skipped guide, which goes on at the first task that is not done.
+            setPractice((now) => ({ ...now, guiding: true }));
+            go('inbox')();
+          }}
           onPractiseAgain={() => {
             setPractice(startingPractice());
             go('inbox')();

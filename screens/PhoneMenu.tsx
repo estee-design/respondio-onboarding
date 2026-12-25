@@ -1,13 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { Button, Icon } from '../components';
+import { useEffect, useState } from 'react';
+import { Button, Dialog, Icon, NavItem } from '../components';
 import { areas, guideSteps, type Area } from './AppShell';
 import styles from './layout.module.css';
 
 /** The side menu on phones: a button that opens the same areas over the whole screen. */
-export function PhoneMenu({ current, done, onConnect }: { current: Area; done: number; onConnect: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+export function PhoneMenu({ current, done }: { current: Area; done: number }) {
   const [open, setOpen] = useState(false);
-  const close = () => dialog.current?.close();
+  const close = () => setOpen(false);
 
   // The side menu is back on wider screens, for example after turning a phone.
   useEffect(() => {
@@ -18,55 +17,20 @@ export function PhoneMenu({ current, done, onConnect }: { current: Area; done: n
 
   return (
     <div className={styles.phoneMenu}>
-      <Button
-        aria-label="Menu"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={() => {
-          // The browser keeps focus inside, closes on Escape and returns focus to this button.
-          dialog.current?.showModal();
-          setOpen(true);
-        }}
-      >
+      <Button variant="quiet" iconOnly aria-label="Menu" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
         <Icon name="menu" />
       </Button>
-      <dialog ref={dialog} className={styles.menuPage} aria-label="Menu" onClose={() => setOpen(false)}>
-        <div className={styles.menuTop}>
-          <Button aria-label="Close menu" onClick={close}>
-            <Icon name="close" />
-          </Button>
-        </div>
-        <nav aria-label="Product areas">
-          {areas.map(({ area, icon, name, href }) => (
-            <a
-              key={area}
-              href={href}
-              className={`${styles.menuItem} ${area === current ? styles.menuCurrent : ''}`}
-              aria-current={area === current ? 'page' : undefined}
-              onClick={close}
-            >
-              <Icon name={icon} />
-              {name}
-              {area === 'guide' && (
-                <span className={styles.menuNote}>
-                  {done} of {guideSteps}
-                </span>
-              )}
-            </a>
-          ))}
-          <button
-            type="button"
-            className={styles.menuItem}
-            onClick={() => {
-              close();
-              onConnect();
-            }}
-          >
-            <Icon name="link" />
-            Connect channel
-          </button>
-        </nav>
-      </dialog>
+      {open && (
+        <Dialog look="page" title="Menu" closeLabel="Close menu" closeAt={current === 'guide' ? 'page' : 'bar'} onClose={close}>
+          <nav aria-label="Product areas">
+            {areas.map(({ area, ...item }) => (
+              <NavItem key={area} {...item} size="row" current={area === current} onClick={close}>
+                {area === 'guide' && `${done} of ${guideSteps}`}
+              </NavItem>
+            ))}
+          </nav>
+        </Dialog>
+      )}
     </div>
   );
 }

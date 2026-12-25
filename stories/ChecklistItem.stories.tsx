@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, ChecklistItem, Icon } from '../components';
 import { AgentBenefits, AgentPicture } from '../screens/improved-step/GuideExtras';
@@ -14,7 +13,7 @@ const meta = {
   title: 'Progress and guidance/ChecklistItem',
   component: ChecklistItem,
   args: {
-    step: 2,
+    step: 1,
     title: 'Answer a practice customer',
     detail: 'Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed.',
     status: 'current',
@@ -39,15 +38,30 @@ export const TryIt: Story = {
 export const Regular: Story = {
   render: () => (
     <ol className={styles.list}>
-      <ChecklistItem step={1} status="done" title="Create your account" />
+      <ChecklistItem
+        step={1}
+        status="done"
+        title="Answer a practice customer"
+        detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
+        action={
+          <Button>
+            <Icon name="play" small />
+            Practise again
+          </Button>
+        }
+      />
       <ChecklistItem
         step={2}
         status="current"
-        title="Answer a practice customer"
-        detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
-        action={<Button variant="primary">Explore now</Button>}
+        title="Connect Channels to unify messaging and calls"
+        detail="Chat and call customers from apps like WhatsApp, Messenger, and TikTok, connected as Channels in one unified inbox."
+        action={<Button variant="primary">Connect Channel</Button>}
       />
-      <ChecklistItem step={3} title="Connect your real channels" detail="When you are ready." />
+      <ChecklistItem
+        step={3}
+        title="Learn how Lifecycle helps turn potential buyers into customers"
+        detail="Track and manage your customers throughout every stage of your sales process."
+      />
     </ol>
   ),
 };
@@ -99,28 +113,7 @@ export const WithContent: Story = {
   ),
 };
 
-/** Finished steps stay open to people who want to go back. */
-export const DoneWithAction: Story = {
-  name: 'Done, with an action',
-  render: () => (
-    <ol className={styles.list}>
-      <ChecklistItem
-        step={1}
-        status="done"
-        title="Answer a practice customer"
-        detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
-        action={
-          <Button>
-            <Icon name="play" small />
-            Practise again
-          </Button>
-        }
-      />
-    </ol>
-  ),
-};
-
-/** A one-line progress row: done, current and not started. Keep titles to three words or fewer. */
+/** A one-line progress row, used on the second screen: done, current and not started. Keep titles to three words or fewer. */
 export const Compact: Story = {
   render: () => (
     <ol className={styles.row}>
@@ -129,28 +122,4 @@ export const Compact: Story = {
       <ChecklistItem size="compact" step={3} title="Log in to Meta" />
     </ol>
   ),
-};
-
-/** A finished step gets its tick, and the next one turns blue. */
-export const FinishAStep: Story = {
-  name: 'Finish a step',
-  render: () => {
-    const [done, setDone] = useState(0);
-    return (
-      <div className={styles.states}>
-        <ol className={styles.row}>
-          {['Choose a number', 'Get details ready', 'Log in to Meta'].map((title, index) => (
-            <ChecklistItem
-              key={title}
-              size="compact"
-              step={index + 1}
-              title={title}
-              status={index < done ? 'done' : index === done ? 'current' : 'todo'}
-            />
-          ))}
-        </ol>
-        <Button onClick={() => setDone(done === 3 ? 0 : done + 1)}>{done === 3 ? 'Start again' : 'Finish this step'}</Button>
-      </div>
-    );
-  },
 };

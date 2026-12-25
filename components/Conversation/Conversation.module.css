@@ -16,35 +16,9 @@
   border-bottom: var(--border-width) solid var(--color-border);
 }
 
-.avatar {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--space-8);
-  height: var(--space-8);
-  border-radius: var(--radius-full);
-  background: var(--color-surface-info);
-  color: var(--color-text-action);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-bold);
-}
-
-.badge {
-  position: absolute;
-  right: calc(var(--space-1) * -1);
-  bottom: calc(var(--border-width-strong) * -1);
-  width: var(--size-badge);
-}
-
 .back {
-  --space-control: var(--space-1);
   display: none;
   margin: 0 calc(var(--space-3) * -1);
-}
-
-.back button {
-  min-width: var(--size-control);
 }
 
 .controls {
@@ -108,8 +82,7 @@
 
 .day,
 .system,
-.typing,
-.empty {
+.typing {
   color: var(--color-text-muted);
   font-size: var(--font-size-small);
 }
@@ -135,15 +108,15 @@
   height: var(--space-1);
   border-radius: var(--radius-full);
   background: currentcolor;
-  animation: type 1200ms var(--ease) infinite;
+  animation: type var(--duration-type) var(--ease) infinite;
 }
 
 .dots span:nth-child(2) {
-  animation-delay: 150ms;
+  animation-delay: calc(var(--duration-type) / 8);
 }
 
 .dots span:nth-child(3) {
-  animation-delay: 300ms;
+  animation-delay: calc(var(--duration-type) / 4);
 }
 
 .system {
@@ -156,10 +129,6 @@
   color: var(--color-text-action);
 }
 
-.empty {
-  margin: auto;
-}
-
 .reply {
   padding: 0 var(--space-3) var(--space-3);
 }
@@ -167,7 +136,8 @@
 .composer {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-2) var(--space-3) var(--space-3);
+  /* The first row is as tall as a button, so it needs less above it for the logo to sit as far from the top as from the side. */
+  padding: calc(var(--space-3) - (var(--size-control) - var(--space-5)) / 2) var(--space-3) var(--space-3);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-medium);
   background: var(--color-surface);
@@ -216,6 +186,7 @@
 }
 
 .via {
+  min-height: var(--size-control);
   color: var(--color-text-muted);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-medium);
@@ -249,7 +220,7 @@
   0%,
   60%,
   100% {
-    opacity: 0.4;
+    opacity: var(--opacity-faint);
   }
 
   30% {
@@ -281,5 +252,16 @@
 @media (max-width: 44rem) {
   .back {
     display: flex;
+  }
+
+  /* The same space on every side, and between the two rows. */
+  .header {
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  /* The words line up with Send below them, or with the logo when they wrap. The press area stays as large. */
+  .suggest {
+    margin-inline: calc(var(--space-control) * -1);
   }
 }

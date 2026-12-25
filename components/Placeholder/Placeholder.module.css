@@ -1,0 +1,57 @@
+/* As tall and wide as the real thing, without its content. Still, because nothing is loading. */
+.chat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.text span,
+.tool {
+  background: var(--color-surface-sunken);
+}
+
+.text span {
+  border-radius: var(--space-1);
+}
+
+.chat .text {
+  display: grid;
+  flex: 1;
+  gap: var(--space-2);
+}
+
+.chat .text span {
+  width: 45%;
+  height: var(--space-3);
+}
+
+.chat .text span + span {
+  width: 80%;
+}
+
+.folder {
+  min-height: calc(var(--space-8) + var(--space-1));
+  padding: 0 var(--space-2);
+  align-content: center;
+}
+
+.folder .text {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.folder .text span {
+  width: var(--space-5);
+  height: var(--space-4);
+}
+
+.folder .text span + span {
+  width: 55%;
+}
+
+.tool {
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-medium);
+}

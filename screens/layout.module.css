@@ -99,18 +99,8 @@
   display: flex;
 }
 
-.ink {
-  color: var(--color-text);
-}
-
 .accent {
   color: var(--color-action);
-}
-
-.showOnly {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
 }
 
 /* The frame of the real product: areas on the left, a practice bar on top, the screen below. */
@@ -133,52 +123,6 @@
   background: var(--color-surface-navigation);
 }
 
-.area {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-content: center;
-  gap: var(--space-1);
-  min-height: calc(var(--space-8) + var(--space-1));
-  color: var(--color-text);
-}
-
-button.area {
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.area:hover {
-  background: var(--color-action-soft-pressed);
-}
-
-.area.activeArea {
-  color: var(--color-action);
-}
-
-.activeArea::before {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--space-1);
-  border-radius: 0 var(--space-1) var(--space-1) 0;
-  background: currentColor;
-  content: '';
-  /* Still visible in high contrast mode. */
-  forced-color-adjust: none;
-}
-
-.area.guideArea {
-  color: var(--color-guide-area);
-}
-
-.miniProgress {
-  width: var(--space-5);
-  height: var(--space-1);
-}
-
-.miniProgress,
 .progress progress {
   overflow: hidden;
   border: 0;
@@ -187,18 +131,15 @@ button.area {
   appearance: none;
 }
 
-.miniProgress::-webkit-progress-bar,
 .progress progress::-webkit-progress-bar {
   background: transparent;
 }
 
-.miniProgress::-webkit-progress-value,
 .progress progress::-webkit-progress-value {
   background: var(--color-guide-area);
   transition: inline-size var(--duration-fill) var(--ease-out);
 }
 
-.miniProgress::-moz-progress-bar,
 .progress progress::-moz-progress-bar {
   background: var(--color-guide-area);
   transition: inline-size var(--duration-fill) var(--ease-out);
@@ -209,7 +150,7 @@ button.area {
   grid-template-rows: minmax(0, 1fr);
 }
 
-.content:has(> .practiceBar) {
+.withBanner {
   grid-template-rows: auto minmax(0, 1fr);
 }
 
@@ -226,25 +167,9 @@ button.area {
   max-width: var(--size-reading);
 }
 
-/* The buttons move to their own line only when the message no longer fits beside them. */
-.practiceBar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  min-height: calc(var(--space-12) + var(--space-2));
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface-info);
-}
-
 /* Onboarding guide. Room for the scrollbar is always kept, so the page never moves sideways when a step opens. */
 html:has(.guidePage) {
   scrollbar-gutter: stable;
-}
-
-/* The kept room dims together with the page behind the pop-up. */
-html:has(.welcome[open]) {
-  background: var(--color-overlay);
 }
 
 .guidePage {
@@ -383,15 +308,6 @@ html:has(.welcome[open]) {
   padding: 0;
 }
 
-.stage {
-  display: flex;
-  gap: var(--space-2);
-  padding: var(--border-width-strong) var(--space-2);
-  border-radius: var(--space-1);
-  background: var(--color-surface-sunken);
-  list-style: none;
-}
-
 /* People writing in, cropped at the edges, on a faint grid. */
 .crowd {
   position: relative;
@@ -484,7 +400,7 @@ html:has(.welcome[open]) {
   border-radius: var(--space-1);
   background: var(--color-action);
   color: var(--color-text-on-action);
-  opacity: 0.85;
+  opacity: var(--opacity-picture);
 }
 
 /* AI Agents step */
@@ -501,13 +417,6 @@ html:has(.welcome[open]) {
   align-items: center;
   gap: var(--space-2);
   list-style: none;
-}
-
-.benefitIcon {
-  padding: var(--space-2);
-  border-radius: var(--radius-medium);
-  background: var(--color-ai-soft);
-  color: var(--color-ai);
 }
 
 .agentScene {
@@ -636,73 +545,15 @@ html:has(.welcome[open]) {
 .invite {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
-  align-items: end;
+  align-items: start;
   gap: var(--space-3);
   width: 100%;
 }
 
-.field {
+/* Keeps Invite in line with the fields, under the height of a label, when an error adds a line. */
+.besideFields {
   display: grid;
-  gap: var(--space-1);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-medium);
-}
-
-.field input,
-.field select {
-  width: 100%;
-  height: var(--size-control);
-  padding: 0 var(--space-3);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-medium);
-  background: transparent;
-  color: var(--color-text);
-  font-weight: var(--font-weight-regular);
-}
-
-.field input::placeholder,
-.field select:invalid {
-  color: var(--color-text-muted);
-}
-
-.field :is(input, select):hover {
-  border-color: var(--color-border-hover);
-}
-
-.select {
-  position: relative;
-}
-
-.select select {
-  padding-right: var(--space-8);
-  appearance: none;
-}
-
-.select option {
-  color: var(--color-text);
-}
-
-.select svg {
-  position: absolute;
-  top: 0;
-  right: var(--space-2);
-  height: 100%;
-  pointer-events: none;
-}
-
-.plainLink {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-text-action);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.text .plainLink,
-.plainLink:hover {
-  text-decoration: underline;
+  padding-top: calc(var(--font-size-small) * var(--line-height-body) + var(--space-1));
 }
 
 .spoken {
@@ -714,39 +565,7 @@ html:has(.welcome[open]) {
   white-space: nowrap;
 }
 
-/* Welcome pop-up */
-.welcome {
-  width: min(var(--size-dialog), calc(100% - var(--space-8)));
-  max-width: none;
-  max-height: calc(100dvh - var(--space-8));
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-large);
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-
-.welcome::backdrop {
-  background: var(--color-overlay);
-}
-
-.welcomeBar,
-.welcomeActions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-}
-
-.welcomeBar {
-  justify-content: space-between;
-  border-bottom: var(--border-width) solid var(--color-border);
-}
-
-.welcomeActions {
-  padding: var(--space-3) var(--space-4) var(--space-5);
-}
-
+/* What the welcome Dialog holds. */
 .welcomeNote {
   flex: 1;
   margin: 0;
@@ -780,13 +599,6 @@ html:has(.welcome[open]) {
   list-style: none;
 }
 
-.featureIcon {
-  padding: var(--space-2);
-  border-radius: var(--radius-medium);
-  background: var(--color-action-soft);
-  color: var(--color-action);
-}
-
 .video {
   display: grid;
   place-content: center;
@@ -802,134 +614,10 @@ html:has(.welcome[open]) {
   color: var(--color-text-on-action);
 }
 
-/* The side menu on phones, over the whole screen. */
-.menuPage {
-  width: 100%;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-
-.menuPage[open] {
-  animation: change var(--duration-medium) var(--ease-out);
-}
-
-/* The close button sits where the menu button was. */
-.menuTop {
-  display: flex;
-  justify-content: flex-end;
-  padding: var(--space-2) var(--space-3);
-}
-
-.phoneMenu button:not(.menuItem) {
-  flex: none;
-  width: var(--size-control);
-  padding: 0;
-}
-
-.menuItem {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  min-height: calc(var(--space-12) + var(--space-2));
-  padding: 0 var(--space-5);
-  border: 0;
-  background: none;
-  color: var(--color-text);
-  font-size: var(--font-size-heading);
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.menuItem:focus-visible {
-  outline-offset: calc(-1 * var(--border-width-strong));
-}
-
-.menuItem:active,
-.menuCurrent {
-  background: var(--color-action-soft);
-}
-
-.menuCurrent {
-  font-weight: var(--font-weight-bold);
-}
-
-.menuCurrent svg {
-  color: var(--color-action);
-}
-
-.menuNote {
-  margin-left: auto;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-regular);
-}
-
-/* A short message. It sits over the empty middle of the top bar, so it covers nothing people need. */
-.toastArea {
-  position: fixed;
-  top: var(--space-1);
-  right: 0;
-  left: 0;
-  z-index: 3;
-  display: grid;
-  justify-items: center;
-  padding: 0 var(--space-4);
-  pointer-events: none;
-}
-
-.toast {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
-  border-radius: var(--radius-medium);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-popover);
-  pointer-events: auto;
-  animation: toast-in var(--duration-medium) var(--ease-out);
-}
-
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(calc(-1 * var(--move-small)));
-  }
-}
-
-/* Pop-up after the guide. It looks like the guide, with a picture on top. */
-.prompt {
-  width: min(var(--size-guide), calc(100% - var(--space-8)));
-  max-width: none;
-  max-height: calc(100dvh - var(--space-8));
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-large);
-  background: var(--color-guide);
-  box-shadow: var(--shadow-guide);
-  color: var(--color-text-on-guide);
-  animation: change var(--duration-medium) var(--ease-out);
-}
-
-.prompt::backdrop {
-  background: var(--color-overlay);
-}
-
-.prompt :focus-visible {
-  outline-color: var(--color-text-on-guide);
-}
-
-.promptPicture {
-  /* The picture starts below the close button, so the two never overlap. */
-  padding: calc(var(--size-control) + var(--space-2)) var(--space-6) 0;
-  background: linear-gradient(160deg, var(--color-picture-start), var(--color-picture-end));
+/* Close and menu icons are dark, like the one in the welcome pop-up, so they do not compete with the blue actions. */
+.phoneMenu button {
+  --color-text-action: var(--color-text);
+  --color-action-pressed: var(--color-text);
 }
 
 /* A small chat, drawn rather than captured: an AI Agent answers, and calls are one press away. */
@@ -1004,67 +692,6 @@ html:has(.welcome[open]) {
   color: var(--color-text-muted);
 }
 
-.promptBody {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-5);
-}
-
-.promptTitle {
-  margin: 0;
-  font-size: var(--font-size-title);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-}
-
-.promptTitle:focus {
-  outline: none;
-}
-
-.promptText {
-  margin: 0;
-  color: var(--color-text-on-guide-muted);
-}
-
-.promptText strong {
-  color: var(--color-text-on-guide);
-}
-
-.promptActions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-4);
-  margin-top: var(--space-3);
-}
-
-/* A quiet button on a dark surface, like Skip and Back in the guide. */
-.onDark {
-  --space-control: 0;
-  --color-text-action: var(--color-text-on-guide-quiet);
-  --color-action-pressed: var(--color-text-on-guide);
-  --color-neutral-hover: transparent;
-  --color-neutral-pressed: transparent;
-}
-
-.onDark:hover,
-.onDark:focus-within {
-  --color-text-action: var(--color-text-on-guide);
-}
-
-.promptClose {
-  --space-control: var(--space-1);
-  --color-text-action: var(--color-text-on-guide);
-  --color-neutral-hover: var(--color-overlay);
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
-}
-
-.promptClose button {
-  min-width: var(--size-control);
-}
-
 /* Connecting a channel */
 .channelPage {
   display: grid;
@@ -1121,65 +748,6 @@ html:has(.welcome[open]) {
 }
 
 /* Practice Inbox: the real Inbox, from left to right. */
-.practiceText {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  gap: var(--space-2);
-  padding-left: var(--space-2);
-}
-
-.practiceText svg {
-  color: var(--color-action);
-}
-
-.practiceActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-/* Icon-only buttons that unfold their name. Touch screens cannot hover and phone widths share the row, so both always show it.
-   The row is right-aligned, so buttons grow to the left and the last one never moves. */
-.unfoldGroup {
-  display: contents;
-}
-
-@media (hover: hover) and (pointer: fine) and (min-width: 44.01rem) {
-  .unfold {
-    display: grid;
-    grid-template-columns: 0fr;
-    margin-left: calc(-1 * var(--space-2));
-    opacity: 0;
-    transition:
-      grid-template-columns var(--duration-press) var(--ease),
-      margin-left var(--duration-press) var(--ease),
-      opacity var(--duration-leave) var(--ease);
-  }
-
-  .unfold > span {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-
-  .unfoldGroup {
-    display: flex;
-    gap: var(--space-2);
-  }
-
-  .unfold[data-open='true'],
-  .unfoldGroup button:focus-visible > .unfold {
-    grid-template-columns: 1fr;
-    margin-left: 0;
-    opacity: 1;
-    transition:
-      grid-template-columns var(--duration-medium) var(--ease-out),
-      margin-left var(--duration-medium) var(--ease-out),
-      opacity var(--duration-medium) var(--ease-out);
-  }
-}
-
 .inbox {
   display: grid;
   grid-template-columns: var(--size-folders) var(--size-list) minmax(0, 1fr) var(--size-rail);
@@ -1213,43 +781,6 @@ html:has(.welcome[open]) {
   padding: 0 var(--space-2);
 }
 
-.folder {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: calc(var(--space-8) + var(--space-1));
-  padding: 0 var(--space-2);
-  border: 0;
-  border-radius: var(--radius-small);
-  background: transparent;
-  color: var(--color-text-muted);
-  text-align: left;
-}
-
-button.folder {
-  cursor: pointer;
-}
-
-button.folder:hover {
-  background: var(--color-neutral-hover);
-  color: var(--color-text);
-}
-
-button.folder[aria-pressed='true'] {
-  background: var(--color-action-soft);
-  color: var(--color-text);
-  font-weight: var(--font-weight-medium);
-}
-
-.emoji {
-  width: var(--space-5);
-  text-align: center;
-}
-
-.count {
-  margin-left: auto;
-}
-
 .folderHeading {
   margin: var(--space-3) 0 var(--space-1);
   padding: 0 var(--space-4);
@@ -1265,80 +796,13 @@ button.folder[aria-pressed='true'] {
   padding: var(--space-4);
 }
 
-/* As tall as the heading beside it. */
-.filters {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: calc(var(--space-12) + var(--space-1));
-  padding: 0 var(--space-4);
-}
-
-.toggle {
-  width: var(--space-6);
-  height: var(--space-4);
-  margin-left: var(--space-2);
-  border: var(--border-width-strong) solid var(--color-disabled);
-  border-radius: var(--radius-full);
-  background: radial-gradient(circle at 25% 50%, var(--color-surface) 25%, var(--color-disabled) 30%);
-}
-
 .chatList {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
-  padding: 0 var(--space-2);
+  padding: var(--space-2);
 }
 
-/* As tall and wide as a chat, without its content. Still, because nothing is loading. */
-.placeholder {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
-}
-
-.placeholderFace {
-  flex: none;
-  width: var(--space-8);
-  height: var(--space-8);
-  border-radius: var(--radius-full);
-}
-
-.placeholderText {
-  display: grid;
-  flex: 1;
-  gap: var(--space-2);
-}
-
-.placeholderText span {
-  width: 45%;
-  height: var(--space-3);
-  border-radius: var(--space-1);
-}
-
-.placeholderText span + span {
-  width: 80%;
-}
-
-.placeholderIcon,
-.placeholderName {
-  height: var(--space-4);
-  border-radius: var(--space-1);
-}
-
-.placeholderIcon {
-  width: var(--space-5);
-}
-
-.placeholderName {
-  width: 55%;
-}
-
-.placeholderFace,
-.placeholderText span,
-.placeholderIcon,
-.placeholderName,
 .otherTools span {
   background: var(--color-surface-sunken);
 }
@@ -1347,14 +811,6 @@ button.folder[aria-pressed='true'] {
   margin: var(--space-4) 0;
   color: var(--color-text-muted);
   text-align: center;
-}
-
-.chip {
-  white-space: nowrap;
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-small);
-  background: var(--color-surface);
-  color: var(--color-text);
 }
 
 /* Long chats scroll inside the Conversation, so the reply box stays in view. */
@@ -1377,11 +833,6 @@ button.folder[aria-pressed='true'] {
   border-left: var(--border-width) solid var(--color-border);
 }
 
-/* A square button, as wide as the strip allows. */
-.sideTools .menuRoot > button {
-  padding: var(--space-1) calc(var(--space-1) + var(--border-width-strong));
-}
-
 .otherTools {
   display: grid;
   gap: var(--space-3);
@@ -1393,73 +844,12 @@ button.folder[aria-pressed='true'] {
   border-radius: var(--radius-medium);
 }
 
-.menuRoot {
-  position: relative;
-  background: var(--color-surface);
-}
-
-/* Read aloud by screen readers before the current choice. */
-.menuName {
-  position: absolute;
-  width: var(--border-width);
-  height: var(--border-width);
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.menu {
-  position: absolute;
-  top: calc(100% + var(--space-2));
-  left: 0;
-  z-index: 3;
-  display: grid;
-  /* As wide as its longest choice, and never narrower than its button. */
-  width: max-content;
-  min-width: 100%;
-  max-width: var(--size-panel);
-  padding: var(--space-1);
-  border-radius: var(--radius-medium);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-popover);
-  visibility: hidden;
-  opacity: 0;
-  transform: scale(var(--scale-press));
-  transform-origin: top left;
-  pointer-events: none;
-  transition:
-    opacity var(--duration-leave) var(--ease),
-    transform var(--duration-leave) var(--ease),
-    visibility 0s var(--duration-leave);
-}
-
-.menuEnd {
-  right: 0;
-  left: auto;
-  transform-origin: top right;
-}
-
-.menuOpen {
-  visibility: visible;
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-  transition:
-    opacity var(--duration-press) var(--ease-out),
-    transform var(--duration-press) var(--ease-out);
-}
-
-/* Choices in a menu sit closer to its edge than rows in a list do. */
-.menu > button {
-  --space-3: var(--space-2);
-}
-
 /* A new stage or teammate fades in, in the chat header and in the list. */
 .changed {
   animation: change var(--duration-medium) var(--ease-out);
 }
 
-.menuRoot .choice {
+.choice {
   display: inline-flex;
   white-space: nowrap;
   gap: var(--space-2);
@@ -1472,12 +862,6 @@ button.folder[aria-pressed='true'] {
 }
 
 .contact {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-2);
-}
-
-.contact dl {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--space-2) var(--space-4);
@@ -1492,9 +876,6 @@ button.folder[aria-pressed='true'] {
   margin: 0;
 }
 
-.shortOnly,
-.phoneIcon,
-.phoneBar,
 .phoneMenu {
   display: none;
 }
@@ -1517,15 +898,6 @@ button.folder[aria-pressed='true'] {
 }
 
 @media (max-width: 56rem) {
-  /* Shorter button names keep the top bar on one line. */
-  .wideOnly {
-    display: none;
-  }
-
-  .shortOnly {
-    display: inline;
-  }
-
   /* Narrower, but a name and a time still fit on one line. */
   .inbox {
     grid-template-columns: calc(var(--size-panel) + var(--space-8)) minmax(0, 1fr) var(--size-rail);
@@ -1541,11 +913,6 @@ button.folder[aria-pressed='true'] {
 }
 
 @media (max-width: 50rem) {
-  .thread .menuRoot > button {
-    padding-right: var(--space-2);
-    padding-left: var(--space-2);
-  }
-
   .push {
     display: none;
   }
@@ -1560,35 +927,11 @@ button.folder[aria-pressed='true'] {
     display: none;
   }
 
-  /* Still read by screen readers, and still takes focus. */
-  .spokenOnPhone,
-  .unfold {
-    position: absolute;
-    width: var(--border-width);
-    height: var(--border-width);
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .notOnPhone {
-    display: none;
-  }
-
+  /* The icon, not the press area around it, lines up with the edge of the content. */
   .phoneMenu {
+    position: relative;
     display: flex;
-  }
-
-  .phoneBar {
-    display: flex;
-    justify-content: flex-end;
-    padding: var(--space-2) var(--space-3);
-    border-bottom: var(--border-width) solid var(--color-border);
-    background: var(--color-surface-navigation);
-  }
-
-  .content:has(> .phoneBar) {
-    grid-template-rows: auto minmax(0, 1fr);
+    margin-right: calc(var(--space-3) * -1);
   }
 
   .invites {
@@ -1603,44 +946,29 @@ button.folder[aria-pressed='true'] {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .besideFields {
+    padding-top: 0;
+  }
+
+  /* The title and the menu button share a row, with the progress below. */
   .guideTop h1 {
+    flex: 1;
+  }
+
+  .guideTop .phoneMenu {
+    align-self: start;
+  }
+
+  .guideTop .progress {
     flex-basis: 100%;
   }
 
-  /* Icon buttons, so the title fits beside them on one row. */
-  .practiceBar {
-    flex-wrap: nowrap;
-  }
-
-  .practiceText {
-    flex: 1;
-    padding-left: 0;
-  }
-
-  .practiceText h1 {
-    line-height: var(--line-height-tight);
-    text-wrap: balance;
-  }
-
-  .practiceActions {
-    flex: none;
-    flex-wrap: nowrap;
-    gap: var(--space-1);
-  }
-
-  .practiceActions button:not(.menuItem) {
-    flex: none;
-    width: var(--size-control);
-    padding: 0;
-  }
-
-  .phoneIcon {
-    display: block;
-  }
-
-  .guidePage,
   .content:has(> .page) {
     padding: var(--space-6) var(--space-4);
+  }
+
+  .guidePage {
+    padding: var(--space-4) var(--space-4) var(--space-6);
   }
 
   .welcomeBody {
@@ -1653,15 +981,6 @@ button.folder[aria-pressed='true'] {
     display: none;
   }
 
-  .welcomeActions {
-    display: grid;
-  }
-
-  /* Below the top bar, so the pressed button stays in view. */
-  .toastArea {
-    top: calc(var(--space-12) + var(--space-5));
-  }
-
   .welcomeNote {
     padding: 0;
   }
@@ -1671,7 +990,7 @@ button.folder[aria-pressed='true'] {
   }
 
   /* One view at a time, with a back arrow in the chat, like a chat app. */
-  .content:has(> .practiceBar) {
+  .withBanner {
     grid-template-rows: auto 1fr;
   }
 
@@ -1686,7 +1005,7 @@ button.folder[aria-pressed='true'] {
 
   .sideTools {
     position: absolute;
-    top: var(--space-2);
+    top: var(--space-3);
     right: var(--space-3);
     padding: 0;
     border: 0;

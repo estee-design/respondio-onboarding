@@ -32,7 +32,13 @@
 }
 
 button.row {
+  border-radius: var(--radius-small);
   cursor: pointer;
+}
+
+/* Drawn inside, so the ring does not stick out of the card. */
+button.row:focus-visible {
+  outline-offset: calc(-1 * var(--border-width));
 }
 
 button.row:hover .title {
@@ -98,6 +104,11 @@ button.row:active .title {
   visibility: visible;
   opacity: 1;
   transition: opacity var(--duration-medium) var(--ease-out);
+}
+
+/* An open list may reach past the end of the panel. */
+.expanded .clip:has([role='combobox'][aria-expanded='true']) {
+  overflow: visible;
 }
 
 .body {

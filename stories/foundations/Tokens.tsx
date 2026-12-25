@@ -42,5 +42,6 @@ function TokenList({ prefix, property, text }: { prefix: string; property: strin
 export const Colours = () => <TokenList prefix="--color-" property="background" />;
 export const Spacing = () => <TokenList prefix="--space-" property="width" />;
 export const Corners = () => <TokenList prefix="--radius-" property="border-radius" />;
+export const Shadows = () => <TokenList prefix="--shadow-" property="box-shadow" />;
 export const TextSizes = () => <TokenList prefix="--font-size-" property="font-size" text="Connect WhatsApp" />;
 export const TextWeights = () => <TokenList prefix="--font-weight-" property="font-weight" text="Connect WhatsApp" />;

@@ -10,6 +10,23 @@
   height: var(--size-icon);
 }
 
+.tile {
+  flex: none;
+  justify-self: start;
+  padding: var(--space-2);
+  border-radius: var(--radius-medium);
+}
+
+.blue {
+  background: var(--color-action-soft);
+  color: var(--color-action);
+}
+
+.purple {
+  background: var(--color-ai-soft);
+  color: var(--color-ai);
+}
+
 /* A white mark on the brand's colour. It fills the space it is given. */
 .channel {
   display: grid;

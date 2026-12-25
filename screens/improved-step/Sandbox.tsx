@@ -1,19 +1,22 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
+  Banner,
   Button,
   ChannelIcon,
   CoachMark,
   Conversation,
   Icon,
+  Menu,
   OptionCard,
+  Placeholder,
+  Tag,
   type Message,
 } from '../../components';
-import { AppShell, ShowOnly } from '../AppShell';
+import { AppShell } from '../AppShell';
 import { PhoneMenu } from '../PhoneMenu';
 import styles from '../layout.module.css';
 import { Choice } from './Choice';
 import { ConnectPrompt } from './ConnectPrompt';
-import { HeaderMenu } from './HeaderMenu';
 import { chats, stages, team } from './sampleChats';
 
 /** On a phone the Inbox shows one of these at a time. Wider screens show both. */
@@ -70,13 +73,12 @@ export interface SandboxProps {
   /** How many of the guide's steps are done. */
   guideDone: number;
   onConnect: () => void;
-  onLeave: () => void;
   /** Called once all practice tasks are done. */
   onFinish: () => void;
 }
 
 /** The improved step: do the daily work first, with guides that point at the real controls. */
-export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, onFinish }: SandboxProps) {
+export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }: SandboxProps) {
   const [activeId, setActiveId] = useState(chats[0].id);
   const { chats: progress, done, guiding, asked } = practice;
   const [view, setView] = useState<View>('chat');
@@ -85,8 +87,6 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
   /** The task the guide points at. Null means the first one that is not done. */
   const [guideTask, setGuideTask] = useState<Task | null>(null);
   const [prompting, setPrompting] = useState(false);
-  /** Top bar buttons the pointer has opened. They stay open until it leaves both, so neither slides away from it. */
-  const [unfolded, setUnfolded] = useState({ guide: false, checklist: false });
   const askTimer = useRef<number>(undefined);
   const heading = useRef<HTMLHeadingElement>(null);
   const inbox = useRef<HTMLDivElement>(null);
@@ -202,20 +202,17 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
   const folderButton = (name: string, mark: ReactNode) => {
     const count = chats.filter((item) => inFolder(item.id, name)).length;
     return (
-      <button type="button" className={styles.folder} aria-pressed={folder === name} onClick={() => setFolder(name)}>
-        {mark}
-        <span>{name}</span>
-        {count > 0 && <span className={styles.count}>{count}</span>}
-      </button>
+      <OptionCard
+        key={name}
+        size="row"
+        icon={mark}
+        title={name}
+        meta={count ? String(count) : undefined}
+        selected={folder === name}
+        onSelect={() => setFolder(name)}
+      />
     );
   };
-  /** Stands in for a folder that the practice does not use. */
-  const quietFolder = (
-    <div className={styles.folder} aria-hidden="true">
-      <span className={styles.placeholderIcon} />
-      <span className={styles.placeholderName} />
-    </div>
-  );
 
   // The guide had focus, so give it a place to go.
   useEffect(() => {
@@ -238,49 +235,23 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
   }, [prompting]);
 
   const practiceBar = (
-    <header className={styles.practiceBar}>
-      <div className={styles.practiceText} aria-live="polite">
-        <Icon name={finished ? 'circle-tick' : 'info'} />
-        <h1 ref={heading} className={styles.heading} tabIndex={-1}>
-          {finished ? 'Well done! Connect your channel now' : 'Connect your channel now'}
-        </h1>
-      </div>
-      {/* With a mouse, the first two show only an icon and unfold their name on hover or keyboard focus. On phones all are icons, so the title fits beside them. */}
-      <div className={styles.practiceActions}>
-        <div className={styles.unfoldGroup} onPointerLeave={() => setUnfolded({ guide: false, checklist: false })}>
-          {!finished && !guiding && (
-            <Button onClick={startGuide} onPointerEnter={() => setUnfolded((now) => ({ ...now, guide: true }))}>
-              <Icon name="play" small />
-              <span className={styles.unfold} data-open={unfolded.guide}>
-                <span>
-                  <span className={styles.wideOnly}>Show guide</span>
-                  <span className={styles.shortOnly}>Guide</span>
-                </span>
-              </span>
-            </Button>
-          )}
-          {/* Phones have this in the menu. */}
-          <span className={styles.notOnPhone}>
-            <Button onClick={onLeave} onPointerEnter={() => setUnfolded((now) => ({ ...now, checklist: true }))}>
-              <Icon name="guide" small />
-              <span className={styles.unfold} data-open={unfolded.checklist}>
-                <span>
-                  <span className={styles.wideOnly}>Onboarding checklist</span>
-                  <span className={styles.shortOnly}>Checklist</span>
-                </span>
-              </span>
-            </Button>
-          </span>
-        </div>
-        <Button variant="primary" onClick={onConnect}>
-          <span className={styles.phoneIcon}>
-            <Icon name="link" />
-          </span>
-          <span className={styles.spokenOnPhone}>Connect channel</span>
-        </Button>
-        <PhoneMenu current="inbox" done={guideDone} onConnect={onConnect} />
-      </div>
-    </header>
+    <Banner
+      icon={finished ? 'circle-tick' : 'info'}
+      title={`${finished ? 'Well done! ' : ''}Connect your channel now to unlock more features`}
+      titleRef={heading}
+      action="Connect channel"
+      onAction={onConnect}
+      extra={
+        !finished &&
+        !guiding && (
+          <Button onClick={startGuide}>
+            <Icon name="play" small />
+            Show guide
+          </Button>
+        )
+      }
+      menu={<PhoneMenu current="inbox" done={guideDone} />}
+    />
   );
 
   const stageMenu = (
@@ -291,7 +262,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
       title="Never lose track of a lead again&nbsp;🧭"
       text="Lifecycle stages show who is browsing and who is ready to buy. Aisha wants to buy, so choose Hot Lead."
     >
-      <HeaderMenu
+      <Menu
         name="Lifecycle stage"
         icon="next"
         onToggle={setMenuOpen}
@@ -317,7 +288,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
             />
           ))
         }
-      </HeaderMenu>
+      </Menu>
     </CoachMark>
   );
 
@@ -329,7 +300,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
       title="Stay on top of your conversations&nbsp;📥"
       text="New messages land in Unassigned. Pick a teammate, or take this one yourself."
     >
-      <HeaderMenu
+      <Menu
         name="Assigned to"
         icon="down"
         align="end"
@@ -357,7 +328,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
             />
           ))
         }
-      </HeaderMenu>
+      </Menu>
     </CoachMark>
   );
 
@@ -369,8 +340,10 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
       title="Get to know your contacts&nbsp;🧠"
       text="Open the contact details to see who you are talking to."
     >
-      <HeaderMenu
+      <Menu
         name="Contact details"
+        heading="Contact details"
+        iconOnly
         align="end"
         onToggle={(open) => {
           setMenuOpen(open);
@@ -379,27 +352,24 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
         }}
         value={<Icon name="contacts" />}
       >
-        {(close) => (
-          <div className={styles.contact}>
-            <dl>
-              <dt>Name</dt>
-              <dd>{chat.name}</dd>
-              <dt>Channel</dt>
-              <dd>{chat.channel}</dd>
-              <dt>City</dt>
-              <dd>{chat.city}</dd>
-              <dt>Language</dt>
-              <dd>{chat.language}</dd>
-            </dl>
-            <Button onClick={close}>Close details</Button>
-          </div>
+        {() => (
+          <dl className={styles.contact}>
+            <dt>Name</dt>
+            <dd>{chat.name}</dd>
+            <dt>Channel</dt>
+            <dd>{chat.channel}</dd>
+            <dt>City</dt>
+            <dd>{chat.city}</dd>
+            <dt>Language</dt>
+            <dd>{chat.language}</dd>
+          </dl>
         )}
-      </HeaderMenu>
+      </Menu>
     </CoachMark>
   );
 
   return (
-    <AppShell current="inbox" onConnect={onConnect} done={guideDone} banner={practiceBar}>
+    <AppShell current="inbox" done={guideDone} banner={practiceBar}>
       {prompting && (
         <ConnectPrompt
           onConnect={() => {
@@ -419,25 +389,16 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
           <div className={styles.folderList} role="group" aria-label="Folders">
             {folderButton('All', <Icon name="inbox" />)}
             {folderButton('Mine', <Icon name="mine" />)}
-            {quietFolder}
+            <Placeholder kind="folder" />
             {folderButton('Unassigned', <Icon name="person" />)}
-            {quietFolder}
-            {quietFolder}
+            <Placeholder kind="folder" />
+            <Placeholder kind="folder" />
           </div>
           <h3 id="lifecycle-heading" className={styles.folderHeading}>
             Lifecycle
           </h3>
           <div className={styles.folderList} role="group" aria-labelledby="lifecycle-heading">
-            {stages.map(({ name, emoji }) => (
-              <Fragment key={name}>
-                {folderButton(
-                  name,
-                  <span className={styles.emoji} aria-hidden="true">
-                    {emoji}
-                  </span>,
-                )}
-              </Fragment>
-            ))}
+            {stages.map(({ name, emoji }) => folderButton(name, emoji))}
           </div>
           <div className={styles.foldersEnd}>
             <Button onClick={onConnect}>
@@ -448,10 +409,6 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
         </section>
 
         <section className={styles.chats} aria-label="Chats">
-          <ShowOnly className={styles.filters}>
-            Open, Newest <Icon name="down" small />
-            <span className={styles.toggle} /> <small>Unreplied</small>
-          </ShowOnly>
           <div className={styles.chatList}>
             {shown.length === 0 && <p className={styles.nothing}>No conversations to show</p>}
             {shown.map((item) => {
@@ -468,11 +425,11 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
                   meta={item.time}
                   footer={
                     <>
-                      <span className={styles.chip}>
-                        <Choice value={now.stage}>
-                          <span aria-hidden="true">{stageOf(now.stage).emoji}</span> {now.stage}
-                        </Choice>
-                      </span>
+                      <Choice value={now.stage}>
+                        <Tag tone="white" emoji={stageOf(now.stage).emoji}>
+                          {now.stage}
+                        </Tag>
+                      </Choice>
                       <Choice value={ownerOf(now.owner)?.name ?? 'Unassigned'} />
                     </>
                   }
@@ -484,16 +441,10 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
                 />
               );
             })}
-            {/* Stand-ins for other customers, so the list looks real but only one chat asks for attention. */}
+            {/* Stand-ins for other customers. The logos show that chats from other channels land here too, but only one chat asks for attention. */}
             {folder === 'All' &&
-              [1, 2].map((row) => (
-                <div key={row} className={styles.placeholder} aria-hidden="true">
-                  <span className={styles.placeholderFace} />
-                  <span className={styles.placeholderText}>
-                    <span />
-                    <span />
-                  </span>
-                </div>
+              (['instagram', 'messenger'] as const).map((mark) => (
+                <Placeholder key={mark} kind="chat" badge={<ChannelIcon name={mark} />} />
               ))}
           </div>
         </section>
@@ -530,7 +481,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
           {contactMenu}
           <div className={styles.otherTools} aria-hidden="true">
             {[1, 2, 3, 4].map((tool) => (
-              <span key={tool} />
+              <Placeholder key={tool} kind="tool" />
             ))}
           </div>
         </div>

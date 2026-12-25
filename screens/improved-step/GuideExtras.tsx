@@ -1,14 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Button, Icon, type IconName } from '../../components';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { Button, Icon, Select, Tag, TextField, type IconName } from '../../components';
 import styles from '../layout.module.css';
 import { stages, team } from './sampleChats';
 
 /** What opens inside the last three steps of Respond.io's checklist. The pictures are drawn with made-up chats. */
 
 const Stage = ({ emoji, name }: { emoji: string; name: string }) => (
-  <li className={styles.stage}>
-    <span aria-hidden="true">{emoji}</span>
-    {name}
+  <li>
+    <Tag emoji={emoji}>{name}</Tag>
   </li>
 );
 
@@ -61,9 +60,7 @@ export const AgentBenefits = () => (
   <ul className={styles.benefits}>
     {benefits.map(({ icon, text }) => (
       <li key={text}>
-        <span className={styles.benefitIcon}>
-          <Icon name={icon} />
-        </span>
+        <Icon name={icon} tile="purple" />
         {text}
       </li>
     ))}
@@ -118,11 +115,19 @@ export const AgentPicture = () => (
   </div>
 );
 
-const accessLevels = ['Owner', 'Manager', 'Agent'];
+/** The access levels of Respond.io. */
+const levels = ['Owner', 'Manager', 'Agent'];
 
+/** The browser accepts "name@company", but an invite needs a full address such as "name@company.com". */
+const isEmail = (input: HTMLInputElement) => input.validity.valid && /@.+\../.test(input.value);
+
+/** Invite is on once both fields are filled in. The email is only checked on Invite, so nobody sees an error while typing. */
 function InviteRow({ number, focus, onInvite }: { number: number; focus: boolean; onInvite: () => void }) {
   const email = useRef<HTMLInputElement>(null);
-  const [ready, setReady] = useState(false);
+  const [filled, setFilled] = useState(false);
+  const [wrong, setWrong] = useState(false);
+  const [level, setLevel] = useState('');
+  const ready = filled && level !== '';
   useEffect(() => {
     if (focus) email.current?.focus();
   }, [focus]);
@@ -130,33 +135,36 @@ function InviteRow({ number, focus, onInvite }: { number: number; focus: boolean
     <form
       className={styles.invite}
       aria-label={`Teammate ${number}`}
-      onInput={(event) => setReady(event.currentTarget.checkValidity())}
+      noValidate
       onSubmit={(event) => {
         event.preventDefault();
-        onInvite();
+        if (!ready || !email.current) return;
+        if (isEmail(email.current)) onInvite();
+        else {
+          setWrong(true);
+          email.current.focus();
+        }
       }}
     >
-      <label className={styles.field}>
-        Email Address
-        <input ref={email} type="email" placeholder="Email" autoComplete="off" required />
-      </label>
-      <label className={styles.field}>
-        Access Level
-        <span className={styles.select}>
-          <select defaultValue="" required>
-            <option value="" disabled>
-              Select access level
-            </option>
-            {accessLevels.map((level) => (
-              <option key={level}>{level}</option>
-            ))}
-          </select>
-          <Icon name="down" />
-        </span>
-      </label>
-      <Button type="submit" variant="primary" disabled={!ready} aria-label={`Invite teammate ${number}`}>
-        Invite
-      </Button>
+      <TextField
+        ref={email}
+        label="Email Address"
+        type="email"
+        placeholder="Email"
+        autoComplete="off"
+        required
+        error={wrong ? 'Enter a full email address, like name@company.com' : undefined}
+        onChange={({ target }) => {
+          setFilled(target.value.trim() !== '');
+          if (target.value.trim() === '' || isEmail(target)) setWrong(false);
+        }}
+      />
+      <Select label="Access Level" placeholder="Select access level" options={levels} value={level} onChange={setLevel} />
+      <span className={styles.besideFields}>
+        <Button type="submit" variant="primary" disabled={!ready} aria-label={`Invite teammate ${number}`}>
+          Invite
+        </Button>
+      </span>
     </form>
   );
 }
@@ -170,7 +178,7 @@ export function InviteTeammates({ onInvite, onConfigure }: { onInvite: () => voi
       <p className={styles.text}>
         Add teammates to Respond.io to boost productivity and ensure no conversation is missed. Assign roles and access
         levels to keep data secure and workflows organized.{' '}
-        <a className={styles.plainLink} href="https://respond.io/help/workspace-settings/users" target="_blank" rel="noreferrer">
+        <a href="https://respond.io/help/workspace-settings/users" target="_blank" rel="noreferrer">
           Learn more about Workspace roles<span className={styles.spoken}> (opens in a new tab)</span>
         </a>
       </p>
@@ -181,9 +189,9 @@ export function InviteTeammates({ onInvite, onConfigure }: { onInvite: () => voi
         <Icon name="add" small />
         Add more
       </Button>
-      <button type="button" className={styles.plainLink} onClick={onConfigure}>
+      <Button variant="link" onClick={onConfigure}>
         Configure Workspace Users
-      </button>
+      </Button>
     </div>
   );
 }

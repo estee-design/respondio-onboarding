@@ -54,22 +54,32 @@
   padding-bottom: calc(var(--space-12) * 3);
 }
 
-.roomLeft {
-  max-width: var(--size-panel);
-  min-height: calc(var(--space-12) * 3);
-  margin-left: calc(var(--size-guide) + var(--space-8));
+.atRight {
+  display: grid;
+  justify-content: end;
 }
 
-@media (max-width: 64rem) {
-  .roomLeft {
-    margin-left: 0;
-    padding-top: calc(var(--space-12) * 3);
-  }
+/* The colour of a guide, for parts that sit on it. */
+.dark {
+  padding: var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-guide);
+}
+
+.dark p {
+  color: var(--color-text-on-guide-muted);
+}
+
+.dark :focus-visible {
+  outline-color: var(--color-text-on-guide);
+}
+
+.narrow {
+  max-width: var(--size-list);
 }
 
 @media (max-width: 44rem) {
-  .roomAbove,
-  .roomLeft {
+  .roomAbove {
     padding-top: 0;
   }
 }

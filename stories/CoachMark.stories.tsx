@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, CoachMark, OptionCard } from '../components';
 import styles from './stories.module.css';
 
+const nothing = () => {};
+
 /**
  * **Use it for** pointing at one real control and saying what to do with it.
  *
@@ -15,13 +17,20 @@ const meta = {
     open: true,
     step: 4,
     total: 4,
-    title: 'Choose Hot Lead',
-    text: 'Lifecycle stages show who is browsing and who is ready to buy.',
-    children: <OptionCard size="compact" title="Hot Lead" />,
+    title: 'Never lose track of a lead again\u00a0🧭',
+    text: 'Lifecycle stages show who is browsing and who is ready to buy. Aisha wants to buy, so choose Hot Lead.',
+    onBack: nothing,
+    onNext: nothing,
+    onSkip: nothing,
+    children: <Button>New Lead</Button>,
   },
   argTypes: { children: { control: false } },
   decorators: [
-    (Story, { args }) => <div className={args.placement === 'left' ? styles.roomLeft : args.placement ? styles.roomBelow : styles.roomAbove}>{Story()}</div>,
+    (Story, { args }) => (
+      <div className={args.placement === 'top-end' ? styles.roomAbove : styles.roomBelow}>
+        <div className={args.placement === 'bottom-end' ? styles.atRight : undefined}>{Story()}</div>
+      </div>
+    ),
   ],
 } satisfies Meta<typeof CoachMark>;
 
@@ -30,40 +39,37 @@ type Story = StoryObj<typeof meta>;
 
 export const TryIt: Story = { name: 'Try it' };
 
-/** The usual position. The control works whether the guide is open or closed. */
-export const Above: Story = {};
-
-/** For controls at the right edge. On narrow screens it moves above the control. */
-export const Left: Story = { args: { placement: 'left' } };
-
-/** For controls at the top of the screen. `bottom-end` lines up with the right edge of the control. */
-export const Below: Story = { args: { placement: 'bottom' } };
+/** The usual position. The last step says "Got it!". */
+export const Below: Story = {};
 
 /** Lines up with the right edge of the control, for controls near the right of the screen. */
-export const BelowRight: Story = { name: 'Below, right edge', args: { placement: 'bottom-end' } };
-
-/** For a single hint that is not part of a series. */
-export const TitleOnly: Story = { name: 'Title only', args: { text: undefined, step: undefined, total: undefined } };
-
-/** Only the control shows. */
-export const Closed: Story = { args: { open: false } };
-
-/** For a series that people can move through. Leave out Back on the first step. */
-export const WithButtons: Story = {
-  name: 'With buttons',
-  args: { step: 2, onBack: () => {}, onNext: () => {}, onSkip: () => {} },
+export const BelowRight: Story = {
+  name: 'Below, right edge',
+  args: {
+    placement: 'bottom-end',
+    step: 2,
+    title: 'Stay on top of your conversations\u00a0📥',
+    text: 'New messages land in Unassigned. Pick a teammate, or take this one yourself.',
+    children: <Button>Unassigned</Button>,
+  },
 };
 
-/** The last step says "Got it!". */
-export const LastStep: Story = {
-  name: 'Last step',
-  args: { onBack: () => {}, onNext: () => {}, onSkip: () => {} },
+/** For the reply box at the bottom of the screen. The first step has no Back. On phones the guide takes its own space instead of covering the chat. */
+export const Above: Story = {
+  args: {
+    placement: 'top-end',
+    step: 1,
+    onBack: undefined,
+    title: 'Welcome to your Inbox\u00a0🚀',
+    text: 'Aisha is waiting. Use a suggested reply, then press Send. This is practice, so no real person gets it.',
+    children: <OptionCard size="compact" title="Aisha Rahman" detail="Hi! Is the rattan lamp available?" />,
+  },
 };
 
-/** Dims and blocks the rest of the page. The control, Escape and the guide's own buttons still work. */
+/** How the prototype uses it: it dims and blocks the rest of the page. The other examples leave that off, so they fit on one page. The control, Escape and the guide's own buttons still work. */
 export const Spotlight: Story = {
   render: () => {
-    const steps = ['New Lead', 'Hot Lead', 'Customer'];
+    const steps = ['New Lead', 'Hot Lead', 'Payment'];
     const [at, setAt] = useState<number | null>(null);
     return (
       <div className={styles.wideStates}>

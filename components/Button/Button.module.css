@@ -76,6 +76,53 @@
   color: var(--color-action-pressed);
 }
 
+/* Icons are dark, so closing and opening a menu do not compete with the blue actions. */
+.iconOnly {
+  flex: none;
+  width: var(--size-control);
+  padding: 0;
+}
+
+.quiet.iconOnly {
+  color: var(--color-text);
+}
+
+/* Without padding or a hover box, the words stay in line with the text above. */
+.quiet.onDark {
+  padding-right: 0;
+  padding-left: 0;
+  color: var(--color-text-on-guide-quiet);
+}
+
+.quiet.onDark:not(.iconOnly) {
+  background: transparent;
+}
+
+.quiet.onDark.iconOnly,
+.quiet.onDark:hover,
+.quiet.onDark:active,
+.quiet.onDark:focus-visible {
+  color: var(--color-text-on-guide);
+}
+
+.quiet.onDark.iconOnly:hover {
+  background: var(--color-overlay);
+}
+
+.link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-action);
+  font-weight: var(--font-weight-regular);
+  line-height: inherit;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
 .button:disabled {
   background: var(--color-disabled);
   border-color: transparent;
@@ -94,7 +141,7 @@
   border: var(--border-width-strong) solid currentcolor;
   border-right-color: transparent;
   border-radius: var(--radius-full);
-  animation: spin 800ms linear infinite;
+  animation: spin var(--duration-spin) linear infinite;
 }
 
 @keyframes spin {

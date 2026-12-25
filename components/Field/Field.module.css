@@ -1,0 +1,102 @@
+.field {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.control {
+  width: 100%;
+  height: var(--size-control);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-input);
+  font-weight: var(--font-weight-regular);
+}
+
+.control::placeholder,
+.empty {
+  color: var(--color-text-muted);
+}
+
+.control:hover {
+  border-color: var(--color-border-hover);
+}
+
+/* Only the border turns blue. The clear outline still shows in high contrast mode. */
+.control:focus-visible {
+  border-color: var(--color-focus);
+  outline-color: transparent;
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--color-border-error);
+}
+
+.error {
+  margin: 0;
+  color: var(--color-text-error);
+  font-weight: var(--font-weight-regular);
+}
+
+.select {
+  position: relative;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+}
+
+.button[aria-expanded='true'] {
+  border-color: var(--color-action);
+}
+
+.button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  left: 0;
+  z-index: var(--layer-menu);
+  margin: 0;
+  padding: var(--space-1);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-menu);
+  color: var(--color-text);
+  font-size: var(--font-size-input);
+  font-weight: var(--font-weight-regular);
+  scroll-margin: var(--space-4);
+  animation: appear var(--duration-press) var(--ease-out);
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--size-control) + var(--space-1));
+  padding: 0 var(--space-3);
+  border-radius: var(--space-1);
+  list-style: none;
+  cursor: pointer;
+}
+
+.list .active {
+  background: var(--color-surface-sunken);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
