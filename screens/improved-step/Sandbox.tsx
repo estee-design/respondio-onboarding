@@ -239,7 +239,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
       <div className={styles.practiceText} aria-live="polite">
         <Icon name={finished ? 'circle-tick' : 'info'} />
         <h1 ref={heading} className={styles.heading} tabIndex={-1}>
-          {finished && 'Well done! '}Connect your channel now to unlock more features
+          {finished && 'Well done! '}Connect your channel now<span className={styles.titleEnd}> to unlock more features</span>
         </h1>
       </div>
       {/* On phones all are icons, so the title fits beside them. */}
@@ -463,11 +463,15 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
                 />
               );
             })}
-            {/* Stand-ins for other customers, so the list looks real but only one chat asks for attention. */}
+            {/* Stand-ins for other customers. The logos show that chats from other channels land here too, but only one chat asks for attention. */}
             {folder === 'All' &&
-              [1, 2].map((row) => (
-                <div key={row} className={styles.placeholder} aria-hidden="true">
-                  <span className={styles.placeholderFace} />
+              (['instagram', 'messenger'] as const).map((mark) => (
+                <div key={mark} className={styles.placeholder} aria-hidden="true">
+                  <span className={styles.placeholderFace}>
+                    <span className={styles.placeholderBadge}>
+                      <ChannelIcon name={mark} />
+                    </span>
+                  </span>
                   <span className={styles.placeholderText}>
                     <span />
                     <span />

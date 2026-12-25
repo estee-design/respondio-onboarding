@@ -917,6 +917,13 @@ html:has(.welcome[open]) {
   font-weight: var(--font-weight-regular);
 }
 
+/* Close icons are dark, like the one in the welcome pop-up, so they do not compete with the blue actions. */
+.contactTop button,
+.toast button {
+  --color-text-action: var(--color-text);
+  --color-action-pressed: var(--color-text);
+}
+
 /* A short message, below the top bar, so the bar's title and buttons stay in view. */
 .toastArea {
   position: fixed;
@@ -1290,10 +1297,19 @@ button.folder[aria-pressed='true'] {
 }
 
 .placeholderFace {
+  position: relative;
   flex: none;
   width: var(--space-8);
   height: var(--space-8);
   border-radius: var(--radius-full);
+}
+
+/* In the same place as on a real chat. */
+.placeholderBadge {
+  position: absolute;
+  right: calc(var(--space-1) * -1);
+  bottom: calc(var(--border-width-strong) * -1);
+  width: var(--size-badge);
 }
 
 .placeholderText {
@@ -1683,5 +1699,12 @@ button.folder[aria-pressed='true'] {
   /* Keeps the reply box above the home bar of the phone. */
   .thread {
     padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* The smallest phones: the full title would take four lines. */
+@media (max-width: 21rem) {
+  .titleEnd {
+    display: none;
   }
 }
