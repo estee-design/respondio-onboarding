@@ -450,3 +450,26 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** "Sandbox" is a technical word. A small business owner may not know what it means.
 - **Where "Explore now" doesn't fit:** The prototype says "Back to the Inbox" or "the practice Inbox".
 - **In the documents:** The README and this log still use "sandbox" as the name of the idea.
+
+## 41. Keep the Inbox top bar quiet with icon buttons
+
+- **Date:** 2026-12-25
+- **Strength:** Judgement
+- **Decision:** With a mouse, "Show guide" and "Onboarding checklist" show only an icon. They open to the full button on hover or keyboard focus.
+- **Why:** It keeps the bar quiet, so "Connect channel" stands out. That button never moves.
+- **Touch screens and phones:** The buttons keep their names, because these devices can't hover.
+- **Trade-off:** People using a mouse have to hover to read the names.
+- **Still uncertain:** The timings (200ms to open, 120ms to close) are our own.
+
+## 42. Test the component guide a second time
+
+- **Date:** 2026-12-25
+- **Strength:** Evidence
+- **Decision:** Ask another new AI session to build a different screen, "Set up an AI Agent", from `docs/components.md` alone.
+- **Why:** The guide changed after the first test, and those changes had not been tested.
+- **What worked:** It used only our components. The type check and the token check passed the first time.
+- **What it found:**
+  - Two faults in our own code: keyboard focus was lost after Send, and pages outside the WhatsApp setup had no space around them. Both are fixed.
+  - Nine questions, one of which the guide already answered. The guide now covers the others, except the text field.
+- **Still uncertain:** There is no text field component yet. The guide has not been tested again since these changes.
+- **Note:** This screen is evidence only. It is not part of the prototype.
