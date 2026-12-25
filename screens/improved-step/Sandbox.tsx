@@ -239,23 +239,27 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
       <div className={styles.practiceText} aria-live="polite">
         <Icon name={finished ? 'circle-tick' : 'info'} />
         <h1 ref={heading} className={styles.heading} tabIndex={-1}>
-          {finished && 'Well done! '}Connect your channel now<span className={styles.titleEnd}> to unlock more features</span>
+          {finished && 'Well done! '}Connect your channel now to unlock more features
         </h1>
+        <span className={styles.phoneIcon}>
+          <Icon name="next" small />
+        </span>
       </div>
-      {/* On phones all are icons, so the title fits beside them. */}
+      {/* Phones show only the menu button. There, Connect channel covers the rest of the bar, so pressing the bar connects. */}
       <div className={styles.practiceActions}>
         {!finished && !guiding && (
-          <Button onClick={startGuide}>
-            <Icon name="play" small />
-            <span className={styles.spokenOnPhone}>Show guide</span>
-          </Button>
-        )}
-        <Button variant="primary" onClick={onConnect}>
-          <span className={styles.phoneIcon}>
-            <Icon name="link" />
+          <span className={styles.notOnPhone}>
+            <Button onClick={startGuide}>
+              <Icon name="play" small />
+              Show guide
+            </Button>
           </span>
-          <span className={styles.spokenOnPhone}>Connect channel</span>
-        </Button>
+        )}
+        <span className={styles.barButton}>
+          <Button variant="primary" onClick={onConnect}>
+            <span className={styles.spokenOnPhone}>Connect channel</span>
+          </Button>
+        </span>
         <PhoneMenu current="inbox" done={guideDone} />
       </div>
     </header>

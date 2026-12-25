@@ -67,7 +67,11 @@ export function App() {
           practised={practised}
           seen={seen}
           learned={learned}
-          onOpenSandbox={go('inbox')}
+          onOpenSandbox={() => {
+            // Also the way back to a skipped guide, which goes on at the first task that is not done.
+            setPractice((now) => ({ ...now, guiding: true }));
+            go('inbox')();
+          }}
           onPractiseAgain={() => {
             setPractice(startingPractice());
             go('inbox')();

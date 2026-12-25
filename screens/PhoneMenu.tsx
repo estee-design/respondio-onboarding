@@ -4,8 +4,7 @@ import { areas, guideSteps, type Area } from './AppShell';
 import styles from './layout.module.css';
 
 /** The side menu on phones: a button that opens the same areas over the whole screen. */
-export function PhoneMenu({ current, done, plain }: { current: Area; done: number; /** No outline, for a button that stands alone beside a title. */ plain?: boolean }) {
-  const variant = plain ? 'quiet' : 'secondary';
+export function PhoneMenu({ current, done }: { current: Area; done: number }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const close = () => dialog.current?.close();
@@ -20,7 +19,7 @@ export function PhoneMenu({ current, done, plain }: { current: Area; done: numbe
   return (
     <div className={styles.phoneMenu}>
       <Button
-        variant={variant}
+        variant="quiet"
         aria-label="Menu"
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -34,7 +33,7 @@ export function PhoneMenu({ current, done, plain }: { current: Area; done: numbe
       </Button>
       <dialog ref={dialog} className={styles.menuPage} aria-label="Menu" onClose={() => setOpen(false)}>
         <div className={styles.menuTop}>
-          <Button variant={variant} aria-label="Close menu" onClick={close}>
+          <Button variant="quiet" aria-label="Close menu" onClick={close}>
             <Icon name="close" />
           </Button>
         </div>

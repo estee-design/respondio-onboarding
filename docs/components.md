@@ -108,7 +108,7 @@ Motion shows what just changed. Components already include it, so a new screen s
 | A checklist row opens | Height | `--duration-expand` |
 | The progress bar fills | Width | `--duration-fill` |
 
-A button always shows its name. The one exception is the bar above the practice Inbox on phones: its buttons are icons only, so the title fits. Do not copy that.
+A button always shows its name. The one exception is the bar above the practice Inbox on phones: the bar itself is the Connect channel button. Do not copy that.
 
 Never make people wait for motion, and never move something that was already there when the screen opened. Loop only while something is happening, such as typing or connecting. The tokens turn motion off for people who ask their device for less motion.
 
