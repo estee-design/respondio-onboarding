@@ -248,7 +248,7 @@ npm run build      # both, into dist/
 | Folder | Contents |
 | --- | --- |
 | `tokens/` | Colour, type and spacing values |
-| `components/` | Reusable components |
+| `components/` | Five main components, plus small supporting parts |
 | `stories/` | Storybook entry for each component |
 | `screens/improved-step/` | Task 2 prototype |
 | `screens/second-screen/` | Task 3 screen built with an AI tool |
