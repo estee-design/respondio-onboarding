@@ -233,12 +233,13 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
           <Button onClick={startGuide}>
             <Icon name="play" small />
             <span className={styles.wideOnly}>Show guide</span>
-            <span className={styles.phoneOnly}>Guide</span>
+            <span className={styles.shortOnly}>Guide</span>
           </Button>
         )}
         <Button onClick={onLeave}>
+          <Icon name="guide" small />
           <span className={styles.wideOnly}>Onboarding checklist</span>
-          <span className={styles.phoneOnly}>Checklist</span>
+          <span className={styles.shortOnly}>Checklist</span>
         </Button>
         {!connected && (
           <Button variant="primary" onClick={onConnect}>
