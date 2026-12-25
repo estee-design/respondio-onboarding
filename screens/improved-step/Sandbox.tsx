@@ -6,7 +6,6 @@ import {
   Conversation,
   Icon,
   OptionCard,
-  type IconName,
   type Message,
 } from '../../components';
 import { AppShell, ShowOnly } from '../AppShell';
@@ -51,6 +50,8 @@ const startingProgress = (): Record<string, Progress> =>
 export interface SandboxProps {
   /** How many of the guide's steps are done. */
   guideDone: number;
+  /** True once a channel is connected, so the bar stops asking for one. */
+  connected: boolean;
   onConnect: () => void;
   onLeave: () => void;
   /** Called once all practice tasks are done. */
@@ -58,7 +59,7 @@ export interface SandboxProps {
 }
 
 /** The improved step: do the daily work first, with guides that point at the real controls. */
-export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProps) {
+export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: SandboxProps) {
   const [activeId, setActiveId] = useState(chats[0].id);
   const [progress, setProgress] = useState(startingProgress);
   const [done, setDone] = useState(nothingDone);
@@ -176,11 +177,12 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
       </button>
     );
   };
-  const quietFolder = (name: string, icon: IconName) => (
-    <ShowOnly className={styles.folder}>
-      <Icon name={icon} />
-      <span>{name}</span>
-    </ShowOnly>
+  /** Stands in for a folder that the practice does not use. */
+  const quietFolder = (
+    <div className={styles.folder} aria-hidden="true">
+      <span className={styles.placeholderIcon} />
+      <span className={styles.placeholderName} />
+    </div>
   );
 
   // The guide had focus, so give it a place to go.
@@ -210,27 +212,24 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
   const practiceBar = (
     <header className={styles.practiceBar}>
       <div className={styles.practiceText} aria-live="polite">
+        <Icon name={connected || finished ? 'circle-tick' : 'info'} />
         <h1 ref={heading} className={styles.heading} tabIndex={-1}>
-          {finished ? 'You handled your first customer' : 'Answer your first customer'}
+          {connected ? 'Your channel is connected' : finished ? 'Well done! Connect your channel now' : 'Connect your channel now'}
         </h1>
-        <p className={finished ? styles.text : styles.practiceNote}>
-          {finished ? 'Next, do it with your own customers.' : 'Practice chats. No real person gets your replies.'}
-        </p>
       </div>
-      {finished && (
-        <div className={styles.steps}>
-          <Button variant="primary" onClick={onConnect}>
-            Connect my channels
+      <div className={styles.practiceActions}>
+        {finished && <Button onClick={restart}>Try again</Button>}
+        {!finished && !guiding && <Button onClick={startGuide}>Show guide</Button>}
+        <Button onClick={onLeave}>
+          <span className={styles.wideOnly}>Onboarding checklist</span>
+          <span className={styles.phoneOnly}>Checklist</span>
+        </Button>
+        {!connected && (
+          <Button variant={finished ? 'primary' : 'secondary'} onClick={onConnect}>
+            Connect channel
           </Button>
-          <Button onClick={restart}>Try again</Button>
-        </div>
-      )}
-      {!finished && !guiding && (
-        <span className={styles.showGuide}>
-          <Button onClick={startGuide}>Show guide</Button>
-        </span>
-      )}
-      <Button onClick={onLeave}>Onboarding checklist</Button>
+        )}
+      </div>
     </header>
   );
 
@@ -380,18 +379,14 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
             <h2 id="folders-heading" className={styles.brand}>
               Inbox
             </h2>
-            <ShowOnly>
-              <Icon name="search" />
-              <Icon name="dashboard" />
-            </ShowOnly>
           </div>
           <div className={styles.folderList} role="group" aria-label="Folders">
             {folderButton('All', <Icon name="inbox" />)}
             {folderButton('Mine', <Icon name="mine" />)}
-            {quietFolder('Collaborations', 'people')}
+            {quietFolder}
             {folderButton('Unassigned', <Icon name="person" />)}
-            {quietFolder('Incoming Calls', 'phone')}
-            {quietFolder('Create AI Agent', 'agent')}
+            {quietFolder}
+            {quietFolder}
           </div>
           <h3 id="lifecycle-heading" className={styles.folderHeading}>
             Lifecycle
@@ -408,12 +403,6 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
               </Fragment>
             ))}
           </div>
-          {['Team Inbox', 'Custom Inbox'].map((name) => (
-            <div key={name} className={styles.emptyFolder}>
-              <h3 className={styles.folderHeading}>{name}</h3>
-              <p className={styles.hint}>No inboxes created</p>
-            </div>
-          ))}
         </section>
 
         <section className={styles.chats} aria-labelledby="chats-heading">
@@ -421,11 +410,7 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
             <h2 id="chats-heading" className={styles.tab}>
               Chats
             </h2>
-            <ShowOnly className={styles.chatTools}>
-              <span className={styles.otherTab}>Calls</span>
-              <Icon name="contacts" />
-              <Icon name="search" />
-            </ShowOnly>
+            <ShowOnly className={styles.otherTab}>Calls</ShowOnly>
           </div>
           <ShowOnly className={styles.filters}>
             Open, Newest <Icon name="down" small />
@@ -489,12 +474,6 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
                 {stageMenu}
                 <span className={styles.push} />
                 {ownerMenu}
-                <ShowOnly className={styles.chatActions}>
-                  <Icon name="people" />
-                  <Icon name="search" />
-                  <Icon name="clock" />
-                  <Icon name="phone" />
-                </ShowOnly>
                 {closeButton}
               </>
             }
@@ -509,25 +488,15 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
               text: 'Aisha is waiting. Use a suggested reply, then press Send. This is practice, so no real person gets it.',
             }}
           />
-          <ShowOnly className={styles.threadEnd}>
-            <span>
-              <Icon name="note" small /> Add comment
-            </span>
-            <span className={styles.ai}>
-              <Icon name="sparkle" small /> Summarize
-            </span>
-          </ShowOnly>
         </div>
 
         <div className={styles.sideTools}>
           {contactMenu}
-          <ShowOnly className={styles.otherTools}>
-            {(['phone', 'attach', 'clock', 'plus'] as const).map((name) => (
-              <span key={name}>
-                <Icon name={name} />
-              </span>
+          <div className={styles.otherTools} aria-hidden="true">
+            {[1, 2, 3, 4].map((tool) => (
+              <span key={tool} />
             ))}
-          </ShowOnly>
+          </div>
         </div>
       </main>
       <nav className={styles.tabs} aria-label="Inbox views">

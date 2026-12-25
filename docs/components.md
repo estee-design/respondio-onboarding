@@ -152,6 +152,7 @@ It also accepts normal button attributes, such as `onClick` and `aria-label`.
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `step` | number | required | Its position in the list, starting at 1. Compact rows show it, and a tick replaces it when done |
+| `ticked` | true or false | true when `done` | False keeps a done step grey. Turn it on once the step is on screen, so people see the tick appear |
 | `title` | text | required | Start with a verb. For compact rows, use three words or fewer so the row fits on one line on a laptop |
 | `detail` | text | none | One short sentence. Regular size only |
 | `status` | `todo`, `current`, `done` | `todo` | Only one item is `current` at a time |
@@ -260,7 +261,7 @@ Leave space above the control. On wide screens the guide covers what is there.
 | `channelIcon` | `ChannelIcon` | none | Shown on the customer's circle and in the reply box |
 | `controls` | content | none | Controls for this chat, at the right of the header |
 | `onSend` | function | none | Receives the text. Your screen adds it to `messages` |
-| `note` | text | none | Shown after the channel. Always use it to say when a chat is not real |
+| `note` | text | none | Shown under the name instead of the channel. Always use it to say when a chat is not real |
 | `suggestedReply` | text | none | Adds a button that fills in the reply box |
 | `typing` | boolean | `false` | Shows that the customer is writing |
 | `disabled` | boolean | `false` | Turns the reply box off, with the text "Connect a channel to reply" |

@@ -49,8 +49,7 @@ button.row:active .title {
   color: var(--color-text-muted);
 }
 
-.done .marker {
-  background: var(--color-success-soft);
+.ticked {
   color: var(--color-success);
 }
 

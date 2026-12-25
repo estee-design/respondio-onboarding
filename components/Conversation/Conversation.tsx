@@ -16,7 +16,7 @@ export interface ConversationProps {
   contactName: string;
   /** Where the customer is writing from, such as "WhatsApp". */
   channel: string;
-  /** A note under the name, for example to say that this is a practice chat. */
+  /** Shown under the name instead of the channel, for example to say that this is a practice chat. */
   note?: string;
   /** The mark of the channel, shown on the customer's circle and in the reply box. */
   channelIcon?: ReactNode;
@@ -89,8 +89,7 @@ export function Conversation({
             {contactName}
           </h2>
           <p className={styles.note}>
-            {channel}
-            {note && `. ${note}`}
+            {note ?? channel}
           </p>
         </div>
         {controls && <div className={styles.controls}>{controls}</div>}

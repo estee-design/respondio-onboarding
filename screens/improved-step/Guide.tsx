@@ -1,4 +1,4 @@
-import { Button, ChannelIcon, ChecklistItem, Icon, type ChannelName, type IconName } from '../../components';
+import { Button, ChannelIcon, ChecklistItem, Icon, type ChannelName } from '../../components';
 import { AppShell } from '../AppShell';
 import styles from '../layout.module.css';
 
@@ -14,26 +14,18 @@ const channels: ChannelName[] = [
   'email',
 ];
 
-const resources: { icon: IconName; name: string; href?: string }[] = [
-  { icon: 'watch', name: 'Watch Inbox intro' },
-  { icon: 'chat', name: 'Contact support' },
-  { icon: 'demo', name: 'Book a demo' },
-  { icon: 'help', name: 'Help center', href: 'https://respond.io/help' },
-  { icon: 'note', name: 'Video guides' },
-];
-
 export interface GuideProps {
   /** True once the practice tasks are finished. */
   practised: boolean;
   connected: boolean;
-  /** What the progress bar shows. It starts at the last value people saw, then fills. */
-  progress: number;
+  /** What people saw last time. The bar and the ticks start there, then catch up. */
+  seen: { practised: boolean; connected: boolean };
   onOpenSandbox: () => void;
   onConnect: () => void;
 }
 
 /** Respond.io's onboarding guide, with a practice customer added before connecting a channel. */
-export function Guide({ practised, connected, progress, onOpenSandbox, onConnect }: GuideProps) {
+export function Guide({ practised, connected, seen, onOpenSandbox, onConnect }: GuideProps) {
   const done = Number(practised) + Number(connected);
   return (
     <AppShell current="guide" done={done}>
@@ -43,7 +35,7 @@ export function Guide({ practised, connected, progress, onOpenSandbox, onConnect
             <span aria-hidden="true">👋 </span>Hello! Let’s get started.
           </h1>
           <div className={styles.progress}>
-            <progress value={progress} max={4} aria-label="Steps done" />
+            <progress value={Number(seen.practised) + Number(seen.connected)} max={4} aria-label="Steps done" />
             <span>{done} of 4</span>
           </div>
         </div>
@@ -51,6 +43,7 @@ export function Guide({ practised, connected, progress, onOpenSandbox, onConnect
           <ChecklistItem
             step={1}
             status={practised ? 'done' : 'current'}
+            ticked={seen.practised}
             title="Answer a practice customer"
             detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
             action={
@@ -69,6 +62,7 @@ export function Guide({ practised, connected, progress, onOpenSandbox, onConnect
           <ChecklistItem
             step={2}
             status={connected ? 'done' : practised ? 'current' : 'todo'}
+            ticked={seen.connected}
             title="Connect Channels to unify messaging and calls"
             detail="Chat and call customers from apps like WhatsApp, Messenger, and TikTok, connected as Channels in one unified inbox."
             action={
@@ -100,25 +94,6 @@ export function Guide({ practised, connected, progress, onOpenSandbox, onConnect
             detail="An AI Agent can greet customers and pass the chat to your team."
           />
         </ol>
-        <section className={styles.resources} aria-labelledby="resources-heading">
-          <h2 id="resources-heading" className={styles.title}>
-            Resources
-          </h2>
-          <ul>
-            {resources.map(({ icon, name, href }) => (
-              <li key={name}>
-                <Icon name={icon} />
-                {href ? (
-                  <a href={href} target="_blank" rel="noreferrer">
-                    {name}
-                  </a>
-                ) : (
-                  name
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
       </main>
     </AppShell>
   );

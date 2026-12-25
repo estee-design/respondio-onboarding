@@ -10,6 +10,8 @@
   --color-text-on-action: var(--dls-color-text-neutral);
   --color-text-on-guide: var(--dls-color-text-neutral);
   --color-text-on-guide-muted: rgb(206 210 215);
+  /* Our own value: for Skip and Back, dimmer than the text above them but still readable. */
+  --color-text-on-guide-quiet: rgb(172 177 185);
   /* Darker than the button blue, which is too light for small text on grey. */
   --color-text-action: var(--dls-color-button-primary-on-hover);
   --color-text-disabled: var(--dls-color-text-disabled);
@@ -36,7 +38,6 @@
   --color-success: var(--dls-color-button-success-on-hover);
   --color-success-soft: var(--dls-color-bg-success);
   --color-guide: var(--dls-color-bg-tooltip);
-  --color-guide-hover: rgb(255 255 255 / 0.12);
   --color-focus: var(--dls-color-border-selected);
   --color-disabled: var(--dls-color-button-disabled);
   --color-guide-area: rgb(157 69 217);
@@ -86,7 +87,7 @@
   --size-control: 2rem;
   --size-marker: 1.75rem;
   --size-icon: var(--dls-text-icon-xs);
-  --size-guide: 17rem;
+  --size-guide: 25rem;
   --size-rail: 3rem;
   --size-folders: 14rem;
   --size-column: 57rem;

@@ -13,6 +13,8 @@ export interface ChecklistItemProps {
   detail?: string;
   /** `current` for the one task to do now. It starts open. */
   status?: ChecklistStatus;
+  /** False keeps a done step's tick grey. Turn it on once the step is on screen, so people see it change. */
+  ticked?: boolean;
   /** `compact` for a one-line progress row. */
   size?: 'regular' | 'compact';
   /** Buttons for this task. Shown at the regular size only. */
@@ -33,6 +35,7 @@ export function ChecklistItem({
   title,
   detail,
   status = 'todo',
+  ticked = status === 'done',
   size = 'regular',
   action,
   picture,
@@ -40,7 +43,8 @@ export function ChecklistItem({
   const id = useId();
   const [open, setOpen] = useState(status === 'current');
   // Only a step that finishes while on screen gets motion, not one that was already done.
-  const [firstStatus] = useState(status);
+  const [firstTicked] = useState(ticked);
+  const finished = ticked && !firstTicked ? styles.finished : '';
   const name = (
     <>
       {title}
@@ -55,7 +59,7 @@ export function ChecklistItem({
       <li className={look} aria-current={current}>
         <span className={styles.number} aria-hidden="true">
           {status === 'done' ? (
-            <span className={firstStatus === 'done' ? undefined : styles.finished}>
+            <span className={finished}>
               <Icon name="tick" small />
             </span>
           ) : (
@@ -69,8 +73,8 @@ export function ChecklistItem({
 
   const row = (
     <>
-      <span className={styles.marker}>
-        <Icon name="circle-tick" />
+      <span className={`${styles.marker} ${ticked ? styles.ticked : ''} ${finished}`}>
+        <Icon name={ticked ? 'circle-tick-filled' : 'circle-tick'} />
       </span>
       <span className={styles.title}>{name}</span>
     </>

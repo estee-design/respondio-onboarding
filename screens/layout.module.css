@@ -178,13 +178,13 @@ a.area:hover {
 
 .miniProgress::-webkit-progress-value,
 .progress progress::-webkit-progress-value {
-  background: var(--color-guide-area);
+  background: var(--color-action);
   transition: inline-size var(--duration-fill) var(--ease-out);
 }
 
 .miniProgress::-moz-progress-bar,
 .progress progress::-moz-progress-bar {
-  background: var(--color-guide-area);
+  background: var(--color-action);
   transition: inline-size var(--duration-fill) var(--ease-out);
 }
 
@@ -197,10 +197,12 @@ a.area:hover {
   grid-template-rows: auto minmax(0, 1fr);
 }
 
+/* The buttons move to their own line only when the message no longer fits beside them. */
 .practiceBar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   min-height: calc(var(--space-12) + var(--space-2));
   padding: var(--space-2) var(--space-3);
   background: var(--color-surface-info);
@@ -209,10 +211,10 @@ a.area:hover {
 /* Onboarding guide */
 .guidePage {
   display: grid;
-  grid-template-columns: minmax(0, var(--size-column)) auto;
+  grid-template-columns: minmax(0, var(--size-column));
   align-content: start;
   justify-content: center;
-  gap: var(--space-4) var(--space-12);
+  gap: var(--space-4);
   padding: var(--space-12) var(--space-6);
 }
 
@@ -235,36 +237,6 @@ a.area:hover {
 .progress progress {
   width: calc(var(--space-12) * 3);
   height: var(--space-1);
-}
-
-.resources {
-  grid-row: 1 / span 2;
-  grid-column: 2;
-  width: var(--size-folders);
-}
-
-.resources ul {
-  display: grid;
-  gap: var(--space-5);
-  margin: var(--space-6) 0 0;
-  padding: 0;
-}
-
-.resources li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-weight: var(--font-weight-medium);
-  list-style: none;
-}
-
-.resources a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.resources a:hover {
-  text-decoration: underline;
 }
 
 .scene,
@@ -500,13 +472,21 @@ a.area:hover {
 
 /* Practice Inbox: the real Inbox, from left to right. */
 .practiceText {
-  flex: 1;
-  min-width: 0;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-2);
   padding-left: var(--space-2);
 }
 
-.practiceNote {
-  margin: 0;
+.practiceText svg {
+  color: var(--color-action);
+}
+
+.practiceActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .inbox {
@@ -582,10 +562,6 @@ button.folder[aria-pressed='true'] {
   font-weight: var(--font-weight-bold);
 }
 
-.emptyFolder .hint {
-  padding: 0 var(--space-4);
-}
-
 .chats .columnTop {
   border-bottom: var(--border-width) solid var(--color-border);
 }
@@ -611,13 +587,6 @@ button.folder[aria-pressed='true'] {
   border-radius: var(--space-1) var(--space-1) 0 0;
   background: var(--color-action);
   content: '';
-}
-
-.chatTools {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: var(--space-4);
 }
 
 .otherTab {
@@ -682,8 +651,25 @@ button.folder[aria-pressed='true'] {
   width: 80%;
 }
 
+.placeholderIcon,
+.placeholderName {
+  height: var(--space-4);
+  border-radius: var(--space-1);
+}
+
+.placeholderIcon {
+  width: var(--space-5);
+}
+
+.placeholderName {
+  width: 55%;
+}
+
 .placeholderFace,
-.placeholderText span {
+.placeholderText span,
+.placeholderIcon,
+.placeholderName,
+.otherTools span {
   background: var(--color-surface-sunken);
 }
 
@@ -704,35 +690,12 @@ button.folder[aria-pressed='true'] {
 /* Long chats scroll inside the Conversation, so the reply box stays in view. */
 .thread {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
   min-height: var(--size-thread);
   contain: size;
 }
 
-.threadEnd {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 var(--space-4) var(--space-3);
-}
-
-.threadEnd span {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.threadEnd .ai {
-  color: var(--color-guide-area);
-}
-
 .push {
   flex: 1;
-}
-
-.chatActions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
 }
 
 .sideTools {
@@ -755,8 +718,8 @@ button.folder[aria-pressed='true'] {
 }
 
 .otherTools span {
-  padding: var(--space-1);
-  border: var(--border-width) solid var(--color-border);
+  width: var(--space-8);
+  height: var(--space-8);
   border-radius: var(--radius-medium);
 }
 
@@ -851,15 +814,13 @@ button.folder[aria-pressed='true'] {
   margin: 0;
 }
 
-/* Phone only: wider screens show the list and the chat together. */
-.tabs {
+.phoneOnly {
   display: none;
 }
 
-@media (max-width: 88rem) {
-  .chatActions {
-    display: none;
-  }
+/* Phone only: wider screens show the list and the chat together. */
+.tabs {
+  display: none;
 }
 
 @media (max-width: 80rem) {
@@ -870,42 +831,20 @@ button.folder[aria-pressed='true'] {
   .folders {
     display: none;
   }
-
-  .guidePage {
-    grid-template-columns: minmax(0, var(--size-column));
-  }
-
-  .resources {
-    grid-row: auto;
-    grid-column: 1;
-  }
 }
 
 @media (max-width: 64rem) {
-  .inbox {
-    grid-template-columns: var(--size-panel) minmax(0, 1fr) var(--size-rail);
-  }
-
-  .practiceBar {
-    flex-wrap: wrap;
-  }
-
-  .practiceText {
-    flex-basis: calc(100% - var(--size-folders));
-  }
-
-  .practiceBar .steps {
-    order: 1;
-    width: 100%;
-    padding-left: var(--space-2);
-  }
-
   .channelSteps {
     padding: var(--space-4) var(--space-6) var(--space-8);
   }
 }
 
 @media (max-width: 56rem) {
+  /* Narrower, but a name and a time still fit on one line. */
+  .inbox {
+    grid-template-columns: calc(var(--size-panel) + var(--space-8)) minmax(0, 1fr) var(--size-rail);
+  }
+
   .channelPage {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -915,13 +854,25 @@ button.folder[aria-pressed='true'] {
   }
 }
 
+@media (max-width: 50rem) {
+  /* Three controls fit on one line. */
+  .thread .menuRoot > button,
+  .closeChat > button {
+    padding-right: var(--space-2);
+    padding-left: var(--space-2);
+  }
+
+  .push {
+    display: none;
+  }
+}
+
 @media (max-width: 44rem) {
   .app {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rail,
-  .threadEnd {
+  .rail {
     display: none;
   }
 
@@ -930,22 +881,26 @@ button.folder[aria-pressed='true'] {
   }
 
   .practiceText {
-    flex-basis: 0;
     padding-left: 0;
   }
 
-  /* Two buttons would squeeze the title, so it gets its own line. */
-  .practiceBar:has(.showGuide) .practiceText {
-    flex-basis: 100%;
+  /* The buttons share the full width, within thumb reach. */
+  .practiceActions {
+    flex: 1 1 100%;
   }
 
-  .practiceBar .steps {
-    padding-left: 0;
+  .practiceActions button {
+    flex: 1 1 auto;
+    padding-right: var(--space-2);
+    padding-left: var(--space-2);
   }
 
-  /* The chat header already says this is a practice chat. */
-  .practiceNote {
+  .wideOnly {
     display: none;
+  }
+
+  .phoneOnly {
+    display: inline;
   }
 
   .guidePage {
@@ -981,13 +936,6 @@ button.folder[aria-pressed='true'] {
 
   .inbox {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* Three controls fit on one line. */
-  .thread .menuRoot > button,
-  .closeChat > button {
-    padding-right: var(--space-2);
-    padding-left: var(--space-2);
   }
 
   /* The contact button moves to the free corner of the chat header. */

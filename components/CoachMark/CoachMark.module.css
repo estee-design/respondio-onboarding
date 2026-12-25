@@ -60,7 +60,9 @@
   top: calc(100% + var(--space-4));
   left: 0;
   z-index: 2;
-  width: var(--size-guide);
+  width: min(var(--size-guide), calc(100vw - var(--space-6)));
+  /* Set by the component when the guide would leave the screen. */
+  transform: translateX(var(--shift, 0%));
 }
 
 .end {
@@ -86,23 +88,29 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-2);
+  gap: var(--space-4);
   margin-top: var(--space-3);
 }
 
 .skip {
   margin-right: auto;
-  /* Lines the word up with the text above. */
-  margin-left: calc(var(--space-control) * -1);
 }
 
-/* The quiet buttons, readable on the dark guide. */
+/* Quiet words that brighten on hover. Without padding or a hover box, they stay in line with the text above. */
 .skip,
 .back {
-  --color-text-action: var(--color-text-on-guide);
+  --space-control: 0;
+  --color-text-action: var(--color-text-on-guide-quiet);
   --color-action-pressed: var(--color-text-on-guide);
-  --color-neutral-hover: var(--color-guide-hover);
-  --color-neutral-pressed: var(--color-guide-hover);
+  --color-neutral-hover: transparent;
+  --color-neutral-pressed: transparent;
+}
+
+.skip:hover,
+.back:hover,
+.skip:focus-within,
+.back:focus-within {
+  --color-text-action: var(--color-text-on-guide);
 }
 
 .guide :focus-visible {
@@ -148,6 +156,8 @@
 .bottom .guide::after {
   top: calc(var(--space-1) * -1);
   left: var(--space-6);
+  /* Keeps pointing at the control when the guide moves. */
+  translate: calc(var(--shift, 0%) * -1);
 }
 
 .end .guide::after {

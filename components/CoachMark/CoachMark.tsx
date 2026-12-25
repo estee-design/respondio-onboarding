@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Button } from '../Button/Button';
 import styles from './CoachMark.module.css';
 
@@ -61,6 +61,27 @@ export function CoachMark({
   const root = useRef<HTMLDivElement>(null);
   const guide = useRef<HTMLDivElement>(null);
 
+  const live = useRef<HTMLDivElement>(null);
+  const below = placement.startsWith('bottom');
+  const shown = open && !quiet;
+
+  // A guide below a control can be wider than the space beside it, so move it back onto the screen.
+  useLayoutEffect(() => {
+    const box = live.current;
+    if (!shown || !below || !box) return;
+    const fit = () => {
+      box.style.removeProperty('--shift');
+      const { left, right } = box.getBoundingClientRect();
+      const page = document.documentElement.clientWidth;
+      const margin = 12;
+      const shift = Math.max(margin - left, Math.min(0, page - margin - right));
+      box.style.setProperty('--shift', `${shift}px`);
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [shown, below]);
+
   useEffect(() => {
     if (!open) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,11 +96,9 @@ export function CoachMark({
     return unblock;
   }, [open, spotlight]);
 
-  const below = placement.startsWith('bottom');
   const [edge, end] = placement.split('-');
   const side = `${styles[edge]} ${end ? styles.end : ''}`;
   const position = step && total ? `${step}/${total}` : undefined;
-  const shown = open && !quiet;
 
   return (
     <div
@@ -94,7 +113,7 @@ export function CoachMark({
         {children}
       </div>
       {/* A spotlight guide takes focus, so it does not need to announce itself too. */}
-      <div className={`${styles.live} ${side}`} aria-live={spotlight ? undefined : 'polite'}>
+      <div ref={live} className={`${styles.live} ${side}`} aria-live={spotlight ? undefined : 'polite'}>
         {shown && (
           <div ref={guide} className={styles.guide} role="group" aria-labelledby={id} tabIndex={-1}>
             <div id={id}>

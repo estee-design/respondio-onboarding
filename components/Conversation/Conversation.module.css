@@ -145,6 +145,7 @@
   padding: var(--space-1) var(--space-6);
   border-radius: var(--radius-small);
   background: var(--color-surface-sunken);
+  color: var(--color-text-action);
 }
 
 .empty {
@@ -254,9 +255,17 @@
   }
 }
 
-@media (max-width: 44rem) {
+/* Controls get their own line here, and wrap on the smallest phones. */
+@media (max-width: 50rem) {
   .controls {
     flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-1);
     justify-content: space-between;
+  }
+
+  /* Spreads them out, and keeps a wrapped one at the right edge so its guide stays on screen. */
+  .controls > :not(:first-child) {
+    margin-left: auto;
   }
 }
