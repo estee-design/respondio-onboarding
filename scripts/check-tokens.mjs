@@ -14,7 +14,7 @@ const problems = files.flatMap((file) =>
     .split('\n')
     .map((line, index) => ({ file, line: line.trim(), number: index + 1 }))
     // Breakpoints cannot read CSS variables.
-    .filter(({ line }) => !line.startsWith('@media') && raw.test(line)),
+    .filter(({ line }) => !line.startsWith('@media') && !line.includes('matchMedia') && raw.test(line)),
 );
 
 for (const { file, line, number } of problems) console.error(`${file}:${number}  ${line}`);

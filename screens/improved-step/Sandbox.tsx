@@ -9,6 +9,7 @@ import {
   type Message,
 } from '../../components';
 import { AppShell, ShowOnly } from '../AppShell';
+import { PhoneMenu } from '../PhoneMenu';
 import styles from '../layout.module.css';
 import { Choice } from './Choice';
 import { ConnectPrompt } from './ConnectPrompt';
@@ -68,10 +69,6 @@ export interface SandboxProps {
   onPractice: (change: (now: Practice) => Practice) => void;
   /** How many of the guide's steps are done. */
   guideDone: number;
-  /** True for a moment after people press Connect channel. */
-  connecting: boolean;
-  /** True once a channel is connected, so the bar stops asking for one. */
-  connected: boolean;
   onConnect: () => void;
   onLeave: () => void;
   /** Called once all practice tasks are done. */
@@ -79,7 +76,7 @@ export interface SandboxProps {
 }
 
 /** The improved step: do the daily work first, with guides that point at the real controls. */
-export function Sandbox({ practice, onPractice, guideDone, connecting, connected, onConnect, onLeave, onFinish }: SandboxProps) {
+export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, onFinish }: SandboxProps) {
   const [activeId, setActiveId] = useState(chats[0].id);
   const { chats: progress, done, guiding, asked } = practice;
   const [view, setView] = useState<View>('chat');
@@ -148,9 +145,9 @@ export function Sandbox({ practice, onPractice, guideDone, connecting, connected
 
   const endGuide = () => setGuiding(false);
 
-  /** Asks once per practice, and never after a channel is connected. Skipping the guide does not ask. */
+  /** Asks once per practice. Skipping the guide does not ask. */
   const askToConnect = () => {
-    if (connected || asked) return;
+    if (asked) return;
     onPractice((now) => ({ ...now, asked: true }));
     setPrompting(true);
   };
@@ -225,11 +222,6 @@ export function Sandbox({ practice, onPractice, guideDone, connecting, connected
     if (!guiding) heading.current?.focus({ preventScroll: true });
   }, [guiding]);
 
-  // The pressed button goes away once a channel is connected, or straight away in the menus.
-  useEffect(() => {
-    if (connecting || connected) heading.current?.focus({ preventScroll: true });
-  }, [connecting, connected]);
-
   // Bring the result into view, wherever the last task was finished.
   useEffect(() => {
     if (!finished) return;
@@ -247,11 +239,11 @@ export function Sandbox({ practice, onPractice, guideDone, connecting, connected
 
   const practiceBar = (
     <header className={styles.practiceBar}>
-      {/* On phones the button below already says it, so the title only shows once there is no button. */}
-      <div className={`${styles.practiceText} ${connected || connecting ? '' : styles.spokenOnPhone}`} aria-live="polite">
-        <Icon name={connected || (finished && !connecting) ? 'circle-tick' : 'info'} />
+      {/* On phones the button below already says it, so only screen readers get the title. */}
+      <div className={`${styles.practiceText} ${styles.spokenOnPhone}`} aria-live="polite">
+        <Icon name={finished ? 'circle-tick' : 'info'} />
         <h1 ref={heading} className={styles.heading} tabIndex={-1}>
-          {connected ? 'Sample channel connected' : connecting ? 'Connecting a sample channel' : finished ? 'Well done! Connect your channel now' : 'Connect your channel now'}
+          {finished ? 'Well done! Connect your channel now' : 'Connect your channel now'}
         </h1>
       </div>
       {/* With a mouse, the first two show only an icon and unfold their name on hover or keyboard focus. */}
@@ -268,21 +260,23 @@ export function Sandbox({ practice, onPractice, guideDone, connecting, connected
               </span>
             </Button>
           )}
-          <Button onClick={onLeave} onPointerEnter={() => setUnfolded((now) => ({ ...now, checklist: true }))}>
-            <Icon name="guide" small />
-            <span className={styles.unfold} data-open={unfolded.checklist}>
-              <span>
-                <span className={styles.wideOnly}>Onboarding checklist</span>
-                <span className={styles.shortOnly}>Checklist</span>
+          {/* Phones have this in the menu. */}
+          <span className={styles.notOnPhone}>
+            <Button onClick={onLeave} onPointerEnter={() => setUnfolded((now) => ({ ...now, checklist: true }))}>
+              <Icon name="guide" small />
+              <span className={styles.unfold} data-open={unfolded.checklist}>
+                <span>
+                  <span className={styles.wideOnly}>Onboarding checklist</span>
+                  <span className={styles.shortOnly}>Checklist</span>
+                </span>
               </span>
-            </span>
-          </Button>
+            </Button>
+          </span>
         </div>
-        {!connected && (
-          <Button variant="primary" loading={connecting} onClick={onConnect}>
-            {connecting ? 'Connecting' : 'Connect channel'}
-          </Button>
-        )}
+        <Button variant="primary" onClick={onConnect}>
+          Connect channel
+        </Button>
+        <PhoneMenu current="inbox" done={guideDone} onConnect={onConnect} />
       </div>
     </header>
   );
@@ -403,7 +397,7 @@ export function Sandbox({ practice, onPractice, guideDone, connecting, connected
   );
 
   return (
-    <AppShell current="inbox" onConnect={connected || connecting ? undefined : onConnect} done={guideDone} banner={practiceBar}>
+    <AppShell current="inbox" onConnect={onConnect} done={guideDone} banner={practiceBar}>
       {prompting && (
         <ConnectPrompt
           onConnect={() => {
@@ -443,14 +437,12 @@ export function Sandbox({ practice, onPractice, guideDone, connecting, connected
               </Fragment>
             ))}
           </div>
-          {!connected && !connecting && (
-            <div className={styles.foldersEnd}>
-              <Button onClick={onConnect}>
-                <Icon name="link" small />
-                Connect channel
-              </Button>
-            </div>
-          )}
+          <div className={styles.foldersEnd}>
+            <Button onClick={onConnect}>
+              <Icon name="link" small />
+              Connect channel
+            </Button>
+          </div>
         </section>
 
         <section className={styles.chats} aria-label="Chats">

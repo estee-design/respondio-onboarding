@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from '../components';
 import styles from './layout.module.css';
+import { PhoneMenu } from './PhoneMenu';
 
 export type Area = 'guide' | 'inbox';
 
-const areas: { area: Area; icon: IconName; name: string; href: string }[] = [
+/** Respond.io's four steps, and the practice customer before them. */
+export const guideSteps = 5;
+
+export const areas: { area: Area; icon: IconName; name: string; href: string }[] = [
   { area: 'guide', icon: 'guide', name: 'Onboarding guide', href: '#guide' },
   { area: 'inbox', icon: 'inbox', name: 'Inbox', href: '#inbox' },
 ];
@@ -18,9 +22,8 @@ export const ShowOnly = ({ children, className }: { children: ReactNode; classNa
 
 export interface AppShellProps {
   current: Area;
-  /** Adds a button to connect a channel. Leave out once one is connected. */
-  onConnect?: () => void;
-  /** A bar above the screen. */
+  onConnect: () => void;
+  /** A bar above the screen. On phones it holds the menu button, so the frame does not add its own bar. */
   banner?: ReactNode;
   /** How many of the guide's steps are done. */
   done: number;
@@ -44,18 +47,20 @@ export function AppShell({ current, onConnect, banner, done, children }: AppShel
               aria-current={active ? 'page' : undefined}
             >
               <Icon name={icon} />
-              {area === 'guide' && <progress className={styles.miniProgress} value={done} max={4} aria-hidden="true" />}
+              {area === 'guide' && <progress className={styles.miniProgress} value={done} max={guideSteps} aria-hidden="true" />}
             </a>
           );
         })}
-        {onConnect && (
-          <button type="button" className={styles.area} aria-label="Connect channel" title="Connect channel" onClick={onConnect}>
-            <Icon name="link" />
-          </button>
-        )}
+        <button type="button" className={styles.area} aria-label="Connect channel" title="Connect channel" onClick={onConnect}>
+          <Icon name="link" />
+        </button>
       </nav>
       <div className={styles.content}>
-        {banner}
+        {banner ?? (
+          <div className={styles.phoneBar}>
+            <PhoneMenu current={current} done={done} onConnect={onConnect} />
+          </div>
+        )}
         {children}
       </div>
     </div>

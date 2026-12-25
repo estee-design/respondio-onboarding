@@ -10,7 +10,7 @@ To see every component, state and token, and try them out, open [Storybook](http
 2. **Do not write new styles.** No new CSS files, no `style={}`, no `className` on a component. Components do not accept `className` or `style`.
 3. **Arrange the page with the shared layout classes** in `screens/layout.module.css`. The list is in [Page layout](#page-layout).
 4. **Never type a raw colour, size or font.** Use the names in `tokens/tokens.css`. Do not use the `--dls-` names in `tokens/respondio.css` directly. They hold the values measured in Respond.io.
-5. **One primary button on the screen at a time.** Everything else is `secondary` or `quiet`. The practice Inbox is the one exception: Send in the chat and Connect channel in the top bar are both primary. On any other screen with a `Conversation`, Send is the primary button, so the button that finishes the step is `secondary`.
+5. **One primary button on the screen at a time.** Everything else is `secondary` or `quiet`. Two screens are exceptions. In the practice Inbox, Send in the chat and Connect channel in the top bar are both primary. In the onboarding checklist, each open step keeps the main button it has in Respond.io. On any other screen with a `Conversation`, Send is the primary button, so the button that finishes the step is `secondary`.
 6. **If something is missing, stop and ask for it.** Do not build a one-off version. See [When something is missing](#when-something-is-missing).
 
 ## Start a screen
@@ -137,7 +137,7 @@ To add one, add it to the list in `components/Icon/Icon.tsx`. Icons are always d
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `children` | text, with an optional `Icon` | required | Start with a verb: "Explore now". A button with only an icon needs an `aria-label` |
-| `variant` | `primary`, `secondary`, `quiet` | `secondary` | `primary` is the one main action. `quiet` is for low-priority actions, such as Back |
+| `variant` | `primary`, `secondary`, `quiet`, `ai` | `secondary` | `primary` is the one main action. `quiet` is for low-priority actions, such as Back. `ai` is Respond.io's purple, only for setting up AI |
 | `loading` | boolean | `false` | Shows a spinner, blocks presses and keeps keyboard focus. Change the label too: "Connecting" |
 | `disabled` | boolean | `false` | Say nearby why it is off, in a `hint` |
 | `type` | `button`, `submit` | `button` | Use `submit` inside a form |
@@ -169,10 +169,12 @@ It also accepts normal button attributes, such as `onClick` and `aria-label`.
 | `detail` | text | none | One short sentence. Regular size only |
 | `status` | `todo`, `current`, `done` | `todo` | Only one item is `current` at a time |
 | `size` | `regular`, `compact` | `regular` | `compact` is a one-line progress row. On phones only the current one shows its name |
+| `children` | any content | none | What the step needs between its detail and its buttons, such as a list or a form. Regular size only |
 | `picture` | decorative content | none | Shown beside the detail on wide screens. Regular size only |
+| `pictureSize` | `square`, `wide` | `square` | `wide` gives the picture half of the row |
 | `action` | `Button`s | none | Regular size only. Buttons only, not other content. Primary on the `current` item, secondary on the others, such as "Practise again" on a finished one |
 
-**States:** not started, current, done, each in both sizes. Regular items with a `detail` or `action` open and close. The current one starts open.
+**States:** not started, current, done, each in both sizes. Regular items with a `detail`, `children` or `action` open and close. The current one starts open. One that becomes done while it is open closes.
 
 It renders an `li`, so its parent must be an `ol`.
 
@@ -299,7 +301,7 @@ It has its own `h2`, buttons and scrolling. One of its buttons is primary, so do
 
 ## Screens with several steps
 
-`ChecklistItem` only holds buttons, so the content of a step goes in a `section` below a compact row. Show one step at a time.
+A compact `ChecklistItem` only shows its name, so the content of a step goes in a `section` below the row. Show one step at a time.
 
 ```tsx
 <ol className={styles.steps}>

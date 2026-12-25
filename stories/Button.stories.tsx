@@ -52,6 +52,9 @@ export const Primary: Story = { render: () => allStates('primary', 'Explore now'
 /** Every other action that matters. */
 export const Secondary: Story = { render: () => allStates('secondary', 'Copy this list', 'Copying') };
 
+/** Respond.io's purple, only for setting up AI. White on it is 3.8:1, below the 4.5:1 that small text needs. Kept to match Respond.io. */
+export const Ai: Story = { name: 'AI', render: () => allStates('ai', 'Set up AI Agent', 'Loading') };
+
 /** Low-priority actions, such as Back or Leave. */
 export const Quiet: Story = { render: () => allStates('quiet', 'Back', 'Loading') };
 

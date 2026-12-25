@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Guide } from '../screens/improved-step/Guide';
 import { Sandbox, startingPractice } from '../screens/improved-step/Sandbox';
+import { Toast } from '../screens/Toast';
 import { Welcome } from '../screens/improved-step/Welcome';
 
 const screens = ['welcome', 'guide', 'inbox'] as const;
@@ -15,16 +16,16 @@ const readScreen = (): Screen => {
 export function App() {
   const [screen, setScreen] = useState<Screen>(readScreen);
   const [practised, setPractised] = useState(false);
-  const [connecting, setConnecting] = useState(false);
-  const [connected, setConnected] = useState(false);
+  const [learned, setLearned] = useState(false);
   const [practice, setPractice] = useState(startingPractice);
-  const guideDone = Number(practised) + Number(connected);
-  const [seen, setSeen] = useState({ practised: false, connected: false });
+  const [seen, setSeen] = useState(false);
+  const [notice, setNotice] = useState({ count: 0, text: '' });
   const onGuide = screen === 'welcome' || screen === 'guide';
 
   useEffect(() => {
     const onChange = () => {
       setScreen(readScreen());
+      setNotice({ count: 0, text: '' });
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onChange);
@@ -39,55 +40,46 @@ export function App() {
   // Show the old progress for a moment, so people see the bar fill and the tick turn green when they come back to the guide.
   useEffect(() => {
     if (!onGuide) return;
-    const timer = window.setTimeout(() => setSeen({ practised, connected }), 150);
+    const timer = window.setTimeout(() => setSeen(practised), 150);
     return () => window.clearTimeout(timer);
-  }, [onGuide, practised, connected]);
+  }, [onGuide, practised]);
 
   const go = (next: Screen) => () => {
     window.location.hash = next;
   };
 
-  /** Stands in for the real connection, which this prototype does not build: the Inbox shows a sample channel after a short wait. */
-  const connect = () => {
-    go('inbox')();
-    if (connecting || connected) return;
-    setConnecting(true);
-    // The guide would cover the result.
-    setPractice((now) => ({ ...now, guiding: false, asked: true }));
-    window.setTimeout(() => {
-      setConnecting(false);
-      setConnected(true);
-    }, 1500);
-  };
+  /** These buttons belong to the real product but are outside this prototype, so they say so. Pressing again starts the message over. */
+  const notHere = (what: string) => () => setNotice(({ count }) => ({ count: count + 1, text: `${what} is not in this prototype.` }));
+  const connect = notHere('Connecting a channel');
 
-  if (screen === 'inbox') {
-    return (
-      <Sandbox
-        practice={practice}
-        onPractice={setPractice}
-        guideDone={guideDone}
-        connecting={connecting}
-        connected={connected}
-        onConnect={connect}
-        onLeave={go('guide')}
-        onFinish={() => setPractised(true)}
-      />
-    );
-  }
   return (
     <>
-      <Guide
-        practised={practised}
-        connected={connected}
-        seen={seen}
-        onOpenSandbox={go('inbox')}
-        onPractiseAgain={() => {
-          setPractice(startingPractice());
-          go('inbox')();
-        }}
-        onConnect={connect}
-      />
+      {screen === 'inbox' ? (
+        <Sandbox
+          practice={practice}
+          onPractice={setPractice}
+          guideDone={Number(practised) + Number(learned)}
+          onConnect={connect}
+          onLeave={go('guide')}
+          onFinish={() => setPractised(true)}
+        />
+      ) : (
+        <Guide
+          practised={practised}
+          seen={seen}
+          learned={learned}
+          onOpenSandbox={go('inbox')}
+          onPractiseAgain={() => {
+            setPractice(startingPractice());
+            go('inbox')();
+          }}
+          onConnect={connect}
+          onLearned={() => setLearned(true)}
+          notHere={notHere}
+        />
+      )}
       {screen === 'welcome' && <Welcome onOpenSandbox={go('inbox')} onClose={go('guide')} />}
+      <Toast {...notice} />
     </>
   );
 }

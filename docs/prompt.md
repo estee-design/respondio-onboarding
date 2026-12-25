@@ -2,7 +2,7 @@
 
 The second screen is [`screens/second-screen/ConnectWhatsApp.tsx`](../screens/second-screen/ConnectWhatsApp.tsx). It is for the person who connects WhatsApp after the owner tried the sandbox: usually an admin, sometimes the owner.
 
-To see and use it, open [Second screen in Storybook](https://respondio-onboarding-sandy.vercel.app/storybook/?path=/docs/second-screen-connect-whatsapp--docs). It is not part of the prototype's flow, which stays in the practice Inbox. There, Connect channel only shows a sample connection.
+To see and use it, open [Second screen in Storybook](https://respondio-onboarding-sandy.vercel.app/storybook/?path=/docs/second-screen-connect-whatsapp--docs). It is not part of the prototype's flow, which stays in the practice Inbox. There, Connect channel only says that it is not in this prototype.
 
 **Tool:** Claude Code, in a new session that had not seen this project. It was told to read only [`components.md`](components.md), and it reported that it did not open the component source.
 

@@ -237,7 +237,16 @@ button.area {
   background: var(--color-surface-info);
 }
 
-/* Onboarding guide */
+/* Onboarding guide. Room for the scrollbar is always kept, so the page never moves sideways when a step opens. */
+html:has(.guidePage) {
+  scrollbar-gutter: stable;
+}
+
+/* The kept room dims together with the page behind the pop-up. */
+html:has(.welcome[open]) {
+  background: var(--color-overlay);
+}
+
 .guidePage {
   display: grid;
   grid-template-columns: minmax(0, var(--size-column));
@@ -356,6 +365,355 @@ button.area {
   --turn: 250deg;
 }
 
+/* Lifecycle step */
+.stageBox {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-large);
+}
+
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+
+.stage {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--border-width-strong) var(--space-2);
+  border-radius: var(--space-1);
+  background: var(--color-surface-sunken);
+  list-style: none;
+}
+
+/* People writing in, cropped at the edges, on a faint grid. */
+.crowd {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  background:
+    repeating-linear-gradient(var(--color-crowd-line) 0 var(--border-width), transparent 0 var(--space-6)),
+    repeating-linear-gradient(90deg, var(--color-crowd-line) 0 var(--border-width), transparent 0 var(--space-6)),
+    linear-gradient(170deg, var(--color-crowd-start) 45%, var(--color-crowd-end));
+  font-size: var(--font-size-picture);
+  line-height: var(--line-height-tight);
+}
+
+.crowd > * {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+}
+
+.crowd p {
+  width: 46%;
+  margin: 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-medium);
+  background: var(--color-crowd-bubble);
+  box-shadow: var(--shadow-card);
+}
+
+.crowd span {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-info);
+  font-size: var(--font-size-title);
+}
+
+.crowd > :nth-child(1) {
+  --x: -4%;
+  --y: 17%;
+}
+
+.crowd > :nth-child(2) {
+  --x: 57%;
+  --y: 6%;
+}
+
+.crowd > :nth-child(3) {
+  --x: 78%;
+  --y: 7%;
+}
+
+.crowd > :nth-child(4) {
+  --x: -2%;
+  --y: 43%;
+}
+
+.crowd > :nth-child(5) {
+  --x: 19%;
+  --y: 45%;
+}
+
+.crowd > :nth-child(6) {
+  --x: 88%;
+  --y: 47%;
+}
+
+.crowd > :nth-child(7) {
+  --x: -18%;
+  --y: 71%;
+}
+
+.crowd > :nth-child(8) {
+  --x: 47%;
+  --y: 75%;
+}
+
+.crowd > :nth-child(9) {
+  --x: 68%;
+  --y: 76%;
+}
+
+.crowd .crowdPlay {
+  inset: 0;
+  width: 22%;
+  height: 14%;
+  margin: auto;
+  border-radius: var(--space-1);
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+  opacity: 0.85;
+}
+
+/* AI Agents step */
+.benefits {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-muted);
+}
+
+.benefits li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.benefitIcon {
+  padding: var(--space-2);
+  border-radius: var(--radius-medium);
+  background: var(--color-ai-soft);
+  color: var(--color-ai);
+}
+
+.agentScene {
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  background: linear-gradient(120deg, var(--color-picture-start), var(--color-picture-end));
+  font-size: var(--font-size-picture);
+  line-height: var(--line-height-tight);
+}
+
+.agentWindow {
+  position: relative;
+  height: 100%;
+  margin: var(--space-5) var(--space-8) 0 0;
+  border-top-right-radius: var(--space-1);
+  background: var(--color-surface);
+}
+
+.agentWindow p {
+  margin: 0;
+}
+
+.agentTop {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-12) var(--space-1) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+  font-weight: var(--font-weight-medium);
+}
+
+.agentChat {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+}
+
+.agentChat .agentDay {
+  justify-self: center;
+  color: var(--color-text-muted);
+}
+
+.agentMessage {
+  width: 52%;
+  padding: var(--space-2);
+  border-radius: 0 var(--space-1) var(--space-1) 0;
+  background: var(--color-surface-sunken);
+}
+
+.agentMenu {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-5);
+  width: 38%;
+  padding: var(--space-1);
+  border-radius: var(--space-1);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+
+.agentMenu p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--border-width-strong) var(--space-1);
+  border-radius: var(--space-1);
+}
+
+.agentMenu .agentSearch {
+  margin-bottom: var(--space-1);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+}
+
+.agentMenu .agentHeading {
+  justify-content: space-between;
+  color: var(--color-text-muted);
+}
+
+.agentHeading span {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-info);
+  color: var(--color-text-action);
+}
+
+/* The AI Agent under the pointer. */
+.agentHeading + p {
+  background: var(--color-ai-soft);
+}
+
+.agentMenu hr {
+  margin: var(--space-1) 0;
+  border: 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.agentMark {
+  display: grid;
+  place-items: center;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-info);
+}
+
+.agentMark svg {
+  color: var(--color-ai);
+}
+
+.agentPointer {
+  position: absolute;
+  top: 27%;
+  right: var(--space-1);
+}
+
+/* Invite teammates step */
+.invites {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.invite {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: var(--size-control);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: transparent;
+  color: var(--color-text);
+  font-weight: var(--font-weight-regular);
+}
+
+.field input::placeholder,
+.field select:invalid {
+  color: var(--color-text-muted);
+}
+
+.field :is(input, select):hover {
+  border-color: var(--color-border-hover);
+}
+
+.select {
+  position: relative;
+}
+
+.select select {
+  padding-right: var(--space-8);
+  appearance: none;
+}
+
+.select option {
+  color: var(--color-text);
+}
+
+.select svg {
+  position: absolute;
+  top: 0;
+  right: var(--space-2);
+  height: 100%;
+  pointer-events: none;
+}
+
+.plainLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-action);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.text .plainLink,
+.plainLink:hover {
+  text-decoration: underline;
+}
+
+.spoken {
+  position: absolute;
+  width: var(--border-width);
+  height: var(--border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Welcome pop-up */
 .welcome {
   width: min(var(--size-dialog), calc(100% - var(--space-8)));
@@ -442,6 +800,108 @@ button.area {
   border-radius: var(--radius-small);
   background: var(--color-action);
   color: var(--color-text-on-action);
+}
+
+/* The side menu on phones, over the whole screen. */
+.menuPage {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.menuPage[open] {
+  animation: change var(--duration-medium) var(--ease-out);
+}
+
+/* The close button sits where the menu button was. */
+.menuTop {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-2) var(--space-4);
+}
+
+.phoneMenu button:not(.menuItem) {
+  flex: none;
+  width: var(--size-control);
+  padding: 0;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: calc(var(--space-12) + var(--space-2));
+  padding: 0 var(--space-5);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: var(--font-size-heading);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menuItem:focus-visible {
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.menuItem:active,
+.menuCurrent {
+  background: var(--color-action-soft);
+}
+
+.menuCurrent {
+  font-weight: var(--font-weight-bold);
+}
+
+.menuCurrent svg {
+  color: var(--color-action);
+}
+
+.menuNote {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+}
+
+/* A short message. It sits over the empty middle of the top bar, so it covers nothing people need. */
+.toastArea {
+  position: fixed;
+  top: var(--space-1);
+  right: 0;
+  left: 0;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  padding: 0 var(--space-4);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+  pointer-events: auto;
+  animation: toast-in var(--duration-medium) var(--ease-out);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--move-small)));
+  }
 }
 
 /* Pop-up after the guide. It looks like the guide, with a picture on top. */
@@ -1033,7 +1493,8 @@ button.folder[aria-pressed='true'] {
 }
 
 .shortOnly,
-.phoneOnly {
+.phoneBar,
+.phoneMenu {
   display: none;
 }
 
@@ -1116,12 +1577,36 @@ button.folder[aria-pressed='true'] {
     white-space: nowrap;
   }
 
-  .phoneOnly {
+  .notOnPhone {
+    display: none;
+  }
+
+  .phoneMenu {
     display: flex;
+  }
+
+  .phoneBar {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: var(--border-width) solid var(--color-border);
+    background: var(--color-surface-navigation);
+  }
+
+  .content:has(> .phoneBar) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .invites {
+    gap: var(--space-6);
   }
 
   .guideTop {
     align-items: center;
+  }
+
+  .invite {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .guideTop h1 {
@@ -1157,6 +1642,11 @@ button.folder[aria-pressed='true'] {
 
   .welcomeActions {
     display: grid;
+  }
+
+  /* Below the top bar, so the pressed button stays in view. */
+  .toastArea {
+    top: calc(var(--space-12) + var(--space-5));
   }
 
   .welcomeNote {

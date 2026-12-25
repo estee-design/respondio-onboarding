@@ -1,6 +1,7 @@
 import { Button, ChannelIcon, ChecklistItem, Icon, type ChannelName } from '../../components';
-import { AppShell } from '../AppShell';
+import { AppShell, guideSteps } from '../AppShell';
 import styles from '../layout.module.css';
+import { AgentBenefits, AgentPicture, InviteTeammates, LifecyclePicture, LifecycleStages } from './GuideExtras';
 
 const channels: ChannelName[] = [
   'whatsapp',
@@ -17,42 +18,39 @@ const channels: ChannelName[] = [
 export interface GuideProps {
   /** True once the practice tasks are finished. */
   practised: boolean;
-  connected: boolean;
-  /** What people saw last time. The bar and the ticks start there, then catch up. */
-  seen: { practised: boolean; connected: boolean };
+  /** What people saw last time. The bar and the tick start there, then catch up. */
+  seen: boolean;
+  /** True once people press Got it! on the Lifecycle step. */
+  learned: boolean;
   onOpenSandbox: () => void;
   /** Opens the practice Inbox from the start again. */
   onPractiseAgain: () => void;
   onConnect: () => void;
+  onLearned: () => void;
+  /** Makes a button say that its feature is not in this prototype. */
+  notHere: (what: string) => () => void;
 }
 
 /** Respond.io's onboarding guide, with a practice customer added before connecting a channel. */
-export function Guide({ practised, connected, seen, onOpenSandbox, onPractiseAgain, onConnect }: GuideProps) {
-  const done = Number(practised) + Number(connected);
+export function Guide({ practised, seen, learned, onOpenSandbox, onPractiseAgain, onConnect, onLearned, notHere }: GuideProps) {
+  const done = Number(practised) + Number(learned);
   return (
-    <AppShell current="guide" onConnect={connected ? undefined : onConnect} done={done}>
+    <AppShell current="guide" onConnect={onConnect} done={done}>
       <main className={styles.guidePage}>
         <div className={styles.guideTop}>
           <h1 className={styles.title} tabIndex={-1}>
             <span aria-hidden="true">👋 </span>Hello! Let’s get started.
           </h1>
           <div className={styles.progress}>
-            <progress value={Number(seen.practised) + Number(seen.connected)} max={4} aria-label="Steps done" />
-            <span>{done} of 4</span>
+            <progress value={Number(seen) + Number(learned)} max={guideSteps} aria-label="Steps done" />
+            <span>{done} of {guideSteps}</span>
           </div>
-          {/* Phones have no side menu, so this leads to the other area. */}
-          <span className={styles.phoneOnly}>
-            <Button onClick={onOpenSandbox}>
-              <Icon name="inbox" small />
-              Inbox
-            </Button>
-          </span>
         </div>
         <ol className={styles.list}>
           <ChecklistItem
             step={1}
             status={practised ? 'done' : 'current'}
-            ticked={seen.practised}
+            ticked={seen}
             title="Answer a practice customer"
             detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
             action={
@@ -71,16 +69,13 @@ export function Guide({ practised, connected, seen, onOpenSandbox, onPractiseAga
           />
           <ChecklistItem
             step={2}
-            status={connected ? 'done' : practised ? 'current' : 'todo'}
-            ticked={seen.connected}
+            status={practised ? 'current' : 'todo'}
             title="Connect Channels to unify messaging and calls"
             detail="Chat and call customers from apps like WhatsApp, Messenger, and TikTok, connected as Channels in one unified inbox."
             action={
-              !connected && (
-                <Button variant={practised ? 'primary' : 'secondary'} onClick={onConnect}>
-                  Connect Channel
-                </Button>
-              )
+              <Button variant={practised ? 'primary' : 'secondary'} onClick={onConnect}>
+                Connect Channel
+              </Button>
             }
             picture={
               <div className={styles.orbit}>
@@ -97,14 +92,40 @@ export function Guide({ practised, connected, seen, onOpenSandbox, onPractiseAga
           />
           <ChecklistItem
             step={3}
+            status={learned ? 'done' : 'todo'}
             title="Learn how Lifecycle helps turn potential buyers into customers"
-            detail="Give each chat a stage, from New Lead to Customer, so you know who to follow up. You try this in the practice chat."
-          />
+            detail="Track and manage your customers throughout every stage of your sales process. We’ve set up default Lifecycle Stages to help you get started."
+            action={
+              <>
+                {!learned && (
+                  <Button variant="primary" onClick={onLearned}>
+                    Got it!
+                  </Button>
+                )}
+                <Button onClick={notHere('Customizing Lifecycle')}>Customize Lifecycle</Button>
+              </>
+            }
+            picture={<LifecyclePicture />}
+          >
+            <LifecycleStages />
+          </ChecklistItem>
           <ChecklistItem
             step={4}
             title="Set up AI Agents to lighten your team’s workload"
-            detail="An AI Agent can greet customers and pass the chat to your team."
-          />
+            action={
+              <Button variant="ai" onClick={notHere('Setting up an AI Agent')}>
+                <Icon name="ai" />
+                Set up AI Agent
+              </Button>
+            }
+            picture={<AgentPicture />}
+            pictureSize="wide"
+          >
+            <AgentBenefits />
+          </ChecklistItem>
+          <ChecklistItem step={5} title="Invite teammates to collaborate on chats">
+            <InviteTeammates onInvite={notHere('Inviting teammates')} onConfigure={notHere('Managing Workspace Users')} />
+          </ChecklistItem>
         </ol>
       </main>
     </AppShell>
