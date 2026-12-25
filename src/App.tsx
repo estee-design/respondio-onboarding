@@ -7,7 +7,7 @@ import { Setup } from '../screens/improved-step/Setup';
 import { Welcome } from '../screens/improved-step/Welcome';
 import { ConnectWhatsApp } from '../screens/second-screen/ConnectWhatsApp';
 
-const screens = ['welcome', 'guide', 'sandbox', 'setup', 'connect'] as const;
+const screens = ['welcome', 'guide', 'inbox', 'setup', 'connect'] as const;
 type Screen = (typeof screens)[number];
 
 const readScreen = (): Screen => {
@@ -22,7 +22,7 @@ export function App() {
   const [connected, setConnected] = useState(false);
   const [practice, setPractice] = useState(startingPractice);
   /** Where people opened the setup from, so Back returns them there. */
-  const [setupFrom, setSetupFrom] = useState<'guide' | 'sandbox'>('sandbox');
+  const [setupFrom, setSetupFrom] = useState<'guide' | 'inbox'>('inbox');
   const guideDone = Number(practised) + Number(connected);
   const [seen, setSeen] = useState({ practised: false, connected: false });
   const onGuide = screen === 'welcome' || screen === 'guide';
@@ -52,19 +52,19 @@ export function App() {
     window.location.hash = next;
   };
 
-  const openSetup = (from: 'guide' | 'sandbox') => () => {
+  const openSetup = (from: 'guide' | 'inbox') => () => {
     setSetupFrom(from);
     go('setup')();
   };
 
-  if (screen === 'sandbox') {
+  if (screen === 'inbox') {
     return (
       <Sandbox
         practice={practice}
         onPractice={setPractice}
         guideDone={guideDone}
         connected={connected}
-        onConnect={openSetup('sandbox')}
+        onConnect={openSetup('inbox')}
         onLeave={go('guide')}
         onFinish={() => setPractised(true)}
       />
@@ -85,7 +85,7 @@ export function App() {
                 // The guide does not start by itself in a connected Inbox.
                 setPractice((now) => ({ ...now, guiding: false }));
               }}
-              onDone={go('sandbox')}
+              onDone={go('inbox')}
             />
           )}
         </ChannelPage>
@@ -98,14 +98,14 @@ export function App() {
         practised={practised}
         connected={connected}
         seen={seen}
-        onOpenSandbox={go('sandbox')}
+        onOpenSandbox={go('inbox')}
         onPractiseAgain={() => {
           setPractice(startingPractice());
-          go('sandbox')();
+          go('inbox')();
         }}
         onConnect={openSetup('guide')}
       />
-      {screen === 'welcome' && <Welcome onOpenSandbox={go('sandbox')} onClose={go('guide')} />}
+      {screen === 'welcome' && <Welcome onOpenSandbox={go('inbox')} onClose={go('guide')} />}
     </>
   );
 }

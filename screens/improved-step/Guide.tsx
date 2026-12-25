@@ -21,7 +21,7 @@ export interface GuideProps {
   /** What people saw last time. The bar and the ticks start there, then catch up. */
   seen: { practised: boolean; connected: boolean };
   onOpenSandbox: () => void;
-  /** Opens the sandbox from the start again. */
+  /** Opens the practice Inbox from the start again. */
   onPractiseAgain: () => void;
   onConnect: () => void;
 }
@@ -58,7 +58,7 @@ export function Guide({ practised, connected, seen, onOpenSandbox, onPractiseAga
             action={
               <Button variant={practised ? 'secondary' : 'primary'} onClick={practised ? onPractiseAgain : onOpenSandbox}>
                 {practised && <Icon name="play" small />}
-                {practised ? 'Practise again' : 'Open the sandbox'}
+                {practised ? 'Practise again' : 'Explore now'}
               </Button>
             }
             picture={
@@ -96,7 +96,7 @@ export function Guide({ practised, connected, seen, onOpenSandbox, onPractiseAga
           <ChecklistItem
             step={3}
             title="Learn how Lifecycle helps turn potential buyers into customers"
-            detail="Give each chat a stage, from New Lead to Customer, so you know who to follow up. You try this in the sandbox."
+            detail="Give each chat a stage, from New Lead to Customer, so you know who to follow up. You try this in the practice chat."
           />
           <ChecklistItem
             step={4}

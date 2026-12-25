@@ -134,7 +134,7 @@ To add one, add it to the list in `components/Icon/Icon.tsx`. Icons are always d
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `children` | text, with an optional `Icon` | required | Start with a verb: "Open the sandbox". A button with only an icon needs an `aria-label` |
+| `children` | text, with an optional `Icon` | required | Start with a verb: "Explore now". A button with only an icon needs an `aria-label` |
 | `variant` | `primary`, `secondary`, `quiet` | `secondary` | `primary` is the one main action. `quiet` is for low-priority actions, such as Back |
 | `loading` | boolean | `false` | Shows a spinner, blocks presses and keeps keyboard focus. Change the label too: "Connecting" |
 | `disabled` | boolean | `false` | Say nearby why it is off, in a `hint` |
@@ -184,7 +184,7 @@ It renders an `li`, so its parent must be an `ol`.
     detail="Answer a sample chat and try the main Inbox tools."
     action={
       <Button variant="primary" onClick={open}>
-        Open the sandbox
+        Explore now
       </Button>
     }
   />

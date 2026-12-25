@@ -44,7 +44,7 @@ export const Regular: Story = {
         status="current"
         title="Answer a practice customer"
         detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
-        action={<Button variant="primary">Open the sandbox</Button>}
+        action={<Button variant="primary">Explore now</Button>}
       />
       <ChecklistItem step={3} title="Connect your real channels" detail="When you are ready." />
     </ol>
@@ -61,7 +61,7 @@ export const WithPicture: Story = {
         status="current"
         title="Answer a practice customer"
         detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
-        action={<Button variant="primary">Open the sandbox</Button>}
+        action={<Button variant="primary">Explore now</Button>}
         picture={
           <div className={layout.scene}>
             <p>Is the rattan lamp available?</p>

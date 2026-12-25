@@ -20,7 +20,7 @@ const canShare = () =>
   typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
 
 /** The screen after: the owner decides who does the setup, and sees what it takes before it starts. */
-export function Setup({ from, onBack, onConnect }: { from: 'guide' | 'sandbox'; onBack: () => void; onConnect: () => void }) {
+export function Setup({ from, onBack, onConnect }: { from: 'guide' | 'inbox'; onBack: () => void; onConnect: () => void }) {
   const [who, setWho] = useState<'team' | 'me' | null>(null);
   const [copied, setCopied] = useState<'idle' | 'copied' | 'shared' | 'failed'>('idle');
 
@@ -56,7 +56,7 @@ export function Setup({ from, onBack, onConnect }: { from: 'guide' | 'sandbox'; 
       <div className={styles.back}>
         <Button variant="quiet" onClick={onBack}>
           <Icon name="back" small />
-          {from === 'guide' ? 'Back to the checklist' : 'Back to the sandbox'}
+          {from === 'guide' ? 'Back to the checklist' : 'Back to the Inbox'}
         </Button>
       </div>
       <main className={styles.page}>
@@ -70,7 +70,7 @@ export function Setup({ from, onBack, onConnect }: { from: 'guide' | 'sandbox'; 
         <div className={styles.options} role="group" aria-label="Who will connect WhatsApp?">
           <OptionCard
             title="Someone on my team"
-            detail="Send them what they need. You keep using the sandbox."
+            detail="Send them what they need. You keep using the practice Inbox."
             selected={who === 'team'}
             onSelect={() => choose('team')}
           />
@@ -109,7 +109,7 @@ export function Setup({ from, onBack, onConnect }: { from: 'guide' | 'sandbox'; 
               )}
               <p className={styles.hint} role="status">
                 {who === 'me' && copied === 'copied' && 'Copied. Paste it somewhere you will see it later.'}
-                {copied === 'shared' && 'Shared. You can keep using the sandbox.'}
+                {copied === 'shared' && 'Shared. You can keep using the practice Inbox.'}
                 {who === 'team' && copied === 'copied' && 'Paste it into a chat or email to your teammate.'}
                 {copied === 'failed' && 'Copying was blocked by your browser. Select the list above instead.'}
               </p>

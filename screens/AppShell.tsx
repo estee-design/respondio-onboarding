@@ -6,7 +6,7 @@ export type Area = 'guide' | 'inbox';
 
 const areas: { area: Area; icon: IconName; name: string; href: string }[] = [
   { area: 'guide', icon: 'guide', name: 'Onboarding guide', href: '#guide' },
-  { area: 'inbox', icon: 'inbox', name: 'Inbox', href: '#sandbox' },
+  { area: 'inbox', icon: 'inbox', name: 'Inbox', href: '#inbox' },
 ];
 
 /** Parts of the real product that this prototype shows but does not build. They cannot be pressed or focused. */

@@ -10,7 +10,7 @@ import { State, States } from './States';
 const meta = {
   title: 'Actions/Button',
   component: Button,
-  args: { children: 'Open the sandbox', variant: 'primary', loading: false, disabled: false },
+  args: { children: 'Explore now', variant: 'primary', loading: false, disabled: false },
   argTypes: { children: { control: 'text' }, disabled: { description: 'Say nearby why it is off.', control: 'boolean' } },
 } satisfies Meta<typeof Button>;
 
@@ -47,7 +47,7 @@ const allStates = (variant: ButtonProps['variant'], label: string, loadingLabel:
 export const TryIt: Story = { name: 'Try it' };
 
 /** The one main action on a screen. */
-export const Primary: Story = { render: () => allStates('primary', 'Open the sandbox', 'Opening') };
+export const Primary: Story = { render: () => allStates('primary', 'Explore now', 'Opening') };
 
 /** Every other action that matters. */
 export const Secondary: Story = { render: () => allStates('secondary', 'Copy this list', 'Copying') };
