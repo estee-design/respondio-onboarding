@@ -399,3 +399,14 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - It opens once per visit, after the last task or "Got it!". It does not open after Skip, so people who chose to leave the guide are not interrupted.
   - "Connect channel" is always the main button in the top bar, so people can also go there at any time.
   - "Try again" was removed. People can practise again from the guide page.
+
+## 36. Keep people's progress when they move between screens
+
+- **Date:** 2026-12-25
+- **Strength:** Evidence
+- **Decision:** Keep practice progress when people leave the Inbox, and return them to where they came from.
+- **Why:** A check of the full flow found that practice started over after leaving the Inbox, although the checklist said it was done.
+- **What changed:**
+  - Practice progress and the choice to skip the guide are remembered. "Practise again" still starts from the beginning.
+  - A channel counts as connected as soon as the connection works, not only after opening the Inbox.
+  - "Back" in the setup returns to the checklist or the sandbox, depending on where people came from.
