@@ -447,7 +447,8 @@ a.area:hover {
 }
 
 .promptPicture {
-  padding: var(--space-8) var(--space-6) 0;
+  /* The picture starts below the close button, so the two never overlap. */
+  padding: calc(var(--size-control) + var(--space-2)) var(--space-6) 0;
   background: linear-gradient(160deg, var(--color-picture-start), var(--color-picture-end));
 }
 
@@ -578,6 +579,10 @@ a.area:hover {
   position: absolute;
   top: var(--space-2);
   right: var(--space-2);
+}
+
+.promptClose button {
+  min-width: var(--size-control);
 }
 
 /* Connecting a channel */
