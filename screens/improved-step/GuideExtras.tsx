@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button, Icon, type IconName } from '../../components';
 import styles from '../layout.module.css';
+import { LevelSelect } from './LevelSelect';
 import { stages, team } from './sampleChats';
 
 /** What opens inside the last three steps of Respond.io's checklist. The pictures are drawn with made-up chats. */
@@ -118,11 +119,11 @@ export const AgentPicture = () => (
   </div>
 );
 
-const accessLevels = ['Owner', 'Manager', 'Agent'];
-
 function InviteRow({ number, focus, onInvite }: { number: number; focus: boolean; onInvite: () => void }) {
   const email = useRef<HTMLInputElement>(null);
-  const [ready, setReady] = useState(false);
+  const [emailReady, setEmailReady] = useState(false);
+  const [level, setLevel] = useState('');
+  const ready = emailReady && level !== '';
   useEffect(() => {
     if (focus) email.current?.focus();
   }, [focus]);
@@ -130,30 +131,17 @@ function InviteRow({ number, focus, onInvite }: { number: number; focus: boolean
     <form
       className={styles.invite}
       aria-label={`Teammate ${number}`}
-      onInput={(event) => setReady(event.currentTarget.checkValidity())}
+      onInput={(event) => setEmailReady(event.currentTarget.checkValidity())}
       onSubmit={(event) => {
         event.preventDefault();
-        onInvite();
+        if (ready) onInvite();
       }}
     >
       <label className={styles.field}>
         Email Address
         <input ref={email} type="email" placeholder="Email" autoComplete="off" required />
       </label>
-      <label className={styles.field}>
-        Access Level
-        <span className={styles.select}>
-          <select defaultValue="" required>
-            <option value="" disabled>
-              Select access level
-            </option>
-            {accessLevels.map((level) => (
-              <option key={level}>{level}</option>
-            ))}
-          </select>
-          <Icon name="down" />
-        </span>
-      </label>
+      <LevelSelect value={level} onChange={setLevel} />
       <Button type="submit" variant="primary" disabled={!ready} aria-label={`Invite teammate ${number}`}>
         Invite
       </Button>

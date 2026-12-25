@@ -21,7 +21,6 @@ a {
 
 button,
 input,
-select,
 textarea {
   font: inherit;
   letter-spacing: inherit;
@@ -29,12 +28,12 @@ textarea {
 }
 
 input,
-select,
 textarea {
   font-size: var(--font-size-input);
 }
 
+/* Thin, so it stays quiet, but in full blue, so people who use a keyboard can still find it. */
 :focus-visible {
-  outline: var(--border-width-strong) solid var(--color-focus);
+  outline: var(--border-width) solid var(--color-focus);
   outline-offset: var(--border-width-strong);
 }

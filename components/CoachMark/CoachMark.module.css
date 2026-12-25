@@ -11,7 +11,7 @@
 .open .target {
   box-shadow:
     0 0 0 var(--space-1) var(--color-surface),
-    0 0 0 calc(var(--space-1) + var(--border-width-strong)) var(--color-action);
+    0 0 0 calc(var(--space-1) + var(--border-width)) var(--color-action);
 }
 
 /* Covers the page, under the control and its guide. */

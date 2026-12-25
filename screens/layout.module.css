@@ -650,45 +650,85 @@ html:has(.welcome[open]) {
 }
 
 .field input,
-.field select {
+.selectButton {
   width: 100%;
   height: var(--size-control);
   padding: 0 var(--space-3);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-medium);
-  background: transparent;
+  background: var(--color-surface);
   color: var(--color-text);
+  font-size: var(--font-size-input);
   font-weight: var(--font-weight-regular);
 }
 
 .field input::placeholder,
-.field select:invalid {
+.selectEmpty {
   color: var(--color-text-muted);
 }
 
-.field :is(input, select):hover {
+.field input:hover,
+.selectButton:hover {
   border-color: var(--color-border-hover);
+}
+
+/* Only the border turns blue. The clear outline still shows in high contrast mode. */
+.field input:focus-visible,
+.selectButton:focus-visible {
+  border-color: var(--color-focus);
+  outline-color: transparent;
 }
 
 .select {
   position: relative;
 }
 
-.select select {
-  padding-right: var(--space-8);
-  appearance: none;
+.selectButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
 }
 
-.select option {
-  color: var(--color-text);
+.selectButton[aria-expanded='true'] {
+  border-color: var(--color-action);
 }
 
-.select svg {
+.selectButton[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.selectList {
   position: absolute;
-  top: 0;
-  right: var(--space-2);
-  height: 100%;
-  pointer-events: none;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  left: 0;
+  z-index: 3;
+  margin: 0;
+  padding: var(--space-1);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text);
+  font-size: var(--font-size-input);
+  font-weight: var(--font-weight-regular);
+  scroll-margin: var(--space-4);
+  animation: change var(--duration-press) var(--ease-out);
+}
+
+.selectList li {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--size-control) + var(--space-1));
+  padding: 0 var(--space-3);
+  border-radius: var(--space-1);
+  list-style: none;
+  cursor: pointer;
+}
+
+.selectList .selectActive {
+  background: var(--color-surface-sunken);
 }
 
 .plainLink {
