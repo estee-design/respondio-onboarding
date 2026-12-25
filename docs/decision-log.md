@@ -473,3 +473,15 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - Nine questions, one of which the guide already answered. The guide now covers the others, except the text field.
 - **Still uncertain:** There is no text field component yet. The guide has not been tested again since these changes.
 - **Note:** This screen is evidence only. It is not part of the prototype.
+
+## 43. Go straight from "Connect channel" to the setup steps
+
+- **Date:** 2026-12-25
+- **Strength:** Judgement
+- **Decision:** Remove the "Who will connect WhatsApp?" page. Every "Connect channel" button opens the Connect WhatsApp steps.
+- **Trade-off:** The ready-made message for handing the setup to a teammate is gone. "Copy message" in step 2 remains, to ask someone for missing details.
+- **What else changed:**
+  - The left menu has a "Connect channel" button until a channel is connected. Phones have no left menu and keep their other buttons.
+  - "Back" in the setup returns to the checklist or the Inbox.
+  - The welcome pop-up now says "New here? Try out our all-in-one Inbox", and its play button is smaller.
+- **Still open:** How the owner hands the setup to an admin without this page.
