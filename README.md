@@ -21,7 +21,7 @@
 
 Times come from the recording timestamps and include short gaps between recordings, reading help articles and setting up a Meta account.
 
-### Issue 1: Can’t try the product until finish setting it up
+### Issue 1: Can’t try the product until setup is finished
 
 - **Where:** From the onboarding checklist to the Inbox.
 - **What the user sees:** A checklist that starts with connecting a channel. I reached the Inbox about 33 minutes after opening sign-up.
@@ -31,7 +31,7 @@ Times come from the recording timestamps and include short gaps between recordin
   - Mobile users are directed to a desktop web browser. This is reasonable for a web product, but it may result in the loss of some new users.
   - The setup screens are text-heavy, although the Inbox itself is easy to understand at first glance.
 - **Who is affected:** New owners and managers who decide whether to buy, but may not be hands-on with setting up business software. It is harder still for those without WhatsApp Business and Meta accounts.
-- **Why it matters to user:** They spend time and effort on setup before knowing whether the product is worth it.
+- **Why it matters to the user:** They spend time and effort on setup before knowing whether the product is worth it.
 - **Why it matters to Respond.io:** The strongest part of the product is hidden behind the weakest part of the journey. Someone who gives up during setup never sees it, and Respond.io may lose a paying customer.
 - **Expectation:** I expected about five steps and it felt like fifty. As a small business owner I would have given up by the fifth or tenth. I liked the Inbox a lot once I got there, and I would rather explore that than spend my effort on setup.
 
@@ -56,8 +56,8 @@ For reference, the message shown on a phone:
 - **What goes wrong:** Only accepting business accounts is reasonable. The problem is the timing.
   - The checklist doesn’t say what to prepare. If something is missing, the user has to stop halfway and go and get it.
   - Someone with a personal number is told to “delete that account first” in the middle of setup. That is a big decision to face without warning.
-- **Who is affected:** User who start without their business accounts ready.
-- **Why it matters to user:** They can’t prepare or judge how long setup will take. They may need to ask someone else for details and start again later.
+- **Who is affected:** Users who start without their business accounts ready.
+- **Why it matters to the user:** They can’t prepare or judge how long setup will take. They may need to ask someone else for details and start again later.
 - **Why it matters to Respond.io:** Connecting a channel is the first checklist task. Each stop to find something is a chance for the user not to come back.
 - **What I experienced:** I chose the option for a number already on WhatsApp, because that is how I talk to customers today. The page then told me to delete that account before I could use the number. My first reaction was “why it need me to delete that account” and “i will really quit at this step”. I went back to look for another way, and pressed Back five times on this page in about 80 seconds.
 
@@ -67,9 +67,9 @@ For reference, the message shown on a phone:
 
 ### Issue 3: Sign-up asks for a lot before showing anything
 
-- **Where:** Between “Start Free Trial” from landing page and the onboarding checklist.
+- **Where:** Between “Start Free Trial” from the landing page and the onboarding checklist.
 - **What the user sees:** They set up an account, enter an emailed code and answer seven required questions over three pages. This was my experience after sign up.
-- **What goes wrong:** It is fair to ask for some details before a free trial. But if I opted to sign up with Google expecting it to be quick, and there were still several steps to go. I also wasn’t told why the questions were asked.
+- **What goes wrong:** It is fair to ask for some details before a free trial. But I opted to sign up with Google expecting it to be quick, and there were still several steps to go. I also wasn’t told why the questions were asked.
 - **Who is affected:** Every new user.
 - **Why it matters to them:** It took me about 3 minutes 40 seconds from clicking Google to seeing the product.
 - **Why it matters to Respond.io:** Each extra step is a chance to leave, though the answers probably help sales and could be used to tailor setup.
@@ -86,7 +86,7 @@ For reference, the message shown on a phone:
 
 ### The issue to fix
 
-**Issue 1.** WhatsApp’s business account rules are outside Respond.io’s control, so better UI or copywriting alone can’t make the experience better, but Respond.io does control what happens **before** it. If new user can try out the feature first, setup becomes something they choose to do, or hand to an assistant, because they already like the product.
+**Issue 1.** WhatsApp’s business account rules are outside Respond.io’s control, so better UI or copywriting alone can’t make the experience better, but Respond.io does control what happens **before** it. If new users can try out the feature first, setup becomes something they choose to do, or hand to an assistant, because they already like the product.
 
 I noticed there’s an interactive tour on the landing page. It is a 19-step walkthrough that mostly moves forward with “Next”, so it shows the product more than it lets people use it. Research supports hands-on experience: opinions formed by trying a product [predicted purchases better than opinions formed from advertising](https://www.researchgate.net/publication/258847090_Attitude-Behavior_Consistency_The_Impact_of_Product_Trial_Versus_Advertising), and at one software company, [using the free trial more often encouraged people to subscribe](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3945909).
 
@@ -106,11 +106,11 @@ At first I ranked Issue 2 highest, because being told to delete my WhatsApp acco
 
 **Is 10 to 15 minutes good for the admin?** Yes, it is normal for this task, if the accounts are ready. SleekFlow, a direct competitor, says connecting the WhatsApp Business API takes [approximately 10–15 minutes](https://help.sleekflow.io/en_US/whatsapp/connecting-your-whatsapp-business-api-account?kb_language=en_US). Whautomate says [5 to 15 minutes](https://whautomate.com/whatsapp-embedded-signup) when the documents and phone number are ready. These times come from the companies themselves, so real setups may take longer.
 
-The real problem here is the same 15 minutes still too long for an owner role new user who hasn’t seen the product. That is why the two journeys are separated.
+The real problem here is that the same 15 minutes is still too long for a new owner who hasn’t seen the product. That is why the two journeys are separated.
 
 ### How to measure it
 
-To record the onboarding journey before any changes, and again after the fix goes live. Comparing the two shows whether the fix made a difference.
+Record the onboarding journey before any changes, and again after the fix goes live. Comparing the two shows whether the fix made a difference.
 
 **1. Funnel steps to track** (in PostHog or Pendo)
 
@@ -123,12 +123,12 @@ To record the onboarding journey before any changes, and again after the fix goe
 | 5 | `first_reply_sent` | The user sends their first message to a customer | `timestamp`, `duration`, `channel` |
 | 6 | `plan_purchased` | The user pays for a plan | `timestamp`, `duration`, `plan` |
 
-The event names are based on assumption, `duration` is the time since the step before.
+The event names are assumptions. `duration` is the time since the step before.
 
 **2. Number I expect to change (To see if my fix idea worked)**
 
 - **Before:** record today’s numbers first.
-- **Test:** run an A/B test. Half of new visitors get the sandbox after sign-up I proposed, and half see today’s flow.
+- **Test:** run an A/B test. Half of new visitors get the sandbox I proposed after sign-up, and half see today’s flow.
 - **Number to track after:**
   - `first_reply_rate` = `first_reply_sent` ÷ `signup_completed` ; Time limit: 7 days between the two `timestamp`
   - `conversion_rate` = `plan_purchased` ÷ `signup_completed` ; Time limit: 14 days between the two `timestamp`
@@ -174,7 +174,7 @@ The event names are based on assumption, `duration` is the time since the step b
 
 ### With more time
 
-This prototype is a lite version of the idea. If with more time I would work on:
+This prototype is a lite version of the idea. With more time, I would work on:
 
 - **Practice chats that match the business.** Use the sign-up answers to show examples from the owner’s own industry.
 - **Validate the sandbox idea.** Watch a few new users use it, see where they get stuck, and improve it from there.
