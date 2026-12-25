@@ -431,3 +431,12 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - The Inbox top bar takes one row on most phones. Its title repeated the "Connect channel" button, so only screen readers read it until a channel is connected.
   - The checklist has an "Inbox" button on phones, because phones have no side menu.
   - `Conversation` has one new option, `onBack`. The set stays at five components.
+
+## 39. Make "Explore now" open the practice Inbox
+
+- **Date:** 2026-12-25
+- **Updates:** decision 29
+- **Strength:** Judgement
+- **Decision:** In the welcome pop-up, "Explore now" is the main button and opens the practice Inbox straight away. The second button, "Onboarding checklist", opens the checklist.
+- **Why:** The main action takes people to the product first, and setup becomes the second choice. This matches the idea in Issue 1: try it before setting it up.
+- **What stays:** The checklist still starts with "Open the sandbox", so both ways lead to the practice Inbox. The change applies to all screen sizes.
