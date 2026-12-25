@@ -73,7 +73,10 @@
   gap: var(--space-2);
   align-self: flex-start;
   max-width: 80%;
-  animation: appear var(--duration-medium) var(--ease);
+}
+
+.fresh {
+  animation: arrive var(--duration-medium) var(--ease-out);
 }
 
 .team {
@@ -103,6 +106,33 @@
 .typing,
 .system {
   margin: 0;
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dots {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.dots span {
+  width: var(--space-1);
+  height: var(--space-1);
+  border-radius: var(--radius-full);
+  background: currentcolor;
+  animation: type 1200ms var(--ease) infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 300ms;
 }
 
 .system {
@@ -199,9 +229,28 @@
   white-space: nowrap;
 }
 
-@keyframes appear {
+@keyframes arrive {
   from {
     opacity: 0;
+    transform: translateY(var(--move-small));
+  }
+}
+
+@keyframes type {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(calc(var(--space-1) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots span {
+    animation: none;
   }
 }
 

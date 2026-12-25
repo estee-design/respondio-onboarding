@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CoachMark, OptionCard } from '../components';
+import { Button, CoachMark, OptionCard } from '../components';
 import styles from './stories.module.css';
 
 /**
@@ -43,3 +44,37 @@ export const TitleOnly: Story = { name: 'Title only', args: { text: undefined, s
 
 /** Only the control shows. */
 export const Closed: Story = { args: { open: false } };
+
+/** For a series that people can move through. Leave out Back on the first step. */
+export const WithButtons: Story = {
+  name: 'With buttons',
+  args: { onBack: () => {}, onNext: () => {}, onSkip: () => {} },
+};
+
+/** Dims and blocks the rest of the page. The control, Escape and the guide's own buttons still work. */
+export const Spotlight: Story = {
+  render: () => {
+    const steps = ['New Lead', 'Hot Lead', 'Customer'];
+    const [at, setAt] = useState<number | null>(null);
+    return (
+      <div className={styles.wideStates}>
+        <Button onClick={() => setAt(0)}>Start the guide</Button>
+        {steps.map((name, index) => (
+          <CoachMark
+            key={name}
+            open={at === index}
+            spotlight
+            step={index + 1}
+            total={steps.length}
+            title={`Choose ${name}`}
+            onBack={index > 0 ? () => setAt(index - 1) : undefined}
+            onNext={() => setAt(index < steps.length - 1 ? index + 1 : null)}
+            onSkip={() => setAt(null)}
+          >
+            <OptionCard size="compact" title={name} />
+          </CoachMark>
+        ))}
+      </div>
+    );
+  },
+};

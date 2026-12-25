@@ -96,6 +96,20 @@ You only need tokens when changing a component or the shared layout. A new scree
 | Space between sections | `--space-8` |
 | Text sizes | `--font-size-small`, `--font-size-body`, `--font-size-heading`, `--font-size-title` |
 
+## Motion
+
+Motion shows what just changed. Components already include it, so a new screen should not add any.
+
+| Change | Motion | Token |
+| --- | --- | --- |
+| A button is pressed, a menu opens | Small change in size | `--duration-press` |
+| A menu closes | Fade | `--duration-leave` |
+| A step is done, a message arrives, a choice changes | Fade, sometimes with a small move | `--duration-medium` |
+| A checklist row opens | Height | `--duration-expand` |
+| The progress bar fills | Width | `--duration-fill` |
+
+Never make people wait for motion, and never move something that was already there when the screen opened. Loop only while something is happening, such as typing or connecting. The tokens turn motion off for people who ask their device for less motion.
+
 ## Icons
 
 Every icon comes from [Tabler Icons](https://tabler.io/icons) through `Icon`, by name: `<Icon name="back" />`. To add one, add it to the list in `components/Icon/Icon.tsx`. Icons are always decorative, so the control needs its own text or `aria-label`. Channel logos use `ChannelIcon`.
@@ -141,7 +155,7 @@ It also accepts normal button attributes, such as `onClick` and `aria-label`.
 | `title` | text | required | Start with a verb. For compact rows, use three words or fewer so the row fits on one line on a laptop |
 | `detail` | text | none | One short sentence. Regular size only |
 | `status` | `todo`, `current`, `done` | `todo` | Only one item is `current` at a time |
-| `size` | `regular`, `compact` | `regular` | `compact` is a one-line progress row |
+| `size` | `regular`, `compact` | `regular` | `compact` is a one-line progress row. On phones only the current one shows its name |
 | `picture` | decorative content | none | Shown beside the detail on wide screens. Regular size only |
 | `action` | `Button`s | none | Only on the `current` item. Regular size only. Buttons only, not other content |
 
@@ -206,18 +220,23 @@ Put the cards in a labelled group, so screen readers announce the question.
 
 **Use it for** pointing at one real control and saying what to do with it.
 
-**Do not use it for** errors, warnings or information people must read. It is a hint, and people can ignore it. Never open two at once.
+**Do not use it for** errors, warnings or information people must read. It is a hint, and people can skip it. Never open two at once.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `children` | the control | required | The guide wraps the control and points at it |
 | `open` | boolean | required | Shows or hides the guide. The control works either way |
+| `spotlight` | boolean | `false` | Dims and blocks the rest of the page. Use it only for a short guided start, and always with `onSkip` |
+| `onBack`, `onNext`, `onSkip` | functions | none | Each one adds its button. Leave out `onBack` on the first step. Next says "Got it!" on the last step. Escape also skips a spotlight guide |
+| `quiet` | boolean | `false` | Hides the text but keeps the page dimmed, for example while the control's own menu is open |
 | `title` | text | required | Start with a verb: "Choose Hot Lead" |
 | `text` | text | none | Why it helps, in one short sentence |
-| `step`, `total` | numbers | none | Give both to show "2 of 3" |
-| `placement` | `top`, `left`, `bottom`, `bottom-end` | `top` | Use `bottom` for controls at the top of the screen. `bottom-end` lines up with the control's right edge. `left` needs about 18rem free beside the control. On narrow screens it moves above the control |
+| `step`, `total` | numbers | none | Give both to show "2 of 3". With `onNext`, the count moves into that button: "Next (2/3)" |
+| `placement` | `top`, `top-end`, `left`, `bottom`, `bottom-end` | `top` | Use `bottom` for controls at the top of the screen. The `-end` ones line up with the control's right edge. `left` needs about 18rem free beside the control. On narrow screens it moves above the control |
 
-**States:** open above, open left, open below, title only, closed.
+**States:** open above, open left, open below, title only, with buttons, spotlight, closed.
+
+Next must never mark a task as done. Only doing the task does that.
 
 Leave space above the control. On wide screens the guide covers what is there.
 

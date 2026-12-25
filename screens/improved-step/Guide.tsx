@@ -26,12 +26,14 @@ export interface GuideProps {
   /** True once the practice tasks are finished. */
   practised: boolean;
   connected: boolean;
+  /** What the progress bar shows. It starts at the last value people saw, then fills. */
+  progress: number;
   onOpenSandbox: () => void;
   onConnect: () => void;
 }
 
 /** Respond.io's onboarding guide, with a practice customer added before connecting a channel. */
-export function Guide({ practised, connected, onOpenSandbox, onConnect }: GuideProps) {
+export function Guide({ practised, connected, progress, onOpenSandbox, onConnect }: GuideProps) {
   const done = Number(practised) + Number(connected);
   return (
     <AppShell current="guide" done={done}>
@@ -41,7 +43,7 @@ export function Guide({ practised, connected, onOpenSandbox, onConnect }: GuideP
             <span aria-hidden="true">👋 </span>Hello! Let’s get started.
           </h1>
           <div className={styles.progress}>
-            <progress value={done} max={4} aria-label="Steps done" />
+            <progress value={progress} max={4} aria-label="Steps done" />
             <span>{done} of 4</span>
           </div>
         </div>
@@ -50,7 +52,7 @@ export function Guide({ practised, connected, onOpenSandbox, onConnect }: GuideP
             step={1}
             status={practised ? 'done' : 'current'}
             title="Answer a practice customer"
-            detail="Reply, label and assign a chat in your Inbox. No phone number or Meta account needed."
+            detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
             action={
               <Button variant={practised ? 'secondary' : 'primary'} onClick={onOpenSandbox}>
                 {practised ? 'Practise again' : 'Open the sandbox'}

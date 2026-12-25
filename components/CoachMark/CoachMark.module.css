@@ -14,11 +14,35 @@
     0 0 0 calc(var(--space-1) + var(--border-width-strong)) var(--color-action);
 }
 
+/* Covers the page, under the control and its guide. */
+.dim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--color-overlay);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--duration-medium) linear,
+    visibility 0s var(--duration-medium);
+}
+
+.lit .dim {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--duration-medium) linear;
+}
+
+.lit .target {
+  position: relative;
+  z-index: 11;
+  background: var(--color-surface);
+}
+
 .live {
   position: absolute;
   z-index: 1;
   width: min(var(--size-guide), 100%);
-  pointer-events: none;
 }
 
 .top {
@@ -52,6 +76,37 @@
   box-shadow: var(--shadow-guide);
   color: var(--color-text-on-guide);
   animation: appear var(--duration-medium) var(--ease);
+}
+
+.guide:focus {
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.skip {
+  margin-right: auto;
+  /* Lines the word up with the text above. */
+  margin-left: calc(var(--space-control) * -1);
+}
+
+/* The quiet buttons, readable on the dark guide. */
+.skip,
+.back {
+  --color-text-action: var(--color-text-on-guide);
+  --color-action-pressed: var(--color-text-on-guide);
+  --color-neutral-hover: var(--color-guide-hover);
+  --color-neutral-pressed: var(--color-guide-hover);
+}
+
+.guide :focus-visible {
+  outline-color: var(--color-text-on-guide);
 }
 
 .guide::after {
@@ -96,8 +151,17 @@
 }
 
 .end .guide::after {
-  right: var(--space-6);
+  right: var(--space-3);
   left: auto;
+}
+
+.lit .live {
+  z-index: 12;
+}
+
+/* Points at the last button in the control's top row. */
+.top.end .guide::after {
+  right: calc(var(--space-12) * 2);
 }
 
 @keyframes appear {

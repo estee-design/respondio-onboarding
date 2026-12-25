@@ -62,8 +62,43 @@ button.row:active .title {
   border-top: var(--border-width) solid var(--color-border);
 }
 
-.panel[hidden] {
-  display: none;
+.arrow {
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.arrowOpen {
+  transform: rotate(-180deg);
+}
+
+/* The base rule sets how the panel closes, and .expanded how it opens. */
+.expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-medium) var(--ease-out);
+}
+
+.expanded {
+  grid-template-rows: 1fr;
+  transition-duration: var(--duration-expand);
+}
+
+/* Closed content is hidden from the keyboard and screen readers. The extra width keeps focus rings whole. */
+.clip {
+  min-height: 0;
+  margin: 0 calc(var(--space-2) * -1);
+  padding: 0 var(--space-2);
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    visibility 0s var(--duration-medium);
+}
+
+.expanded .clip {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--duration-medium) var(--ease-out);
 }
 
 .body {
@@ -96,6 +131,9 @@ button.row:active .title {
   padding: var(--space-1) var(--space-4) var(--space-1) var(--space-3);
   border-radius: var(--radius-small);
   background: var(--color-surface-sunken);
+  transition:
+    background-color var(--duration-medium) var(--ease-out),
+    color var(--duration-medium) var(--ease-out);
 }
 
 .compact .title {
@@ -133,6 +171,17 @@ button.row:active .title {
   background: var(--color-success);
 }
 
+.finished {
+  animation: finish var(--duration-medium) var(--ease-out);
+}
+
+@keyframes finish {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
 /* Read aloud by screen readers; the marker shows the same thing visually. */
 .status {
   position: absolute;
@@ -156,5 +205,19 @@ button.row:active .title {
 
   .compact {
     padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  }
+
+  /* Only the current step has room for its name. The rest show their number or tick. */
+  .compact:not(.current) {
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .compact:not(.current) .title {
+    position: absolute;
+    width: var(--border-width);
+    height: var(--border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

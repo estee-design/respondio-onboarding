@@ -7,6 +7,9 @@ export interface Chat {
   channel: string;
   mark: ChannelName;
   time: string;
+  /** Shown in the contact details. */
+  city: string;
+  language: string;
   messages: Message[];
   suggestedReply: string;
   /** What the customer answers after the first reply. */
@@ -34,32 +37,12 @@ export const chats: Chat[] = [
     channel: 'WhatsApp',
     mark: 'whatsapp',
     time: '10:24 AM',
+    city: 'Kuala Lumpur',
+    language: 'English, Malay',
     messages: [
       { id: 'a1', from: 'customer', text: 'Hi! Is the rattan lamp available? I need two before Saturday.', time: '10:24' },
     ],
     suggestedReply: 'Hi Aisha! Yes, we have two left. I can deliver them on Friday. Shall I reserve them for you?',
     answer: 'Yes please! How do I pay?',
-  },
-  {
-    id: 'daniel',
-    name: 'Daniel Lee',
-    initials: 'DL',
-    channel: 'Instagram',
-    mark: 'instagram',
-    time: '9:51 AM',
-    messages: [{ id: 'd1', from: 'customer', text: 'Do you ship to Penang?', time: '09:51' }],
-    suggestedReply: 'Hi Daniel! Yes, we ship to Penang. What would you like to order?',
-    answer: 'Great, I will pick something tonight.',
-  },
-  {
-    id: 'mei',
-    name: 'Mei Tan',
-    initials: 'MT',
-    channel: 'Email',
-    mark: 'email',
-    time: '9:12 AM',
-    messages: [{ id: 'm1', from: 'customer', text: 'Could you send me a quote for 20 chairs?', time: '09:12' }],
-    suggestedReply: 'Hi Mei! Of course. Which colour would you like, and where should we deliver them?',
-    answer: 'Black, please. Delivery to our cafe in Ipoh.',
   },
 ];

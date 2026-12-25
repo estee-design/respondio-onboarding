@@ -48,6 +48,8 @@ export function Conversation({
   onSend,
 }: ConversationProps) {
   const [draft, setDraft] = useState('');
+  // Messages that were already here stay still. Only new ones move.
+  const [firstCount] = useState(messages.length);
   const id = useId();
   const log = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -97,13 +99,16 @@ export function Conversation({
       <div ref={log} className={styles.log} role="log" aria-label={`Messages with ${contactName}`} tabIndex={0}>
         {messages.length === 0 && !typing && <p className={styles.empty}>No messages yet</p>}
         {messages.length > 0 && <p className={styles.day}>Today</p>}
-        {messages.map((message) =>
+        {messages.map((message, index) =>
           message.from === 'system' ? (
-            <p key={message.id} className={styles.system}>
+            <p key={message.id} className={`${styles.system} ${index >= firstCount ? styles.fresh : ''}`}>
               {message.text}
             </p>
           ) : (
-            <div key={message.id} className={`${styles.message} ${styles[message.from]}`}>
+            <div
+              key={message.id}
+              className={`${styles.message} ${styles[message.from]} ${index >= firstCount ? styles.fresh : ''}`}
+            >
               {message.from === 'customer' && avatar}
               <p className={styles.bubble} title={message.time}>
                 <span className={styles.sender}>{message.from === 'team' ? 'You: ' : `${contactName}: `}</span>
@@ -118,7 +123,16 @@ export function Conversation({
             </div>
           ),
         )}
-        {typing && <p className={styles.typing}>{contactName} is typing…</p>}
+        {typing && (
+          <p className={`${styles.typing} ${styles.fresh}`}>
+            {contactName} is typing
+            <span className={styles.dots} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          </p>
+        )}
       </div>
 
       <div className={styles.reply}>

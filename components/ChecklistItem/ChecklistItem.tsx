@@ -39,6 +39,8 @@ export function ChecklistItem({
 }: ChecklistItemProps) {
   const id = useId();
   const [open, setOpen] = useState(status === 'current');
+  // Only a step that finishes while on screen gets motion, not one that was already done.
+  const [firstStatus] = useState(status);
   const name = (
     <>
       {title}
@@ -52,7 +54,13 @@ export function ChecklistItem({
     return (
       <li className={look} aria-current={current}>
         <span className={styles.number} aria-hidden="true">
-          {status === 'done' ? <Icon name="tick" small /> : step}
+          {status === 'done' ? (
+            <span className={firstStatus === 'done' ? undefined : styles.finished}>
+              <Icon name="tick" small />
+            </span>
+          ) : (
+            step
+          )}
         </span>
         <span className={styles.title}>{name}</span>
       </li>
@@ -78,18 +86,24 @@ export function ChecklistItem({
     <li className={look} aria-current={current}>
       <button type="button" className={styles.row} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
         {row}
-        <Icon name={open ? 'up' : 'down'} />
+        <span className={`${styles.arrow} ${open ? styles.arrowOpen : ''}`}>
+          <Icon name="down" />
+        </span>
       </button>
-      <div id={id} className={styles.panel} hidden={!open}>
-        <div className={styles.body}>
-          {detail && <p className={styles.detail}>{detail}</p>}
-          {action && <div className={styles.action}>{action}</div>}
-        </div>
-        {picture && (
-          <div className={styles.picture} aria-hidden="true">
-            {picture}
+      <div id={id} className={`${styles.expand} ${open ? styles.expanded : ''}`}>
+        <div className={styles.clip}>
+          <div className={styles.panel}>
+            <div className={styles.body}>
+              {detail && <p className={styles.detail}>{detail}</p>}
+              {action && <div className={styles.action}>{action}</div>}
+            </div>
+            {picture && (
+              <div className={styles.picture} aria-hidden="true">
+                {picture}
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </li>
   );

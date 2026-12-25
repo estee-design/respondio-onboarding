@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, ChecklistItem } from '../components';
 import styles from './stories.module.css';
@@ -58,4 +59,28 @@ export const Compact: Story = {
       <ChecklistItem size="compact" step={3} title="Assign" />
     </ol>
   ),
+};
+
+/** A finished step gets its tick, and the next one turns blue. */
+export const FinishAStep: Story = {
+  name: 'Finish a step',
+  render: () => {
+    const [done, setDone] = useState(0);
+    return (
+      <div className={styles.states}>
+        <ol className={styles.row}>
+          {['Reply', 'Label', 'Assign'].map((title, index) => (
+            <ChecklistItem
+              key={title}
+              size="compact"
+              step={index + 1}
+              title={title}
+              status={index < done ? 'done' : index === done ? 'current' : 'todo'}
+            />
+          ))}
+        </ol>
+        <Button onClick={() => setDone(done === 3 ? 0 : done + 1)}>{done === 3 ? 'Start again' : 'Finish this step'}</Button>
+      </div>
+    );
+  },
 };

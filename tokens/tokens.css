@@ -36,6 +36,7 @@
   --color-success: var(--dls-color-button-success-on-hover);
   --color-success-soft: var(--dls-color-bg-success);
   --color-guide: var(--dls-color-bg-tooltip);
+  --color-guide-hover: rgb(255 255 255 / 0.12);
   --color-focus: var(--dls-color-border-selected);
   --color-disabled: var(--dls-color-button-disabled);
   --color-guide-area: rgb(157 69 217);
@@ -109,10 +110,18 @@
   --shadow-guide: var(--shadow-popover);
   --shadow-focus: var(--shadow-composer-hover);
 
-  /* Motion: fades and colour changes only */
+  /* Motion: small and short, and only when something changed. Our own values, except the first
+     duration and curve. Leaving is faster than arriving. */
   --duration-fast: var(--dls-default-transition-duration);
-  --duration-medium: 220ms;
+  --duration-leave: 80ms;
+  --duration-press: 120ms;
+  --duration-medium: 200ms;
+  --duration-expand: 320ms;
+  --duration-fill: 500ms;
   --ease: var(--dls-default-transition-timing-function);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --move-small: 6px;
+  --scale-press: 0.97;
 }
 
 /* Phones: a chat that fills the screen without scrolling the page. */
@@ -133,6 +142,11 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;
+    --duration-leave: 0ms;
+    --duration-press: 0ms;
     --duration-medium: 0ms;
+    --duration-expand: 0ms;
+    --duration-fill: 0ms;
+    --scale-press: 1;
   }
 }

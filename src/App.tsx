@@ -21,6 +21,8 @@ export function App() {
   const [practised, setPractised] = useState(false);
   const [connected, setConnected] = useState(false);
   const guideDone = Number(practised) + Number(connected);
+  const [seenDone, setSeenDone] = useState(0);
+  const onGuide = screen === 'welcome' || screen === 'guide';
 
   useEffect(() => {
     const onChange = () => {
@@ -35,6 +37,13 @@ export function App() {
   useEffect(() => {
     if (window.location.hash && screen !== 'welcome') document.querySelector('h1')?.focus();
   }, [screen]);
+
+  // Show the old progress for a moment, so people see the bar fill when they come back to the guide.
+  useEffect(() => {
+    if (!onGuide) return;
+    const timer = window.setTimeout(() => setSeenDone(guideDone), 150);
+    return () => window.clearTimeout(timer);
+  }, [onGuide, guideDone]);
 
   const go = (next: Screen) => () => {
     window.location.hash = next;
@@ -74,6 +83,7 @@ export function App() {
       <Guide
         practised={practised}
         connected={connected}
+        progress={seenDone}
         onOpenSandbox={go('sandbox')}
         onConnect={go('setup')}
       />

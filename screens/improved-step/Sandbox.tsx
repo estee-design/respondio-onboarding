@@ -2,7 +2,6 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Button,
   ChannelIcon,
-  ChecklistItem,
   CoachMark,
   Conversation,
   Icon,
@@ -12,11 +11,18 @@ import {
 } from '../../components';
 import { AppShell, ShowOnly } from '../AppShell';
 import styles from '../layout.module.css';
+import { Choice } from './Choice';
 import { HeaderMenu } from './HeaderMenu';
 import { chats, stages, team } from './sampleChats';
 
 /** On a phone the Inbox shows one of these at a time. Wider screens show both. */
 type View = 'chats' | 'chat';
+
+/** In the order of Respond.io's own Inbox tour. */
+const tasks = ['reply', 'owner', 'contact', 'stage', 'close'] as const;
+type Task = (typeof tasks)[number];
+
+const nothingDone: Record<Task, boolean> = { reply: false, owner: false, contact: false, stage: false, close: false };
 
 interface Progress {
   messages: Message[];
@@ -24,6 +30,7 @@ interface Progress {
   typing: boolean;
   stage: string;
   owner: string | null;
+  closed: boolean;
 }
 
 const startingProgress = (): Record<string, Progress> =>
@@ -36,6 +43,7 @@ const startingProgress = (): Record<string, Progress> =>
         typing: false,
         stage: 'New Lead',
         owner: null,
+        closed: false,
       },
     ]),
   );
@@ -45,7 +53,7 @@ export interface SandboxProps {
   guideDone: number;
   onConnect: () => void;
   onLeave: () => void;
-  /** Called once all three practice tasks are done. */
+  /** Called once all practice tasks are done. */
   onFinish: () => void;
 }
 
@@ -53,10 +61,13 @@ export interface SandboxProps {
 export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProps) {
   const [activeId, setActiveId] = useState(chats[0].id);
   const [progress, setProgress] = useState(startingProgress);
-  const [done, setDone] = useState({ reply: false, stage: false, owner: false });
+  const [done, setDone] = useState(nothingDone);
   const [view, setView] = useState<View>('chat');
   const [folder, setFolder] = useState('All');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [guiding, setGuiding] = useState(true);
+  /** The task the guide points at. Null means the first one that is not done. */
+  const [guideTask, setGuideTask] = useState<Task | null>('reply');
   const timers = useRef<number[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
   const inbox = useRef<HTMLDivElement>(null);
@@ -79,6 +90,7 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
     const first = !state.replied;
     update(chat.id, (current) => ({
       replied: true,
+      closed: false,
       typing: first,
       messages: [...current.messages, { id: `r${current.messages.length}`, from: 'team', text, time: 'Now' }],
     }));
@@ -94,18 +106,48 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
             { id: `c${current.messages.length}`, from: 'customer', text: chat.answer, time: 'Now' },
           ],
         }));
-        setDone((current) => ({ ...current, reply: true }));
+        complete('reply');
       }, 1400),
     );
   };
 
-  const tasks = [
-    { key: 'reply', title: 'Reply' },
-    { key: 'stage', title: 'Label' },
-    { key: 'owner', title: 'Assign' },
-  ] as const;
-  const current = tasks.find((task) => !done[task.key])?.key;
-  const finished = !current;
+  const toDo = tasks.find((task) => !done[task]);
+  const finished = !toDo;
+  const current = finished ? undefined : guiding ? (guideTask ?? toDo) : toDo;
+
+  const taskAfter = (key: Task) => tasks[tasks.indexOf(key) + 1] ?? null;
+  const taskBefore = (key: Task) => tasks[tasks.indexOf(key) - 1];
+
+  /** Doing a task moves the guide on. Pressing Next moves it on too, but does not count as done. */
+  const complete = (key: Task) => {
+    setDone((now) => ({ ...now, [key]: true }));
+    setGuideTask((now) => (now === key ? taskAfter(key) : now));
+  };
+
+  const endGuide = () => setGuiding(false);
+
+  const startGuide = () => {
+    setGuideTask(null);
+    // The guide talks about this customer.
+    setActiveId(chats[0].id);
+    setView('chat');
+    setGuiding(true);
+  };
+
+  /** What every guide shares. The page is free while the customer answers, so people can watch it. */
+  const guideFor = (key: Task) => {
+    const next = taskAfter(key);
+    const before = taskBefore(key);
+    return {
+      open: guiding && current === key && !state.typing,
+      spotlight: true,
+      step: tasks.indexOf(key) + 1,
+      total: tasks.length,
+      onNext: next ? () => setGuideTask(next) : endGuide,
+      onBack: before ? () => setGuideTask(before) : undefined,
+      onSkip: endGuide,
+    };
+  };
 
   const event = (id: string, text: string, change: Partial<Progress>) =>
     update(id, (now) => ({
@@ -141,6 +183,11 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
     </ShowOnly>
   );
 
+  // The guide had focus, so give it a place to go.
+  useEffect(() => {
+    if (!guiding) heading.current?.focus({ preventScroll: true });
+  }, [guiding]);
+
   // Bring the result into view, wherever the last task was finished.
   useEffect(() => {
     if (!finished) return;
@@ -152,7 +199,9 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
   const restart = () => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
     setProgress(startingProgress());
-    setDone({ reply: false, stage: false, owner: false });
+    setDone(nothingDone);
+    setGuideTask('reply');
+    setGuiding(true);
     setActiveId(chats[0].id);
     setFolder('All');
     setView('chat');
@@ -168,25 +217,18 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
           {finished ? 'Next, do it with your own customers.' : 'Practice chats. No real person gets your replies.'}
         </p>
       </div>
-      {finished ? (
+      {finished && (
         <div className={styles.steps}>
           <Button variant="primary" onClick={onConnect}>
             Connect my channels
           </Button>
           <Button onClick={restart}>Try again</Button>
         </div>
-      ) : (
-        <ol className={styles.steps} aria-label="Practice tasks">
-          {tasks.map((task, index) => (
-            <ChecklistItem
-              key={task.key}
-              size="compact"
-              step={index + 1}
-              title={task.title}
-              status={done[task.key] ? 'done' : task.key === current ? 'current' : 'todo'}
-            />
-          ))}
-        </ol>
+      )}
+      {!finished && !guiding && (
+        <span className={styles.showGuide}>
+          <Button onClick={startGuide}>Show guide</Button>
+        </span>
       )}
       <Button onClick={onLeave}>Onboarding checklist</Button>
     </header>
@@ -194,22 +236,21 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
 
   const stageMenu = (
     <CoachMark
-      open={current === 'stage' && !menuOpen}
+      {...guideFor('stage')}
+      quiet={menuOpen}
       placement="bottom"
-      step={2}
-      total={3}
-      title="Label this lead"
-      text="This customer is ready to buy. Open the stage and choose Hot Lead."
+      title="Never lose track of a lead again&nbsp;🧭"
+      text="Lifecycle stages show who is browsing and who is ready to buy. Aisha wants to buy, so choose Hot Lead."
     >
       <HeaderMenu
         name="Lifecycle stage"
         icon="next"
         onToggle={setMenuOpen}
         value={
-          <>
+          <Choice value={state.stage}>
             <span aria-hidden="true">{stageOf(state.stage).emoji}</span>
             {state.stage}
-          </>
+          </Choice>
         }
       >
         {(close) =>
@@ -221,7 +262,7 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
               selected={state.stage === name}
               onSelect={() => {
                 if (name !== state.stage) event(chat.id, `Lifecycle Stage ${name} added`, { stage: name });
-                if (name !== 'New Lead') setDone((now) => ({ ...now, stage: true }));
+                if (name !== 'New Lead') complete('stage');
                 close();
               }}
             />
@@ -233,19 +274,18 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
 
   const ownerMenu = (
     <CoachMark
-      open={current === 'owner' && !menuOpen}
+      {...guideFor('owner')}
+      quiet={menuOpen}
       placement="bottom-end"
-      step={3}
-      total={3}
-      title="Assign this chat"
-      text="Pick a teammate and they take over with the full history."
+      title="Stay on top of your conversations&nbsp;📥"
+      text="New messages land in Unassigned. Pick a teammate, or take this one yourself."
     >
       <HeaderMenu
         name="Assigned to"
         icon="down"
         align="end"
         onToggle={setMenuOpen}
-        value={ownerOf(state.owner)?.name ?? 'Unassigned'}
+        value={<Choice value={ownerOf(state.owner)?.name ?? 'Unassigned'} />}
       >
         {(close) =>
           team.map((person) => (
@@ -262,13 +302,73 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
                     owner: person.id,
                   });
                 }
-                setDone((now) => ({ ...now, owner: true }));
+                complete('owner');
                 close();
               }}
             />
           ))
         }
       </HeaderMenu>
+    </CoachMark>
+  );
+
+  const contactMenu = (
+    <CoachMark
+      {...guideFor('contact')}
+      quiet={menuOpen}
+      placement="bottom-end"
+      title="Get to know your contacts&nbsp;🧠"
+      text="Open the contact details to see who you are talking to."
+    >
+      <HeaderMenu
+        name="Contact details"
+        align="end"
+        onToggle={(open) => {
+          setMenuOpen(open);
+          // Done once they have looked, so the guide does not cover the details.
+          if (!open) complete('contact');
+        }}
+        value={<Icon name="contacts" />}
+      >
+        {(close) => (
+          <div className={styles.contact}>
+            <dl>
+              <dt>Name</dt>
+              <dd>{chat.name}</dd>
+              <dt>Channel</dt>
+              <dd>{chat.channel}</dd>
+              <dt>City</dt>
+              <dd>{chat.city}</dd>
+              <dt>Language</dt>
+              <dd>{chat.language}</dd>
+            </dl>
+            <Button onClick={close}>Close details</Button>
+          </div>
+        )}
+      </HeaderMenu>
+    </CoachMark>
+  );
+
+  const closeButton = (
+    <CoachMark
+      {...guideFor('close')}
+      placement="bottom-end"
+      title="Close conversations when you’re done&nbsp;✅"
+      text="Press Close to keep your Inbox tidy. You can reopen the chat any time."
+    >
+      <span className={styles.closeChat}>
+        <Button
+          onClick={() => {
+            event(chat.id, state.closed ? 'Conversation reopened by you' : 'Conversation closed by you', {
+              closed: !state.closed,
+            });
+            if (!state.closed) complete('close');
+          }}
+        >
+          <Icon name="circle-tick" small />
+          {state.closed ? 'Reopen' : 'Close'}
+        </Button>
+      </span>
     </CoachMark>
   );
 
@@ -348,9 +448,11 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
                   footer={
                     <>
                       <span className={styles.chip}>
-                        <span aria-hidden="true">{stageOf(now.stage).emoji}</span> {now.stage}
+                        <Choice value={now.stage}>
+                          <span aria-hidden="true">{stageOf(now.stage).emoji}</span> {now.stage}
+                        </Choice>
                       </span>
-                      <span>{ownerOf(now.owner)?.name ?? 'Unassigned'}</span>
+                      <Choice value={ownerOf(now.owner)?.name ?? 'Unassigned'} />
                     </>
                   }
                   selected={item.id === activeId}
@@ -361,6 +463,17 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
                 />
               );
             })}
+            {/* Stand-ins for other customers, so the list looks real but only one chat asks for attention. */}
+            {folder === 'All' &&
+              [1, 2].map((row) => (
+                <div key={row} className={styles.placeholder} aria-hidden="true">
+                  <span className={styles.placeholderFace} />
+                  <span className={styles.placeholderText}>
+                    <span />
+                    <span />
+                  </span>
+                </div>
+              ))}
           </div>
         </section>
 
@@ -381,12 +494,8 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
                   <Icon name="search" />
                   <Icon name="clock" />
                   <Icon name="phone" />
-                  <Button>
-                    <Icon name="circle-tick" small />
-                    Close
-                  </Button>
-                  <Icon name="more" />
                 </ShowOnly>
+                {closeButton}
               </>
             }
             messages={state.messages}
@@ -394,11 +503,10 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
             suggestedReply={state.replied ? undefined : chat.suggestedReply}
             onSend={reply}
             guide={{
-              open: current === 'reply' && !state.typing,
-              step: 1,
-              total: 3,
-              title: 'Reply here',
-              text: 'All your channels arrive here.',
+              ...guideFor('reply'),
+              placement: 'top-end',
+              title: 'Welcome to your Inbox\u00a0🚀',
+              text: 'Aisha is waiting. Use a suggested reply, then press Send. This is practice, so no real person gets it.',
             }}
           />
           <ShowOnly className={styles.threadEnd}>
@@ -411,13 +519,16 @@ export function Sandbox({ guideDone, onConnect, onLeave, onFinish }: SandboxProp
           </ShowOnly>
         </div>
 
-        <ShowOnly className={styles.sideTools}>
-          {(['contacts', 'phone', 'attach', 'clock', 'plus'] as const).map((name) => (
-            <span key={name}>
-              <Icon name={name} />
-            </span>
-          ))}
-        </ShowOnly>
+        <div className={styles.sideTools}>
+          {contactMenu}
+          <ShowOnly className={styles.otherTools}>
+            {(['phone', 'attach', 'clock', 'plus'] as const).map((name) => (
+              <span key={name}>
+                <Icon name={name} />
+              </span>
+            ))}
+          </ShowOnly>
+        </div>
       </main>
       <nav className={styles.tabs} aria-label="Inbox views">
         {(['chats', 'chat'] as const).map((name) => (
