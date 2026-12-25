@@ -269,6 +269,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Options considered:** a new warning component; small grey hint text; normal-size text.
 - **Why:** The AI tool used small grey text, which was too weak for a warning about deleting an account. Only one screen needs a warning today, and a new component should serve at least two.
 - **Still open:** Add a warning component if another screen needs one.
+- **Changed later:** Small supporting parts, such as the menu and pop-up, were added under the five main components. See decision 52.
 
 ## 25. Fix shared faults in the component, not in the screen
 
@@ -519,6 +520,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** The title tells people what to do next. There isn't room on a phone for both the title and the button names.
 - **Trade-off:** Phones can't hover, so people don't see the button names. Screen readers still read them.
 - **Changed later:** The title is now "Connect your channel now to unlock more features". See decision 50.
+- **Changed later:** The icon buttons were replaced: pressing the bar itself is now "Connect channel". See decision 51.
 
 ## 47. Draw the access level list to match Respond.io
 
@@ -564,3 +566,25 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - Menus have a softer shadow. The value is our own, not Respond.io's.
   - The short message sits just below the top bar, so it no longer covers it.
 - **Trade-off:** The short message covers part of the chat header for about 5 seconds.
+
+## 51. On phones, make the whole top bar the "Connect channel" button
+
+- **Date:** 2026-12-25
+- **Updates:** decision 46
+- **Strength:** Judgement
+- **Decision:** On phones, the bar above the Inbox shows only its message and the menu button. Pressing the bar itself is "Connect channel".
+- **Why (our reason):** The message and the action are in one place, with a large area to tap.
+- **Also changed:** "Explore now" brings back a guide that was skipped, because the bar no longer has a "Show guide" button on phones.
+
+## 52. Build every part of the screens from the component set
+
+- **Date:** 2026-12-25
+- **Updates:** decisions 24 and 27
+- **Strength:** Evidence
+- **Decision:** Nothing is hand-made in the screens any more. Everything comes from the components and tokens, and Storybook shows only what is used.
+- **Why:** The brief expects every component in the prototype to come from the component set. Some parts, such as menus and pop-ups, were still drawn inside the screens.
+- **What changed:**
+  - The five main components stay. Smaller parts moved into `components/`, such as the menu, text field, pop-ups, top bar and progress bar. Storybook groups them as "Supporting parts".
+  - Options that nothing used were removed.
+  - The token check now also fails if a screen has a hand-made control.
+- **Trade-off:** The brief asks for 3 to 5 components. There are five main ones, but the full set is now larger and takes more work to maintain.
