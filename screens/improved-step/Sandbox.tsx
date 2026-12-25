@@ -11,6 +11,7 @@ import {
 import { AppShell, ShowOnly } from '../AppShell';
 import styles from '../layout.module.css';
 import { Choice } from './Choice';
+import { ConnectPrompt } from './ConnectPrompt';
 import { HeaderMenu } from './HeaderMenu';
 import { chats, stages, team } from './sampleChats';
 
@@ -68,6 +69,8 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
   const [guiding, setGuiding] = useState(!connected);
   /** The task the guide points at. Null means the first one that is not done. */
   const [guideTask, setGuideTask] = useState<Task | null>('reply');
+  const [prompting, setPrompting] = useState(false);
+  const prompted = useRef(false);
   const timers = useRef<number[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
   const inbox = useRef<HTMLDivElement>(null);
@@ -125,6 +128,13 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
 
   const endGuide = () => setGuiding(false);
 
+  /** Asks once per visit, and never after a channel is connected. Skipping the guide does not ask. */
+  const askToConnect = () => {
+    if (connected || prompted.current) return;
+    prompted.current = true;
+    setPrompting(true);
+  };
+
   const startGuide = () => {
     setGuideTask(null);
     // The guide talks about this customer.
@@ -142,7 +152,14 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
       spotlight: true,
       step: tasks.indexOf(key) + 1,
       total: tasks.length,
-      onNext: next ? () => setGuideTask(next) : endGuide,
+      onNext: () => {
+        if (next) {
+          setGuideTask(next);
+          return;
+        }
+        endGuide();
+        askToConnect();
+      },
       onBack: before ? () => setGuideTask(before) : undefined,
       onSkip: endGuide,
     };
@@ -194,7 +211,14 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
     onFinish();
     window.scrollTo(0, 0);
     heading.current?.focus({ preventScroll: true });
+    // Let people see the result of their last action first.
+    timers.current.push(window.setTimeout(askToConnect, 700));
   }, [finished]);
+
+  // Back to the top bar, which still offers to connect a channel.
+  useEffect(() => {
+    if (!prompting && prompted.current) heading.current?.focus({ preventScroll: true });
+  }, [prompting]);
 
   const practiceBar = (
     <header className={styles.practiceBar}>
@@ -342,6 +366,7 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
 
   return (
     <AppShell current="inbox" done={guideDone} banner={practiceBar}>
+      {prompting && <ConnectPrompt onConnect={onConnect} onClose={() => setPrompting(false)} />}
       <main ref={inbox} className={styles.inbox} data-view={view} tabIndex={-1}>
         <section className={styles.folders} aria-labelledby="folders-heading">
           <div className={styles.columnTop}>

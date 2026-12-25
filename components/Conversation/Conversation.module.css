@@ -142,9 +142,6 @@
 .day {
   align-self: center;
   margin: 0;
-  padding: var(--space-1) var(--space-6);
-  border-radius: var(--radius-small);
-  background: var(--color-surface-sunken);
   color: var(--color-text-action);
 }
 

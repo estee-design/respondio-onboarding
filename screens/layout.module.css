@@ -424,6 +424,162 @@ a.area:hover {
   color: var(--color-text-on-action);
 }
 
+/* Pop-up after the guide. It looks like the guide, with a picture on top. */
+.prompt {
+  width: min(var(--size-guide), calc(100% - var(--space-8)));
+  max-width: none;
+  max-height: calc(100dvh - var(--space-8));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-large);
+  background: var(--color-guide);
+  box-shadow: var(--shadow-guide);
+  color: var(--color-text-on-guide);
+  animation: change var(--duration-medium) var(--ease-out);
+}
+
+.prompt::backdrop {
+  background: var(--color-overlay);
+}
+
+.prompt :focus-visible {
+  outline-color: var(--color-text-on-guide);
+}
+
+.promptPicture {
+  padding: var(--space-8) var(--space-6) 0;
+  background: linear-gradient(160deg, var(--color-picture-start), var(--color-picture-end));
+}
+
+/* A small chat, drawn rather than captured: an AI Agent answers, and calls are one press away. */
+.miniChat {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-4);
+  border-radius: var(--radius-medium) var(--radius-medium) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+}
+
+.miniChat p {
+  max-width: 85%;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-sunken);
+}
+
+.miniTop,
+.miniAgent,
+.miniChat .miniBy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.miniTop {
+  justify-self: stretch;
+  gap: var(--space-2);
+  margin: 0 calc(var(--space-3) * -1);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.miniFace {
+  display: grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-info);
+  color: var(--color-text-action);
+  font-weight: var(--font-weight-bold);
+}
+
+.miniAgent {
+  margin-left: auto;
+}
+
+.miniAgent svg:first-child,
+.miniBy svg {
+  color: var(--color-guide-area);
+}
+
+.miniCall {
+  display: flex;
+}
+
+.miniChat .miniReply {
+  justify-self: end;
+  background: var(--color-action-soft);
+}
+
+.miniChat .miniBy {
+  justify-self: end;
+  padding: 0;
+  background: none;
+  color: var(--color-text-muted);
+}
+
+.promptBody {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.promptTitle {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.promptTitle:focus {
+  outline: none;
+}
+
+.promptText {
+  margin: 0;
+  color: var(--color-text-on-guide-muted);
+}
+
+.promptText strong {
+  color: var(--color-text-on-guide);
+}
+
+.promptActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+/* A quiet button on a dark surface, like Skip and Back in the guide. */
+.onDark {
+  --space-control: 0;
+  --color-text-action: var(--color-text-on-guide-quiet);
+  --color-action-pressed: var(--color-text-on-guide);
+  --color-neutral-hover: transparent;
+  --color-neutral-pressed: transparent;
+}
+
+.onDark:hover,
+.onDark:focus-within {
+  --color-text-action: var(--color-text-on-guide);
+}
+
+.promptClose {
+  --space-control: var(--space-1);
+  --color-text-action: var(--color-text-on-guide);
+  --color-neutral-hover: var(--color-overlay);
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
 /* Connecting a channel */
 .channelPage {
   display: grid;
