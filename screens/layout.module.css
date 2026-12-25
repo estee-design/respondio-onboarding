@@ -206,6 +206,19 @@ a.area:hover {
   grid-template-rows: auto minmax(0, 1fr);
 }
 
+/* A normal page that sits straight in the product frame. The WhatsApp screens get this space from .channelSteps. */
+.content:has(> .page) {
+  grid-template-rows: auto;
+  align-content: start;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-12) var(--space-12);
+  background: var(--color-surface);
+}
+
+.content > .page {
+  max-width: var(--size-reading);
+}
+
 /* The buttons move to their own line only when the message no longer fits beside them. */
 .practiceBar {
   display: flex;
@@ -659,6 +672,38 @@ a.area:hover {
   gap: var(--space-2);
 }
 
+/* Icon-only buttons that unfold their name. Touch screens cannot hover and phone widths share the row, so both always show it.
+   The row is right-aligned, so buttons grow to the left and the last one never moves. */
+@media (hover: hover) and (pointer: fine) and (min-width: 44.01rem) {
+  .unfold {
+    display: grid;
+    grid-template-columns: 0fr;
+    margin-left: calc(-1 * var(--space-2));
+    opacity: 0;
+    transition:
+      grid-template-columns var(--duration-press) var(--ease),
+      margin-left var(--duration-press) var(--ease),
+      opacity var(--duration-leave) var(--ease);
+  }
+
+  .unfold > span {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  button:hover > .unfold,
+  button:focus-visible > .unfold {
+    grid-template-columns: 1fr;
+    margin-left: 0;
+    opacity: 1;
+    transition:
+      grid-template-columns var(--duration-medium) var(--ease-out),
+      margin-left var(--duration-medium) var(--ease-out),
+      opacity var(--duration-medium) var(--ease-out);
+  }
+}
+
 .inbox {
   display: grid;
   grid-template-columns: var(--size-folders) var(--size-list) minmax(0, 1fr) var(--size-rail);
@@ -1079,7 +1124,8 @@ button.folder[aria-pressed='true'] {
     padding-left: var(--space-2);
   }
 
-  .guidePage {
+  .guidePage,
+  .content:has(> .page) {
     padding: var(--space-6) var(--space-4);
   }
 

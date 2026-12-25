@@ -10,7 +10,7 @@ To see every component, state and token, and try them out, open [Storybook](http
 2. **Do not write new styles.** No new CSS files, no `style={}`, no `className` on a component. Components do not accept `className` or `style`.
 3. **Arrange the page with the shared layout classes** in `screens/layout.module.css`. The list is in [Page layout](#page-layout).
 4. **Never type a raw colour, size or font.** Use the names in `tokens/tokens.css`. Do not use the `--dls-` names in `tokens/respondio.css` directly. They hold the values measured in Respond.io.
-5. **One primary button on the screen at a time.** Everything else is `secondary` or `quiet`. The practice Inbox is the one exception: Send in the chat and Connect channel in the top bar are both primary.
+5. **One primary button on the screen at a time.** Everything else is `secondary` or `quiet`. The practice Inbox is the one exception: Send in the chat and Connect channel in the top bar are both primary. On any other screen with a `Conversation`, Send is the primary button, so the button that finishes the step is `secondary`.
 6. **If something is missing, stop and ask for it.** Do not build a one-off version. See [When something is missing](#when-something-is-missing).
 
 ## Start a screen
@@ -76,7 +76,7 @@ These classes only decide where things sit. They already work on desktop and pho
 
 The other classes in that file belong to the practice Inbox, the welcome pop-up and the product frame. Do not use them on normal pages.
 
-`screens/AppShell.tsx` adds the product frame, and `screens/ChannelPage.tsx` adds the WhatsApp column beside the setup steps. `src/App.tsx` puts them around a screen, so a new page does not add them itself. The frames, the welcome pop-up, the "Connect a channel" pop-up and the menus in the chat header are parts of the prototype's screens, not components. The Inbox folder rows are too. There is no pop-up component, so do not add a pop-up to a new screen. Two screens already draw their own, so a pop-up is the first candidate if the set grows.
+`screens/AppShell.tsx` adds the product frame and the space around a page, and `screens/ChannelPage.tsx` adds the WhatsApp column beside the setup steps. `src/App.tsx` puts them around a screen, so a new page does not add them itself. The frames, the welcome pop-up, the "Connect a channel" pop-up and the menus in the chat header are parts of the prototype's screens, not components. The Inbox folder rows are too. There is no pop-up component, so do not add a pop-up to a new screen. Two screens already draw their own, so a pop-up is the first candidate if the set grows.
 
 ## Tokens
 
@@ -107,6 +107,8 @@ Motion shows what just changed. Components already include it, so a new screen s
 | A step is done, a message arrives, a choice changes | Fade, sometimes with a small move | `--duration-medium` |
 | A checklist row opens | Height | `--duration-expand` |
 | The progress bar fills | Width | `--duration-fill` |
+
+The two icon-only buttons in the practice Inbox bar also unfold their name on hover and keyboard focus (`--duration-medium`, closing in `--duration-press`). They belong to that screen, not to `Button`, so do not copy them. A normal button always shows its name.
 
 Never make people wait for motion, and never move something that was already there when the screen opened. Loop only while something is happening, such as typing or connecting. The tokens turn motion off for people who ask their device for less motion.
 
@@ -280,6 +282,8 @@ Leave space above the control. On wide screens the guide covers what is there.
 
 **States:** waiting for a reply, reply box hover, reply box focus, with a guide, with controls, customer typing, with events, empty, disabled.
 
+**When the reader plays the customer**, for example to try an AI Agent, swap the sides: their messages are `from: 'team'`, so they appear on the right as "You", and the answers are `from: 'customer'`. Put the name of the one who answers in `contactName`, and "Practice chat" in both `channel` and `note`. Say above the chat who they are playing, because the box still says "Write a reply".
+
 It has its own `h2`, buttons and scrolling. One of its buttons is primary, so do not add another primary button beside it.
 
 ```tsx
@@ -320,6 +324,7 @@ It has its own `h2`, buttons and scrolling. One of its buttons is primary, so do
 
 - The "Back" at the top leaves the screen. "Back to step 1" goes back one step and keeps the answers.
 - When everything is finished, remove both and leave one primary button.
+- A step can ask two short questions. Give each its own `section` and `h2`, and put one Continue button after the last one.
 
 ## Warnings
 
@@ -327,21 +332,24 @@ There is no warning component. Until there is one:
 
 - Put the warning in a `text` paragraph next to the choice it is about, never in a `hint`.
 - Start with what to do or not do: "Do not delete anything yet."
-- Turn off the button that would let people carry on, and offer a safe choice.
+- If the choice cannot work, turn off the button that would let people carry on, and offer a safe choice.
+- If the choice is allowed but has a risk, show the warning and keep the button on. Do not add a second button to confirm it.
 
 ## Words
 
 - Write "Respond.io" with a capital R.
 - Use plain, short words. Say what is needed before people start.
 - Use sentence case for titles and buttons.
-- Say clearly when something is practice or not real.
+- Say clearly when something is practice or not real. If you make up sample text, such as opening hours, call it a sample on the screen.
+- When something was turned on, say on the finished screen how to turn it off, or ask if the brief does not say.
 - Do not guess who is reading. An owner or a teammate may open the same screen, so avoid words like "your boss".
 
 ## Behaviour every screen needs
 
 - **Status messages:** put changing text, such as "Copied", in a `p` with `role="status"` that is always on the page. Screen readers miss it if the whole element appears at once.
 - **When the title changes** after a step is finished, move focus to the `h1`. When only the step changes, move focus to that step's `h2`, which needs `tabIndex={-1}`.
-- **Progress:** save a result as soon as it happens, not when people press the next button. Keep what people did when they leave a screen and come back.
+- **Progress:** save a result as soon as it happens, not when people press the next button. Keep what people did when they leave a screen and come back: hold it in `src/App.tsx` and pass it to the screen as props. It does not need to survive a page reload.
+- **When a pressed button disappears**, move focus to the text or heading that replaced it.
 - **Back:** return people to the screen they came from, and name that screen on the button if there is more than one.
 - **Waiting:** show `loading` on the button that was pressed. Clear any timers when the screen closes.
 - **Keyboard:** everything must work with Tab, Enter and Space. The components already do this.
@@ -368,4 +376,6 @@ Do not work around it. Open a GitHub issue that says:
 2. Which component came closest, and what it could not do
 3. A sketch or screenshot, if you have one
 
-Until there is an answer, use the closest component as it is, or leave that part out.
+Until there is an answer, use the closest component as it is, or leave that part out. Say in your summary what you left out or changed.
+
+**Known gaps:** there is no text field, warning, pop-up or list where people can tick several items. For a name, offer a few suggestions with `OptionCard` and say that people cannot type their own yet.

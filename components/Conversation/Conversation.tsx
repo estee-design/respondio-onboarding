@@ -74,6 +74,8 @@ export function Conversation({
     if (!text || disabled) return;
     onSend?.(text);
     setDraft('');
+    // Send turns itself off once the box is empty, which would drop keyboard focus.
+    box.current?.focus({ preventScroll: true });
   };
 
   const onKeyDown = (event: KeyboardEvent) => {

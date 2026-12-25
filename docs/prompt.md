@@ -68,7 +68,7 @@ All components were later restyled to match Respond.io, and the screens moved in
 
 `components.md` now also covers screens with several steps, warnings, where focus goes when a step changes, when to use `text` or `hint`, the icon names, when to save progress, where Back goes, and words that fit every reader.
 
-The updated instructions have not been tested with a second new session yet.
+The updated instructions were then tested with another new session and a different screen. See [the second test](guide-test/README.md).
 
 ## Still open
 

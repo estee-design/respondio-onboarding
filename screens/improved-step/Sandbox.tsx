@@ -245,18 +245,27 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
           {connected ? 'Your channel is connected' : finished ? 'Well done! Connect your channel now' : 'Connect your channel now'}
         </h1>
       </div>
+      {/* With a mouse, the first two show only an icon and unfold their name on hover or keyboard focus. */}
       <div className={styles.practiceActions}>
         {!finished && !guiding && (
           <Button onClick={startGuide}>
             <Icon name="play" small />
-            <span className={styles.wideOnly}>Show guide</span>
-            <span className={styles.shortOnly}>Guide</span>
+            <span className={styles.unfold}>
+              <span>
+                <span className={styles.wideOnly}>Show guide</span>
+                <span className={styles.shortOnly}>Guide</span>
+              </span>
+            </span>
           </Button>
         )}
         <Button onClick={onLeave}>
           <Icon name="guide" small />
-          <span className={styles.wideOnly}>Onboarding checklist</span>
-          <span className={styles.shortOnly}>Checklist</span>
+          <span className={styles.unfold}>
+            <span>
+              <span className={styles.wideOnly}>Onboarding checklist</span>
+              <span className={styles.shortOnly}>Checklist</span>
+            </span>
+          </span>
         </Button>
         {!connected && (
           <Button variant="primary" onClick={onConnect}>
