@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { Button, Icon, type IconName } from '../../components';
 import styles from '../layout.module.css';
 import { LevelSelect } from './LevelSelect';
@@ -119,11 +119,17 @@ export const AgentPicture = () => (
   </div>
 );
 
+/** The browser accepts "name@company", but an invite needs a full address such as "name@company.com". */
+const isEmail = (input: HTMLInputElement) => input.validity.valid && /@.+\../.test(input.value);
+
+/** Invite is on once both fields are filled in. The email is only checked on Invite, so nobody sees an error while typing. */
 function InviteRow({ number, focus, onInvite }: { number: number; focus: boolean; onInvite: () => void }) {
+  const errorId = useId();
   const email = useRef<HTMLInputElement>(null);
-  const [emailReady, setEmailReady] = useState(false);
+  const [filled, setFilled] = useState(false);
+  const [wrong, setWrong] = useState(false);
   const [level, setLevel] = useState('');
-  const ready = emailReady && level !== '';
+  const ready = filled && level !== '';
   useEffect(() => {
     if (focus) email.current?.focus();
   }, [focus]);
@@ -131,16 +137,38 @@ function InviteRow({ number, focus, onInvite }: { number: number; focus: boolean
     <form
       className={styles.invite}
       aria-label={`Teammate ${number}`}
-      onInput={(event) => setEmailReady(event.currentTarget.checkValidity())}
+      noValidate
       onSubmit={(event) => {
         event.preventDefault();
-        if (ready) onInvite();
+        if (!ready || !email.current) return;
+        if (isEmail(email.current)) onInvite();
+        else {
+          setWrong(true);
+          email.current.focus();
+        }
       }}
     >
       <label className={styles.field}>
         Email Address
-        <input ref={email} type="email" placeholder="Email" autoComplete="off" required />
+        <input
+          ref={email}
+          type="email"
+          placeholder="Email"
+          autoComplete="off"
+          required
+          aria-invalid={wrong}
+          aria-describedby={wrong ? errorId : undefined}
+          onChange={({ target }) => {
+            setFilled(target.value.trim() !== '');
+            if (target.value.trim() === '' || isEmail(target)) setWrong(false);
+          }}
+        />
       </label>
+      {wrong && (
+        <p id={errorId} className={styles.fieldError}>
+          Enter a full email address, like name@company.com
+        </p>
+      )}
       <LevelSelect value={level} onChange={setLevel} />
       <Button type="submit" variant="primary" disabled={!ready} aria-label={`Invite teammate ${number}`}>
         Invite

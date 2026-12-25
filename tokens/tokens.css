@@ -14,6 +14,8 @@
   --color-text-on-guide-quiet: rgb(172 177 185);
   /* Darker than the button blue, which is too light for small text on grey. */
   --color-text-action: var(--dls-color-button-primary-on-hover);
+  /* Respond.io's red for text is too light for small text, so this is its darker button red. */
+  --color-text-error: var(--dls-color-button-danger-on-hover);
   --color-text-disabled: var(--dls-color-text-disabled);
 
   /* Colour: surfaces and lines */
@@ -26,6 +28,7 @@
   --color-border: var(--dls-color-border-default);
   --color-border-strong: var(--dls-color-border-strong);
   --color-border-hover: var(--dls-color-border-on-hover);
+  --color-border-error: var(--dls-color-border-danger);
 
   /* Colour: meaning */
   --color-action: var(--dls-color-button-primary);

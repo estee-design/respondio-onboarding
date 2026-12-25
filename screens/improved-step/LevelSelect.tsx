@@ -33,6 +33,8 @@ export function LevelSelect({ value, onChange }: { value: string; onChange: (lev
 
   const onKeyDown = (event: KeyboardEvent) => {
     const { key } = event;
+    // Leave browser shortcuts such as Ctrl+A alone.
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (key === 'Tab') {
       setOpen(false);
       return;

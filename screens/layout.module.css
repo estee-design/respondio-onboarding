@@ -679,6 +679,18 @@ html:has(.welcome[open]) {
   outline-color: transparent;
 }
 
+.field input[aria-invalid='true'] {
+  border-color: var(--color-border-error);
+}
+
+/* A row of its own, so the other field and the button stay in line. */
+.fieldError {
+  grid-row: 2;
+  margin: calc(var(--space-1) - var(--space-3)) 0 0;
+  color: var(--color-text-error);
+  font-size: var(--font-size-small);
+}
+
 .select {
   position: relative;
 }
@@ -1641,6 +1653,10 @@ button.folder[aria-pressed='true'] {
 
   .invite {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fieldError {
+    grid-row: auto;
   }
 
   .guideTop h1 {

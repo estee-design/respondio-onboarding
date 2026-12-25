@@ -36,6 +36,11 @@ button.row {
   cursor: pointer;
 }
 
+/* Drawn inside, so the ring does not stick out of the card. */
+button.row:focus-visible {
+  outline-offset: calc(-1 * var(--border-width));
+}
+
 button.row:hover .title {
   color: var(--color-text-action);
 }
