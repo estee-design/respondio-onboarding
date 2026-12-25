@@ -60,7 +60,6 @@ export function App() {
           onPractice={setPractice}
           guideDone={Number(practised) + Number(learned)}
           onConnect={connect}
-          onLeave={go('guide')}
           onFinish={() => setPractised(true)}
         />
       ) : (

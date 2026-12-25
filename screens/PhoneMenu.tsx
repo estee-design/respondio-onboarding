@@ -4,7 +4,7 @@ import { areas, guideSteps, type Area } from './AppShell';
 import styles from './layout.module.css';
 
 /** The side menu on phones: a button that opens the same areas over the whole screen. */
-export function PhoneMenu({ current, done, onConnect }: { current: Area; done: number; onConnect: () => void }) {
+export function PhoneMenu({ current, done }: { current: Area; done: number }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const close = () => dialog.current?.close();
@@ -54,17 +54,6 @@ export function PhoneMenu({ current, done, onConnect }: { current: Area; done: n
               )}
             </a>
           ))}
-          <button
-            type="button"
-            className={styles.menuItem}
-            onClick={() => {
-              close();
-              onConnect();
-            }}
-          >
-            <Icon name="link" />
-            Connect channel
-          </button>
         </nav>
       </dialog>
     </div>

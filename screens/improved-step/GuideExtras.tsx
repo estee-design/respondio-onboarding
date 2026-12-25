@@ -165,7 +165,7 @@ function InviteRow({ number, focus, onInvite }: { number: number; focus: boolean
         />
       </label>
       {wrong && (
-        <p id={errorId} className={styles.fieldError}>
+        <p id={errorId} className={styles.fieldError} role="alert">
           Enter a full email address, like name@company.com
         </p>
       )}

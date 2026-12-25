@@ -87,7 +87,7 @@ You only need tokens when changing a component or the shared layout. A new scree
 | Normal text, secondary text | `--color-text`, `--color-text-muted` |
 | Page background, card background | `--color-canvas`, `--color-surface` |
 | Lines between areas, lines around controls | `--color-border`, `--color-border-strong` |
-| Shadow under a card, under a pop-up, on a focused reply box | `--shadow-card`, `--shadow-popover`, `--shadow-focus` |
+| Shadow under a card, under a menu, under a pop-up, on a focused reply box | `--shadow-card`, `--shadow-menu`, `--shadow-popover`, `--shadow-focus` |
 | Main action, selected background | `--color-action`, `--color-action-soft` |
 | Blue text on white or grey | `--color-text-action` |
 | Finished | `--color-success`, `--color-success-soft` |
@@ -108,7 +108,7 @@ Motion shows what just changed. Components already include it, so a new screen s
 | A checklist row opens | Height | `--duration-expand` |
 | The progress bar fills | Width | `--duration-fill` |
 
-The two icon-only buttons in the practice Inbox bar also unfold their name on hover and keyboard focus (`--duration-medium`, closing in `--duration-press` once the pointer leaves both). On phones, all buttons in that bar stay icons, so the title fits. They belong to that screen, not to `Button`, so do not copy them. A normal button always shows its name.
+A button always shows its name. The one exception is the bar above the practice Inbox on phones: its buttons are icons only, so the title fits. Do not copy that.
 
 Never make people wait for motion, and never move something that was already there when the screen opened. Loop only while something is happening, such as typing or connecting. The tokens turn motion off for people who ask their device for less motion.
 
