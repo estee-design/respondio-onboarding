@@ -917,9 +917,10 @@ html:has(.welcome[open]) {
   font-weight: var(--font-weight-regular);
 }
 
-/* Close icons are dark, like the one in the welcome pop-up, so they do not compete with the blue actions. */
+/* Close and menu icons are dark, like the one in the welcome pop-up, so they do not compete with the blue actions. */
 .contactTop button,
-.toast button {
+.toast button,
+.phoneMenu button {
   --color-text-action: var(--color-text);
   --color-action-pressed: var(--color-text);
 }
@@ -1602,8 +1603,10 @@ button.folder[aria-pressed='true'] {
     flex: 1;
   }
 
+  /* The icon, not the press area around it, lines up with the edge of the cards. */
   .guideTop .phoneMenu {
     align-self: start;
+    margin-right: calc(var(--space-3) * -1);
   }
 
   .guideTop .progress {
@@ -1639,7 +1642,7 @@ button.folder[aria-pressed='true'] {
 
   /* Keeps the close button where the menu button was. */
   .guidePage .menuTop {
-    padding: var(--space-4);
+    padding: var(--space-4) var(--space-1) var(--space-4) var(--space-4);
   }
 
   .welcomeBody {

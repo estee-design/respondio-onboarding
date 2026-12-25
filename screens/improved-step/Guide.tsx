@@ -42,7 +42,7 @@ export function Guide({ practised, seen, learned, onOpenSandbox, onPractiseAgain
           <h1 className={styles.title} tabIndex={-1}>
             <span aria-hidden="true">👋 </span>Hello! Let’s get started.
           </h1>
-          <PhoneMenu current="guide" done={done} />
+          <PhoneMenu current="guide" done={done} plain />
           <div className={styles.progress}>
             <progress value={Number(seen) + Number(learned)} max={guideSteps} aria-label="Steps done" />
             <span>{done} of {guideSteps}</span>
