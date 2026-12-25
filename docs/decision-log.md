@@ -163,7 +163,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** These were the most useful parts of the Inbox in the first run, and shorter guides are finished more often.
 - **Evidence:** Chameleon's 2025 data shows 72% completion for three-step tours, 74% for four steps and 16% for seven or more. [Source](https://www.chameleon.io/blog/mastering-product-tours)
 - **Still uncertain:** Chameleon sells tour software, and its data covers tours in general, not sandboxes.
-- **Changed later:** The guide now has five steps, to match Respond.io's own tour. See decision 31.
+- **Changed later:** The guide grew to five steps (decision 31), and now has four (decision 34).
 
 ## 16. Make the sandbox work fully on a phone, in the browser
 
@@ -350,6 +350,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - The other two chats are grey placeholders, so only one chat asks for attention.
 - **Trade-off:** Two more steps than before, and people must finish or skip the guide before exploring.
 - **Still uncertain:** The completion figures in decision 15 cover three, four and seven or more steps. They don't tell us how five steps would do.
+- **Changed later:** The "close" step was removed, so the guide has four steps. See decision 34.
 
 ## 32. Use small motions to show what changed
 
@@ -374,5 +375,27 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - Shown as grey placeholders: Collaborations, Incoming Calls, Create AI Agent and the icons on the right.
   - The top bar has one message, "Connect your channel now", with a button to do it.
   - "Skip" and "Back" in the guide are quieter, so "Next" stands out.
-  - The guide page has a solid green tick and a blue progress bar. The Resources list is gone, and with it the only Help Center link.
+  - The guide page has a solid green tick. The Resources list is gone, and with it the only Help Center link.
 - **Trade-off:** It looks less like the full product. Only the line under the customer's name and the first guide now say that this is practice.
+
+## 34. Remove "Close" from the sandbox and the guide
+
+- **Date:** 2026-12-25
+- **Updates:** decision 31
+- **Strength:** Judgement
+- **Decision:** The sandbox has no Close button. The guide has four steps: reply, assign, contact details and lifecycle stage.
+- **Why:** Closing a chat is not a core function to show in the sandbox. A new owner first wants to see how to answer and organise customers.
+- **Evidence:** In the Chameleon data in decision 15, four-step tours had a 74% completion rate. This is general data about product tours, not a test of this guide.
+- **Trade-off:** The guide no longer matches all five steps of Respond.io's own tour.
+
+## 35. After the guide, invite people to connect a channel
+
+- **Date:** 2026-12-25
+- **Strength:** Judgement
+- **Decision:** When people finish the guide, a pop-up invites them to connect a channel to unlock more, such as calls and AI Agents.
+- **Why:** At this point they have just seen the product work, so the next step has a clear reason.
+- **How it works:**
+  - It uses the style of Respond.io's own tour.
+  - It opens once per visit, after the last task or "Got it!". It does not open after Skip, so people who chose to leave the guide are not interrupted.
+  - "Connect channel" is always the main button in the top bar, so people can also go there at any time.
+  - "Try again" was removed. People can practise again from the guide page.
