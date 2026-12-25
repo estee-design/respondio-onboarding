@@ -30,7 +30,7 @@ export interface GuideProps {
 export function Guide({ practised, connected, seen, onOpenSandbox, onPractiseAgain, onConnect }: GuideProps) {
   const done = Number(practised) + Number(connected);
   return (
-    <AppShell current="guide" done={done}>
+    <AppShell current="guide" connected={connected} done={done}>
       <main className={styles.guidePage}>
         <div className={styles.guideTop}>
           <h1 className={styles.title} tabIndex={-1}>

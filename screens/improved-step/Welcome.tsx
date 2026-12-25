@@ -67,7 +67,7 @@ export function Welcome({ onOpenSandbox, onClose }: { onOpenSandbox: () => void;
         </div>
       </div>
       <footer className={styles.welcomeActions}>
-        <p className={styles.welcomeNote}>New here? Answer a practice customer first. No channel needed.</p>
+        <p className={styles.welcomeNote}>New here? Try out our all-in-one Inbox</p>
         <Button onClick={onClose}>Onboarding checklist</Button>
         <Button variant="primary" onClick={onOpenSandbox}>
           Explore now

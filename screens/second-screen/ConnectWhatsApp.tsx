@@ -39,13 +39,15 @@ const numberStatus: Record<NumberChoice, string> = {
 export interface ConnectWhatsAppProps {
   /** True when WhatsApp is already connected, so coming back does not start over. */
   connected: boolean;
+  /** Where Back goes, so the button can name it. */
+  from: 'guide' | 'inbox';
   onBack: () => void;
   /** Called as soon as the connection works, however people leave the screen after that. */
   onConnected: () => void;
   onDone: () => void;
 }
 
-export function ConnectWhatsApp({ connected, onBack, onConnected, onDone }: ConnectWhatsAppProps) {
+export function ConnectWhatsApp({ connected, from, onBack, onConnected, onDone }: ConnectWhatsAppProps) {
   const [step, setStep] = useState<Step>(connected ? 'finished' : 1);
   const [choice, setChoice] = useState<NumberChoice | null>(null);
   const [copyStatus, setCopyStatus] = useState('');
@@ -102,7 +104,7 @@ export function ConnectWhatsApp({ connected, onBack, onConnected, onDone }: Conn
         <div className={styles.back}>
           <Button variant="quiet" onClick={onBack}>
             <Icon name="back" small />
-            Back
+            {from === 'guide' ? 'Back to the checklist' : 'Back to the Inbox'}
           </Button>
         </div>
       )}

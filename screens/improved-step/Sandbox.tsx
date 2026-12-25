@@ -396,7 +396,7 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
   );
 
   return (
-    <AppShell current="inbox" done={guideDone} banner={practiceBar}>
+    <AppShell current="inbox" connected={connected} done={guideDone} banner={practiceBar}>
       {prompting && <ConnectPrompt onConnect={onConnect} onClose={() => setPrompting(false)} />}
       <main ref={inbox} className={styles.inbox} data-view={view} tabIndex={-1}>
         <section className={styles.folders} aria-labelledby="folders-heading">

@@ -3,11 +3,10 @@ import { AppShell } from '../screens/AppShell';
 import { ChannelPage } from '../screens/ChannelPage';
 import { Guide } from '../screens/improved-step/Guide';
 import { Sandbox, startingPractice } from '../screens/improved-step/Sandbox';
-import { Setup } from '../screens/improved-step/Setup';
 import { Welcome } from '../screens/improved-step/Welcome';
 import { ConnectWhatsApp } from '../screens/second-screen/ConnectWhatsApp';
 
-const screens = ['welcome', 'guide', 'inbox', 'setup', 'connect'] as const;
+const screens = ['welcome', 'guide', 'inbox', 'connect'] as const;
 type Screen = (typeof screens)[number];
 
 const readScreen = (): Screen => {
@@ -21,15 +20,17 @@ export function App() {
   const [practised, setPractised] = useState(false);
   const [connected, setConnected] = useState(false);
   const [practice, setPractice] = useState(startingPractice);
-  /** Where people opened the setup from, so Back returns them there. */
-  const [setupFrom, setSetupFrom] = useState<'guide' | 'inbox'>('inbox');
+  /** The last area people were in, so Back in the connection steps returns them there. */
+  const [cameFrom, setCameFrom] = useState<'guide' | 'inbox'>(readScreen() === 'inbox' ? 'inbox' : 'guide');
   const guideDone = Number(practised) + Number(connected);
   const [seen, setSeen] = useState({ practised: false, connected: false });
   const onGuide = screen === 'welcome' || screen === 'guide';
 
   useEffect(() => {
     const onChange = () => {
-      setScreen(readScreen());
+      const next = readScreen();
+      setScreen(next);
+      if (next === 'guide' || next === 'inbox') setCameFrom(next);
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onChange);
@@ -52,11 +53,6 @@ export function App() {
     window.location.hash = next;
   };
 
-  const openSetup = (from: 'guide' | 'inbox') => () => {
-    setSetupFrom(from);
-    go('setup')();
-  };
-
   if (screen === 'inbox') {
     return (
       <Sandbox
@@ -64,30 +60,27 @@ export function App() {
         onPractice={setPractice}
         guideDone={guideDone}
         connected={connected}
-        onConnect={openSetup('inbox')}
+        onConnect={go('connect')}
         onLeave={go('guide')}
         onFinish={() => setPractised(true)}
       />
     );
   }
-  if (screen === 'setup' || screen === 'connect') {
+  if (screen === 'connect') {
     return (
-      <AppShell done={guideDone}>
+      <AppShell current="connect" done={guideDone} connected={connected}>
         <ChannelPage>
-          {screen === 'setup' ? (
-            <Setup from={setupFrom} onBack={go(setupFrom)} onConnect={go('connect')} />
-          ) : (
-            <ConnectWhatsApp
-              connected={connected}
-              onBack={go('setup')}
-              onConnected={() => {
-                setConnected(true);
-                // The guide does not start by itself in a connected Inbox.
-                setPractice((now) => ({ ...now, guiding: false }));
-              }}
-              onDone={go('inbox')}
-            />
-          )}
+          <ConnectWhatsApp
+            connected={connected}
+            from={cameFrom}
+            onBack={go(cameFrom)}
+            onConnected={() => {
+              setConnected(true);
+              // The guide does not start by itself in a connected Inbox.
+              setPractice((now) => ({ ...now, guiding: false }));
+            }}
+            onDone={go('inbox')}
+          />
         </ChannelPage>
       </AppShell>
     );
@@ -103,7 +96,7 @@ export function App() {
           setPractice(startingPractice());
           go('inbox')();
         }}
-        onConnect={openSetup('guide')}
+        onConnect={go('connect')}
       />
       {screen === 'welcome' && <Welcome onOpenSandbox={go('inbox')} onClose={go('guide')} />}
     </>

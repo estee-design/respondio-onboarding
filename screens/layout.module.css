@@ -431,7 +431,7 @@ a.area:hover {
 }
 
 .play {
-  padding: var(--space-8) calc(var(--space-12) + var(--space-1));
+  padding: var(--space-4) var(--space-6);
   border-radius: var(--radius-small);
   background: var(--color-action);
   color: var(--color-text-on-action);
