@@ -1,6 +1,8 @@
 # The prompt for the second screen
 
-The second screen is [`screens/second-screen/ConnectWhatsApp.tsx`](../screens/second-screen/ConnectWhatsApp.tsx). It is for the admin who was asked to connect WhatsApp after the owner tried the sandbox.
+The second screen is [`screens/second-screen/ConnectWhatsApp.tsx`](../screens/second-screen/ConnectWhatsApp.tsx). It is for the person who connects WhatsApp after the owner tried the sandbox: usually an admin, sometimes the owner.
+
+To see it in the prototype, press Connect channel, choose "I will do it", then Connect WhatsApp.
 
 **Tool:** Claude Code, in a new session that had not seen this project. It was told to read only [`components.md`](components.md), and it reported that it did not open the component source.
 
@@ -54,13 +56,22 @@ When you finish, run "npm run typecheck" and "npm run check:tokens" and fix any 
 | "Back" still showed after WhatsApp was connected | The instructions did not cover finished screens | Removed it, and added the rule |
 | "Open the Inbox" opened the practice Inbox without saying so | The tool could not know where the button leads | The note beside the button now says it |
 
+| The screen said "your boss" to everyone | The prompt only described an admin, but the owner can also choose "I will do it" | The words now fit both. Added a rule to the guide |
+| The connection was forgotten when people left without pressing "Open the Inbox" | The prompt asked for one callback, on that button | The screen now reports the connection as soon as it works, and stays finished when people come back. Added a rule to the guide |
+
+The last two came from checking the whole flow later, not from the first review.
+
+## How it held up when the design changed
+
+All components were later restyled to match Respond.io, and the screens moved into the product's frame. This screen needed 13 new lines and 11 removed ones in that work: its old header became a Back button with an icon, and its list moved into a callout. Its buttons, choices and steps changed without touching the screen, because their styles live in the components and tokens.
+
 ## What this changed in the instructions
 
-`components.md` now also covers screens with several steps, warnings, where focus goes when a step changes, and when to use `text` or `hint`.
+`components.md` now also covers screens with several steps, warnings, where focus goes when a step changes, when to use `text` or `hint`, the icon names, when to save progress, where Back goes, and words that fit every reader.
 
 The updated instructions have not been tested with a second new session yet.
 
 ## Still open
 
 - A warning component. For now, warnings are plain text. If more screens need them, it is worth adding one.
-- A way to tick several items, so the message to the boss could list only what is missing.
+- A way to tick several items, so the message asking for help could list only what is missing.

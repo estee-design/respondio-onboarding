@@ -10,7 +10,7 @@ To see every component, state and token, and try them out, open [Storybook](http
 2. **Do not write new styles.** No new CSS files, no `style={}`, no `className` on a component. Components do not accept `className` or `style`.
 3. **Arrange the page with the shared layout classes** in `screens/layout.module.css`. The list is in [Page layout](#page-layout).
 4. **Never type a raw colour, size or font.** Use the names in `tokens/tokens.css`. Do not use the `--dls-` names in `tokens/respondio.css` directly. They hold the values measured in Respond.io.
-5. **One primary button on the screen at a time.** Everything else is `secondary` or `quiet`.
+5. **One primary button on the screen at a time.** Everything else is `secondary` or `quiet`. The practice Inbox is the one exception: Send in the chat and Connect channel in the top bar are both primary.
 6. **If something is missing, stop and ask for it.** Do not build a one-off version. See [When something is missing](#when-something-is-missing).
 
 ## Start a screen
@@ -76,7 +76,7 @@ These classes only decide where things sit. They already work on desktop and pho
 
 The other classes in that file belong to the practice Inbox, the welcome pop-up and the product frame. Do not use them on normal pages.
 
-`screens/AppShell.tsx` adds the product frame, and `screens/ChannelPage.tsx` adds the WhatsApp column beside the setup steps. `src/App.tsx` puts them around a screen, so a new page does not add them itself. The frames and the welcome pop-up are parts of the prototype's screens, not components.
+`screens/AppShell.tsx` adds the product frame, and `screens/ChannelPage.tsx` adds the WhatsApp column beside the setup steps. `src/App.tsx` puts them around a screen, so a new page does not add them itself. The frames, the welcome pop-up, the "Connect a channel" pop-up and the menus in the chat header are parts of the prototype's screens, not components. There is no pop-up component, so do not add a pop-up to a new screen.
 
 ## Tokens
 
@@ -112,7 +112,17 @@ Never make people wait for motion, and never move something that was already the
 
 ## Icons
 
-Every icon comes from [Tabler Icons](https://tabler.io/icons) through `Icon`, by name: `<Icon name="back" />`. To add one, add it to the list in `components/Icon/Icon.tsx`. Icons are always decorative, so the control needs its own text or `aria-label`. Channel logos use `ChannelIcon`.
+Every icon comes from [Tabler Icons](https://tabler.io/icons) through `Icon`, by name: `<Icon name="back" />`. Use `small` next to text.
+
+| For | Names |
+| --- | --- |
+| Moving around | `back`, `next`, `down`, `close` |
+| Actions | `play`, `send`, `sparkle`, `link`, `phone` |
+| Status | `tick`, `ticks`, `circle-tick`, `circle-tick-filled`, `info` |
+| People and chats | `person`, `people`, `mine`, `contacts`, `chat`, `inbox`, `agent` |
+| Product areas | `guide`, `broadcast`, `workflow`, `reports` |
+
+To add one, add it to the list in `components/Icon/Icon.tsx`. Icons are always decorative, so the control needs its own text or `aria-label`. Channel logos use `ChannelIcon`.
 
 ## Components
 
@@ -124,7 +134,7 @@ Every icon comes from [Tabler Icons](https://tabler.io/icons) through `Icon`, by
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `children` | text | required | Start with a verb: "Open the sandbox" |
+| `children` | text, with an optional `Icon` | required | Start with a verb: "Open the sandbox". A button with only an icon needs an `aria-label` |
 | `variant` | `primary`, `secondary`, `quiet` | `secondary` | `primary` is the one main action. `quiet` is for low-priority actions, such as Back |
 | `loading` | boolean | `false` | Shows a spinner, blocks presses and keeps keyboard focus. Change the label too: "Connecting" |
 | `disabled` | boolean | `false` | Say nearby why it is off, in a `hint` |
@@ -158,7 +168,7 @@ It also accepts normal button attributes, such as `onClick` and `aria-label`.
 | `status` | `todo`, `current`, `done` | `todo` | Only one item is `current` at a time |
 | `size` | `regular`, `compact` | `regular` | `compact` is a one-line progress row. On phones only the current one shows its name |
 | `picture` | decorative content | none | Shown beside the detail on wide screens. Regular size only |
-| `action` | `Button`s | none | Only on the `current` item. Regular size only. Buttons only, not other content |
+| `action` | `Button`s | none | Regular size only. Buttons only, not other content. Primary on the `current` item, secondary on the others, such as "Practise again" on a finished one |
 
 **States:** not started, current, done, each in both sizes. Regular items with a `detail` or `action` open and close. The current one starts open.
 
@@ -324,11 +334,14 @@ There is no warning component. Until there is one:
 - Use plain, short words. Say what is needed before people start.
 - Use sentence case for titles and buttons.
 - Say clearly when something is practice or not real.
+- Do not guess who is reading. An owner or a teammate may open the same screen, so avoid words like "your boss".
 
 ## Behaviour every screen needs
 
 - **Status messages:** put changing text, such as "Copied", in a `p` with `role="status"` that is always on the page. Screen readers miss it if the whole element appears at once.
 - **When the title changes** after a step is finished, move focus to the `h1`. When only the step changes, move focus to that step's `h2`, which needs `tabIndex={-1}`.
+- **Progress:** save a result as soon as it happens, not when people press the next button. Keep what people did when they leave a screen and come back.
+- **Back:** return people to the screen they came from, and name that screen on the button if there is more than one.
 - **Waiting:** show `loading` on the button that was pressed. Clear any timers when the screen closes.
 - **Keyboard:** everything must work with Tab, Enter and Space. The components already do this.
 

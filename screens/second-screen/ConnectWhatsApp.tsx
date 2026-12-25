@@ -23,7 +23,7 @@ const appNumberNeeds = [
   'WhatsApp Business app version 2.24.17 or later, already used to chat with customers',
 ];
 
-const bossMessage = (needs: string[]) => `Hi, I am connecting our WhatsApp to Respond.io. I am missing some of what I need. Can you help me get these?
+const helpMessage = (needs: string[]) => `Hi, I am connecting our WhatsApp to Respond.io. I am missing some of what I need. Can you help me get these?
 
 ${needs.map((need) => `- ${need}`).join('\n')}
 
@@ -33,7 +33,7 @@ const numberStatus: Record<NumberChoice, string> = {
   new: 'You can continue with this number.',
   app: 'You can continue and keep using the app. Meta checks how the number has been used before it approves the connection.',
   personal:
-    'Do not delete anything yet. This number only works here after its personal WhatsApp account is deleted, and its chats can be lost. Ask your boss first, or choose another number to continue.',
+    'Do not delete anything yet. This number only works here after its personal WhatsApp account is deleted, and its chats can be lost. Check with everyone who uses it first, or choose another number to continue.',
 };
 
 export interface ConnectWhatsAppProps {
@@ -81,10 +81,10 @@ export function ConnectWhatsApp({ connected, onBack, onConnected, onDone }: Conn
 
   async function copyMessage() {
     try {
-      await navigator.clipboard.writeText(bossMessage(needs));
-      setCopyStatus('Message copied. Paste it into a chat or email to your boss.');
+      await navigator.clipboard.writeText(helpMessage(needs));
+      setCopyStatus('Message copied. Paste it into a chat or email to someone who can help.');
     } catch {
-      setCopyStatus('Could not copy the message. Send your boss the list above instead.');
+      setCopyStatus('Could not copy the message. Send the list above instead.');
     }
   }
 
@@ -153,7 +153,7 @@ export function ConnectWhatsApp({ connected, onBack, onConnected, onDone }: Conn
               />
               <OptionCard
                 title="A number on a personal WhatsApp account"
-                detail="Check with your boss before you use this one."
+                detail="Read the warning before you use this one."
                 selected={choice === 'personal'}
                 onSelect={() => setChoice('personal')}
               />
@@ -181,12 +181,12 @@ export function ConnectWhatsApp({ connected, onBack, onConnected, onDone }: Conn
                 ))}
               </ul>
             </div>
-            <p className={styles.text}>Missing something? Copy a message that asks your boss for it.</p>
+            <p className={styles.text}>Missing something? Copy a message that asks for it.</p>
             <div className={styles.actions}>
               <Button variant="primary" onClick={() => goTo(3)}>
                 I have everything
               </Button>
-              <Button onClick={copyMessage}>Copy message for my boss</Button>
+              <Button onClick={copyMessage}>Copy message</Button>
               <Button variant="quiet" onClick={() => goTo(1)}>
                 Back to step 1
               </Button>

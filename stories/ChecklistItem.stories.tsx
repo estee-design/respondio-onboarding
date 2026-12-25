@@ -34,7 +34,7 @@ export const TryIt: Story = {
   ),
 };
 
-/** Done, current and not started. Only the current step has a button. */
+/** Done, current and not started. The current step has the primary button. */
 export const Regular: Story = {
   render: () => (
     <ol className={styles.list}>
