@@ -418,3 +418,16 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Decision:** A second "Connect channel" button sits at the bottom of the Inbox side column. The main one stays in the top bar.
 - **Why:** People can go to the real setup from where they are looking, at any time during practice.
 - **Trade-off:** The side column is hidden on screens 1280px wide or less, so the top bar button has to stay. On wider screens the same action appears twice, so the one in the side column is less prominent.
+
+## 38. Make the phone version easier to move around
+
+- **Date:** 2026-12-25
+- **Updates:** decision 16
+- **Strength:** Judgement
+- **Decision:** On phones, remove the "Chats" and "Chat" bar at the bottom. A back arrow in the chat opens the chat list instead.
+- **Why:** The phone version was hard to navigate when I reviewed it. Chat apps already use a back arrow, so owners who sell through chat know it.
+- **Options considered:** a new bottom menu; a back arrow. The bar had just been removed to keep the screen simple, so a new menu would undo that.
+- **What else changed:**
+  - The Inbox top bar takes one row on most phones. Its title repeated the "Connect channel" button, so only screen readers read it until a channel is connected.
+  - The checklist has an "Inbox" button on phones, because phones have no side menu.
+  - `Conversation` has one new option, `onBack`. The set stays at five components.
