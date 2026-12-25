@@ -269,6 +269,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Options considered:** a new warning component; small grey hint text; normal-size text.
 - **Why:** The AI tool used small grey text, which was too weak for a warning about deleting an account. Only one screen needs a warning today, and a new component should serve at least two.
 - **Still open:** Add a warning component if another screen needs one.
+- **Changed later:** Small supporting parts, such as the menu and pop-up, were added under the five main components. See decision 52.
 
 ## 25. Fix shared faults in the component, not in the screen
 
@@ -460,6 +461,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Touch screens:** Larger touch screens keep the names, because they can't hover. Phones show icons only. See decision 46.
 - **Trade-off:** People using a mouse have to hover to read the names.
 - **Still uncertain:** The timings (200ms to open, 120ms to close) are our own.
+- **Changed later:** The buttons no longer open on hover. "Onboarding checklist" was removed from the bar, and "Show guide" always shows its name, except on phones. See decision 50.
 
 ## 42. Test the component guide a second time
 
@@ -485,6 +487,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - "Back" in the setup returns to the checklist or the Inbox.
   - The welcome pop-up now says "New here? Try out our all-in-one Inbox", and its play button is smaller.
 - **Changed later:** The setup steps are out of the prototype too. See decision 44.
+- **Changed later:** "Connect channel" was removed from the left menu. See decision 50.
 
 ## 44. The prototype only covers the fix for Issue 1
 
@@ -516,3 +519,72 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Decision:** On phones, the Inbox top bar shows its title, "Connect your channel now". Its buttons are icons only.
 - **Why:** The title tells people what to do next. There isn't room on a phone for both the title and the button names.
 - **Trade-off:** Phones can't hover, so people don't see the button names. Screen readers still read them.
+- **Changed later:** The title is now "Connect your channel now to unlock more features". See decision 50.
+- **Changed later:** The icon buttons were replaced: pressing the bar itself is now "Connect channel". See decision 51.
+
+## 47. Draw the access level list to match Respond.io
+
+- **Date:** 2026-12-25
+- **Strength:** Evidence
+- **Decision:** The Access Level list in "Invite teammates" follows a screenshot of the real product. It is drawn for this screen, and it works with the keyboard.
+- **Why:** The browser's own list can't be styled to match.
+- **Trade-off:** It is one more part to maintain. It belongs to this screen only and is not one of the five components.
+
+## 48. Make the blue focus ring less prominent
+
+- **Date:** 2026-12-25
+- **Strength:** Judgement
+- **Decision:** The active blue ring is thinner everywhere: 1px instead of 2px. Fields show only a blue border, and the guide's highlight is thinner too.
+- **Why:** The thick ring drew too much attention.
+- **Accessibility:** The ring stays full blue, so people using a keyboard can still find it.
+- **Trade-off:** A thinner ring is harder to see than a thick one.
+
+## 49. In "Invite teammates", always show the next step
+
+- **Date:** 2026-12-25
+- **Strength:** Judgement, with a known design principle
+- **Decision:** The "Invite" button turns on once an email is typed and an access level is chosen. The email is checked only when people press "Invite".
+- **If the email is not valid:** The box turns red, and a message under it shows what a full address looks like. People can keep typing in the same box.
+- **Why:** People should always know what to do next, and not get stuck in the middle. In Respond.io's own form, the box turns red on the first click and stays red until the email format is right.
+- **Principle:** The closest match is "Help users recognize, diagnose, and recover from errors", number 9 in [Nielsen's usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/).
+- **Trade-off:** People only find out about a wrong email after pressing "Invite".
+- **Also changed:** "Select access level" is only the empty text of the field, not one of the choices.
+
+## 50. Simplify the practice Inbox after a review
+
+- **Date:** 2026-12-25
+- **Updates:** decisions 41, 43, 45 and 46
+- **Strength:** Judgement
+- **Decision:** Remove what repeats or does nothing, and make the rest clearer.
+- **What changed, with our reasons:**
+  - The top bar says "Connect your channel now to unlock more features". It now gives people a reason to connect.
+  - The "Onboarding checklist" button is gone from the top bar. The side menu and the phone menu still lead there.
+  - "Show guide" always shows its name, except on phones. People don't have to hover to find out what it does.
+  - "Connect channel" is gone from the side menu and the phone menu. It stays in the top bar and under the folders.
+  - The "Open, Newest" and "Unreplied" row is gone, because it did nothing here.
+  - Contact details close with an icon at the top instead of a button at the bottom.
+  - Menus have a softer shadow. The value is our own, not Respond.io's.
+  - The short message sits just below the top bar, so it no longer covers it.
+- **Trade-off:** The short message covers part of the chat header for about 5 seconds.
+
+## 51. On phones, make the whole top bar the "Connect channel" button
+
+- **Date:** 2026-12-25
+- **Updates:** decision 46
+- **Strength:** Judgement
+- **Decision:** On phones, the bar above the Inbox shows only its message and the menu button. Pressing the bar itself is "Connect channel".
+- **Why (our reason):** The message and the action are in one place, with a large area to tap.
+- **Also changed:** "Explore now" brings back a guide that was skipped, because the bar no longer has a "Show guide" button on phones.
+
+## 52. Build every part of the screens from the component set
+
+- **Date:** 2026-12-25
+- **Updates:** decisions 24 and 27
+- **Strength:** Evidence
+- **Decision:** Nothing is hand-made in the screens any more. Everything comes from the components and tokens, and Storybook shows only what is used.
+- **Why:** The brief expects every component in the prototype to come from the component set. Some parts, such as menus and pop-ups, were still drawn inside the screens.
+- **What changed:**
+  - The five main components stay. Smaller parts moved into `components/`, such as the menu, text field, pop-ups, top bar and progress bar. Storybook groups them as "Supporting parts".
+  - Options that nothing used were removed.
+  - The token check now also fails if a screen has a hand-made control.
+- **Trade-off:** The brief asks for 3 to 5 components. There are five main ones, but the full set is now larger and takes more work to maintain.
