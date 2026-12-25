@@ -460,6 +460,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Touch screens:** Larger touch screens keep the names, because they can't hover. Phones show icons only. See decision 46.
 - **Trade-off:** People using a mouse have to hover to read the names.
 - **Still uncertain:** The timings (200ms to open, 120ms to close) are our own.
+- **Changed later:** The buttons no longer open on hover. "Onboarding checklist" was removed from the bar, and "Show guide" always shows its name, except on phones. See decision 50.
 
 ## 42. Test the component guide a second time
 
@@ -485,6 +486,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - "Back" in the setup returns to the checklist or the Inbox.
   - The welcome pop-up now says "New here? Try out our all-in-one Inbox", and its play button is smaller.
 - **Changed later:** The setup steps are out of the prototype too. See decision 44.
+- **Changed later:** "Connect channel" was removed from the left menu. See decision 50.
 
 ## 44. The prototype only covers the fix for Issue 1
 
@@ -516,6 +518,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Decision:** On phones, the Inbox top bar shows its title, "Connect your channel now". Its buttons are icons only.
 - **Why:** The title tells people what to do next. There isn't room on a phone for both the title and the button names.
 - **Trade-off:** Phones can't hover, so people don't see the button names. Screen readers still read them.
+- **Changed later:** The title is now "Connect your channel now to unlock more features". See decision 50.
 
 ## 47. Draw the access level list to match Respond.io
 
@@ -544,3 +547,20 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Principle:** The closest match is "Help users recognize, diagnose, and recover from errors", number 9 in [Nielsen's usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/). To be confirmed as the one I had in mind.
 - **Trade-off:** People only find out about a wrong email after pressing "Invite".
 - **Also changed:** "Select access level" is only the empty text of the field, not one of the choices.
+
+## 50. Simplify the practice Inbox after a review
+
+- **Date:** 2026-12-25
+- **Updates:** decisions 41, 43, 45 and 46
+- **Strength:** Judgement
+- **Decision:** Remove what repeats or does nothing, and make the rest clearer.
+- **What changed, with our reasons:**
+  - The top bar says "Connect your channel now to unlock more features". It now gives people a reason to connect.
+  - The "Onboarding checklist" button is gone from the top bar. The side menu and the phone menu still lead there.
+  - "Show guide" always shows its name, except on phones. People don't have to hover to find out what it does.
+  - "Connect channel" is gone from the side menu and the phone menu. It stays in the top bar and under the folders.
+  - The "Open, Newest" and "Unreplied" row is gone, because it did nothing here.
+  - Contact details close with an icon at the top instead of a button at the bottom.
+  - Menus have a softer shadow. The value is our own, not Respond.io's.
+  - The short message sits just below the top bar, so it no longer covers it.
+- **Trade-off:** The short message covers part of the chat header for about 5 seconds.
