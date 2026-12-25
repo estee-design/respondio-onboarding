@@ -178,7 +178,7 @@ The event names are based on assumption, `duration` is the time since the step b
 This prototype is a lite version of the idea. If with more time I would work on:
 
 - **Practice chats that match the business.** Use the sign-up answers to show examples from the owner’s own industry.
-- **Validate the sandbox idea.** Watch a few small business owners use it, see where they get stuck, and improve it from there.
+- **Validate the sandbox idea.** Watch a few new users use it, see where they get stuck, and improve it from there.
 - **Try more of the product.** Test more features myself, such as AI Agents and templates, to see which ones are worth adding to the sandbox.
 - **Connect more channels.** Go through the setup for channels other than WhatsApp, to see what else could be improved in the onboarding flow.
 - **A shorter sign-up (Issue 3).** Ask only what is needed to start, and the rest later.

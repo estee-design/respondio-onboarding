@@ -55,7 +55,6 @@ When you finish, run "npm run typecheck" and "npm run check:tokens" and fix any 
 | Keyboard focus was lost when "Continue to Meta" started loading | A fault in `Button`, not in the screen | `Button` now keeps focus while loading. Every screen that uses it gets the fix |
 | "Back" still showed after WhatsApp was connected | The instructions did not cover finished screens | Removed it, and added the rule |
 | "Open the Inbox" opened the practice Inbox without saying so | The tool could not know where the button leads | The note beside the button now says it |
-
 | The screen said "your boss" to everyone | The prompt only described an admin, but the owner can also choose "I will do it" | The words now fit both. Added a rule to the guide |
 | The connection was forgotten when people left without pressing "Open the Inbox" | The prompt asked for one callback, on that button | The screen now reports the connection as soon as it works, and stays finished when people come back. Added a rule to the guide |
 
