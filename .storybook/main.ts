@@ -12,6 +12,7 @@ const config: StorybookConfig = {
         'Choices',
         'Progress and guidance',
         'Messaging',
+        'Second screen',
         'Foundations',
         ['Colours', 'Type'],
       ],

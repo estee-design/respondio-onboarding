@@ -2,7 +2,7 @@
 
 The second screen is [`screens/second-screen/ConnectWhatsApp.tsx`](../screens/second-screen/ConnectWhatsApp.tsx). It is for the person who connects WhatsApp after the owner tried the sandbox: usually an admin, sometimes the owner.
 
-To see it in the prototype, press Connect channel, choose "I will do it", then Connect WhatsApp.
+To see and use it, open [Second screen in Storybook](https://respondio-onboarding-sandy.vercel.app/storybook/?path=/docs/second-screen-connect-whatsapp--docs). It is not part of the prototype's flow, which stays in the practice Inbox. There, Connect channel only says that it is not in this prototype.
 
 **Tool:** Claude Code, in a new session that had not seen this project. It was told to read only [`components.md`](components.md), and it reported that it did not open the component source.
 
@@ -55,7 +55,7 @@ When you finish, run "npm run typecheck" and "npm run check:tokens" and fix any 
 | Keyboard focus was lost when "Continue to Meta" started loading | A fault in `Button`, not in the screen | `Button` now keeps focus while loading. Every screen that uses it gets the fix |
 | "Back" still showed after WhatsApp was connected | The instructions did not cover finished screens | Removed it, and added the rule |
 | "Open the Inbox" opened the practice Inbox without saying so | The tool could not know where the button leads | The note beside the button now says it |
-| The screen said "your boss" to everyone | The prompt only described an admin, but the owner can also choose "I will do it" | The words now fit both. Added a rule to the guide |
+| The screen said "your boss" to everyone | The prompt only described an admin, but the owner can open the same screen | The words now fit both. Added a rule to the guide |
 | The connection was forgotten when people left without pressing "Open the Inbox" | The prompt asked for one callback, on that button | The screen now reports the connection as soon as it works, and stays finished when people come back. Added a rule to the guide |
 
 The last two came from checking the whole flow later, not from the first review.
@@ -68,7 +68,7 @@ All components were later restyled to match Respond.io, and the screens moved in
 
 `components.md` now also covers screens with several steps, warnings, where focus goes when a step changes, when to use `text` or `hint`, the icon names, when to save progress, where Back goes, and words that fit every reader.
 
-The updated instructions have not been tested with a second new session yet.
+The updated instructions were then tested with another new session and a different screen. See [the second test](guide-test/README.md).
 
 ## Still open
 

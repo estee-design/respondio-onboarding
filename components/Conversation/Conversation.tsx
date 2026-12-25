@@ -20,6 +20,8 @@ export interface ConversationProps {
   note?: string;
   /** The mark of the channel, shown on the customer's circle and in the reply box. */
   channelIcon?: ReactNode;
+  /** Adds a back arrow on phones, where the chat list is a separate view. */
+  onBack?: () => void;
   /** Controls for this chat, shown at the right of the header. */
   controls?: ReactNode;
   messages: Message[];
@@ -39,6 +41,7 @@ export function Conversation({
   channel,
   note,
   channelIcon,
+  onBack,
   controls,
   messages,
   typing = false,
@@ -71,6 +74,8 @@ export function Conversation({
     if (!text || disabled) return;
     onSend?.(text);
     setDraft('');
+    // Send turns itself off once the box is empty, which would drop keyboard focus.
+    box.current?.focus({ preventScroll: true });
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -83,6 +88,13 @@ export function Conversation({
   return (
     <section className={styles.conversation} aria-labelledby={`${id}-name`}>
       <header className={styles.header}>
+        {onBack && (
+          <span className={styles.back}>
+            <Button variant="quiet" aria-label="Back to chats" onClick={onBack}>
+              <Icon name="back" />
+            </Button>
+          </span>
+        )}
         {avatar}
         <div className={styles.who}>
           <h2 id={`${id}-name`} className={styles.name}>

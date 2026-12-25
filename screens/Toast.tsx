@@ -1,0 +1,44 @@
+import { useEffect, useState } from 'react';
+import { Button, Icon } from '../components';
+import styles from './layout.module.css';
+
+/** A short message that goes away by itself. It waits while people point at it or have focus in it. */
+export function Toast({ count, text }: { /** Goes up each time the message should show. */ count: number; text: string }) {
+  const [shown, setShown] = useState(false);
+  const [held, setHeld] = useState(false);
+
+  // The live region stays on the page, so screen readers announce what appears in it.
+  useEffect(() => {
+    setHeld(false);
+    setShown(count > 0);
+  }, [count]);
+
+  useEffect(() => {
+    if (!shown || held) return;
+    const timer = window.setTimeout(() => setShown(false), 5000);
+    return () => window.clearTimeout(timer);
+  }, [shown, held, count]);
+
+  return (
+    <div className={styles.toastArea} role="status">
+      {shown && (
+        <div
+          key={count}
+          className={styles.toast}
+          onPointerEnter={() => setHeld(true)}
+          onPointerLeave={() => setHeld(false)}
+          onFocus={() => setHeld(true)}
+          onBlur={() => setHeld(false)}
+        >
+          <span className={styles.accent}>
+            <Icon name="info" />
+          </span>
+          <p className={styles.text}>{text}</p>
+          <Button variant="quiet" aria-label="Close message" onClick={() => setShown(false)}>
+            <Icon name="close" small />
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}

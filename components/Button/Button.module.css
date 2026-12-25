@@ -36,6 +36,22 @@
   background: var(--color-action-pressed);
 }
 
+.ai {
+  border-color: var(--color-ai);
+  background: var(--color-ai);
+  color: var(--color-text-on-action);
+}
+
+.ai:hover {
+  border-color: var(--color-ai-hover);
+  background: var(--color-ai-hover);
+}
+
+.ai:active {
+  border-color: var(--color-ai-pressed);
+  background: var(--color-ai-pressed);
+}
+
 .secondary {
   border-color: var(--color-border);
   background: transparent;

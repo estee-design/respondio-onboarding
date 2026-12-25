@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, ChecklistItem, Icon } from '../components';
+import { AgentBenefits, AgentPicture } from '../screens/improved-step/GuideExtras';
 import layout from '../screens/layout.module.css';
 import styles from './stories.module.css';
 
@@ -19,7 +20,7 @@ const meta = {
     status: 'current',
     size: 'regular',
   },
-  argTypes: { action: { control: false }, picture: { control: false } },
+  argTypes: { children: { control: false }, action: { control: false }, picture: { control: false } },
 } satisfies Meta<typeof ChecklistItem>;
 
 export default meta;
@@ -44,7 +45,7 @@ export const Regular: Story = {
         status="current"
         title="Answer a practice customer"
         detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
-        action={<Button variant="primary">Open the sandbox</Button>}
+        action={<Button variant="primary">Explore now</Button>}
       />
       <ChecklistItem step={3} title="Connect your real channels" detail="When you are ready." />
     </ol>
@@ -61,7 +62,7 @@ export const WithPicture: Story = {
         status="current"
         title="Answer a practice customer"
         detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
-        action={<Button variant="primary">Open the sandbox</Button>}
+        action={<Button variant="primary">Explore now</Button>}
         picture={
           <div className={layout.scene}>
             <p>Is the rattan lamp available?</p>
@@ -70,6 +71,30 @@ export const WithPicture: Story = {
           </div>
         }
       />
+    </ol>
+  ),
+};
+
+/** Content of its own between the title and the buttons, and a wide picture that takes half of the row. */
+export const WithContent: Story = {
+  name: 'With its own content',
+  render: () => (
+    <ol className={styles.list}>
+      <ChecklistItem
+        step={1}
+        status="current"
+        title="Set up AI Agents to lighten your team’s workload"
+        action={
+          <Button variant="ai">
+            <Icon name="ai" />
+            Set up AI Agent
+          </Button>
+        }
+        picture={<AgentPicture />}
+        pictureSize="wide"
+      >
+        <AgentBenefits />
+      </ChecklistItem>
     </ol>
   ),
 };

@@ -21,6 +21,7 @@ a {
 
 button,
 input,
+select,
 textarea {
   font: inherit;
   letter-spacing: inherit;
@@ -28,6 +29,7 @@ textarea {
 }
 
 input,
+select,
 textarea {
   font-size: var(--font-size-input);
 }

@@ -10,7 +10,7 @@ import { State, States } from './States';
 const meta = {
   title: 'Actions/Button',
   component: Button,
-  args: { children: 'Open the sandbox', variant: 'primary', loading: false, disabled: false },
+  args: { children: 'Explore now', variant: 'primary', loading: false, disabled: false },
   argTypes: { children: { control: 'text' }, disabled: { description: 'Say nearby why it is off.', control: 'boolean' } },
 } satisfies Meta<typeof Button>;
 
@@ -47,10 +47,13 @@ const allStates = (variant: ButtonProps['variant'], label: string, loadingLabel:
 export const TryIt: Story = { name: 'Try it' };
 
 /** The one main action on a screen. */
-export const Primary: Story = { render: () => allStates('primary', 'Open the sandbox', 'Opening') };
+export const Primary: Story = { render: () => allStates('primary', 'Explore now', 'Opening') };
 
 /** Every other action that matters. */
 export const Secondary: Story = { render: () => allStates('secondary', 'Copy this list', 'Copying') };
+
+/** Respond.io's purple, only for setting up AI. White on it is 3.8:1, below the 4.5:1 that small text needs. Kept to match Respond.io. */
+export const Ai: Story = { name: 'AI', render: () => allStates('ai', 'Set up AI Agent', 'Loading') };
 
 /** Low-priority actions, such as Back or Leave. */
 export const Quiet: Story = { render: () => allStates('quiet', 'Back', 'Loading') };

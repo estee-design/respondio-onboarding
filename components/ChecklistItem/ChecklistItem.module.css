@@ -105,6 +105,11 @@ button.row:active .title {
   max-width: var(--size-text);
 }
 
+/* Without a picture, content such as a form can use the whole row. */
+.alone:not(:has(> .detail)) {
+  max-width: none;
+}
+
 .detail {
   margin: 0;
 }
@@ -119,6 +124,10 @@ button.row:active .title {
 .picture {
   flex: none;
   width: var(--size-picture);
+}
+
+.wide {
+  flex: 0 1 50%;
 }
 
 /* Compact: a step in a row. */

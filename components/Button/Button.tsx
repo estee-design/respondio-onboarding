@@ -4,8 +4,11 @@ import styles from './Button.module.css';
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'style'> {
   /** What pressing the button does, starting with a verb. */
   children: ReactNode;
-  /** `primary` for the one main action on a screen, `secondary` for the rest, `quiet` for low-priority actions. */
-  variant?: 'primary' | 'secondary' | 'quiet';
+  /**
+   * `primary` for the one main action on a screen, `secondary` for the rest, `quiet` for low-priority actions,
+   * `ai` only for setting up AI.
+   */
+  variant?: 'primary' | 'secondary' | 'quiet' | 'ai';
   /** Shows a spinner and blocks presses while something is in progress. */
   loading?: boolean;
 }
