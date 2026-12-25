@@ -516,3 +516,20 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Decision:** On phones, the Inbox top bar shows its title, "Connect your channel now". Its buttons are icons only.
 - **Why:** The title tells people what to do next. There isn't room on a phone for both the title and the button names.
 - **Trade-off:** Phones can't hover, so people don't see the button names. Screen readers still read them.
+
+## 47. Draw the access level list to match Respond.io
+
+- **Date:** 2026-12-25
+- **Strength:** Evidence
+- **Decision:** The Access Level list in "Invite teammates" follows a screenshot of the real product. It is drawn for this screen, and it works with the keyboard.
+- **Why:** The browser's own list can't be styled to match.
+- **Trade-off:** It is one more part to maintain. It belongs to this screen only and is not one of the five components.
+
+## 48. Make the blue focus ring less prominent
+
+- **Date:** 2026-12-25
+- **Strength:** Judgement
+- **Decision:** The active blue ring is thinner everywhere: 1px instead of 2px. Fields show only a blue border, and the guide's highlight is thinner too.
+- **Why:** The thick ring drew too much attention.
+- **Accessibility:** The ring stays full blue, so people using a keyboard can still find it.
+- **Trade-off:** A thinner ring is harder to see than a thick one.
