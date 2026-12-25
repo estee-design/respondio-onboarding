@@ -21,11 +21,13 @@ export interface GuideProps {
   /** What people saw last time. The bar and the ticks start there, then catch up. */
   seen: { practised: boolean; connected: boolean };
   onOpenSandbox: () => void;
+  /** Opens the sandbox from the start again. */
+  onPractiseAgain: () => void;
   onConnect: () => void;
 }
 
 /** Respond.io's onboarding guide, with a practice customer added before connecting a channel. */
-export function Guide({ practised, connected, seen, onOpenSandbox, onConnect }: GuideProps) {
+export function Guide({ practised, connected, seen, onOpenSandbox, onPractiseAgain, onConnect }: GuideProps) {
   const done = Number(practised) + Number(connected);
   return (
     <AppShell current="guide" done={done}>
@@ -47,7 +49,7 @@ export function Guide({ practised, connected, seen, onOpenSandbox, onConnect }: 
             title="Answer a practice customer"
             detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
             action={
-              <Button variant={practised ? 'secondary' : 'primary'} onClick={onOpenSandbox}>
+              <Button variant={practised ? 'secondary' : 'primary'} onClick={practised ? onPractiseAgain : onOpenSandbox}>
                 {practised && <Icon name="play" small />}
                 {practised ? 'Practise again' : 'Open the sandbox'}
               </Button>

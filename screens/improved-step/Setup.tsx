@@ -20,7 +20,7 @@ const canShare = () =>
   typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
 
 /** The screen after: the owner decides who does the setup, and sees what it takes before it starts. */
-export function Setup({ onBack, onConnect }: { onBack: () => void; onConnect: () => void }) {
+export function Setup({ from, onBack, onConnect }: { from: 'guide' | 'sandbox'; onBack: () => void; onConnect: () => void }) {
   const [who, setWho] = useState<'team' | 'me' | null>(null);
   const [copied, setCopied] = useState<'idle' | 'copied' | 'shared' | 'failed'>('idle');
 
@@ -56,7 +56,7 @@ export function Setup({ onBack, onConnect }: { onBack: () => void; onConnect: ()
       <div className={styles.back}>
         <Button variant="quiet" onClick={onBack}>
           <Icon name="back" small />
-          Back to the sandbox
+          {from === 'guide' ? 'Back to the checklist' : 'Back to the sandbox'}
         </Button>
       </div>
       <main className={styles.page}>

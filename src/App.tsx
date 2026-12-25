@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AppShell } from '../screens/AppShell';
 import { ChannelPage } from '../screens/ChannelPage';
 import { Guide } from '../screens/improved-step/Guide';
-import { Sandbox } from '../screens/improved-step/Sandbox';
+import { Sandbox, startingPractice } from '../screens/improved-step/Sandbox';
 import { Setup } from '../screens/improved-step/Setup';
 import { Welcome } from '../screens/improved-step/Welcome';
 import { ConnectWhatsApp } from '../screens/second-screen/ConnectWhatsApp';
@@ -20,6 +20,9 @@ export function App() {
   const [screen, setScreen] = useState<Screen>(readScreen);
   const [practised, setPractised] = useState(false);
   const [connected, setConnected] = useState(false);
+  const [practice, setPractice] = useState(startingPractice);
+  /** Where people opened the setup from, so Back returns them there. */
+  const [setupFrom, setSetupFrom] = useState<'guide' | 'sandbox'>('sandbox');
   const guideDone = Number(practised) + Number(connected);
   const [seen, setSeen] = useState({ practised: false, connected: false });
   const onGuide = screen === 'welcome' || screen === 'guide';
@@ -49,12 +52,19 @@ export function App() {
     window.location.hash = next;
   };
 
+  const openSetup = (from: 'guide' | 'sandbox') => () => {
+    setSetupFrom(from);
+    go('setup')();
+  };
+
   if (screen === 'sandbox') {
     return (
       <Sandbox
+        practice={practice}
+        onPractice={setPractice}
         guideDone={guideDone}
         connected={connected}
-        onConnect={go('setup')}
+        onConnect={openSetup('sandbox')}
         onLeave={go('guide')}
         onFinish={() => setPractised(true)}
       />
@@ -65,14 +75,17 @@ export function App() {
       <AppShell done={guideDone}>
         <ChannelPage>
           {screen === 'setup' ? (
-            <Setup onBack={go('sandbox')} onConnect={go('connect')} />
+            <Setup from={setupFrom} onBack={go(setupFrom)} onConnect={go('connect')} />
           ) : (
             <ConnectWhatsApp
+              connected={connected}
               onBack={go('setup')}
-              onDone={() => {
+              onConnected={() => {
                 setConnected(true);
-                go('sandbox')();
+                // The guide does not start by itself in a connected Inbox.
+                setPractice((now) => ({ ...now, guiding: false }));
               }}
+              onDone={go('sandbox')}
             />
           )}
         </ChannelPage>
@@ -86,7 +99,11 @@ export function App() {
         connected={connected}
         seen={seen}
         onOpenSandbox={go('sandbox')}
-        onConnect={go('setup')}
+        onPractiseAgain={() => {
+          setPractice(startingPractice());
+          go('sandbox')();
+        }}
+        onConnect={openSetup('guide')}
       />
       {screen === 'welcome' && <Welcome onOpenSandbox={go('sandbox')} onClose={go('guide')} />}
     </>

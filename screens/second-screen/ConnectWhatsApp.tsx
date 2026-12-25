@@ -36,8 +36,17 @@ const numberStatus: Record<NumberChoice, string> = {
     'Do not delete anything yet. This number only works here after its personal WhatsApp account is deleted, and its chats can be lost. Ask your boss first, or choose another number to continue.',
 };
 
-export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone: () => void }) {
-  const [step, setStep] = useState<Step>(1);
+export interface ConnectWhatsAppProps {
+  /** True when WhatsApp is already connected, so coming back does not start over. */
+  connected: boolean;
+  onBack: () => void;
+  /** Called as soon as the connection works, however people leave the screen after that. */
+  onConnected: () => void;
+  onDone: () => void;
+}
+
+export function ConnectWhatsApp({ connected, onBack, onConnected, onDone }: ConnectWhatsAppProps) {
+  const [step, setStep] = useState<Step>(connected ? 'finished' : 1);
   const [choice, setChoice] = useState<NumberChoice | null>(null);
   const [copyStatus, setCopyStatus] = useState('');
   const [connecting, setConnecting] = useState(false);
@@ -59,6 +68,7 @@ export function ConnectWhatsApp({ onBack, onDone }: { onBack: () => void; onDone
     const timer = window.setTimeout(() => {
       setConnecting(false);
       setStep('finished');
+      onConnected();
     }, 1500);
     return () => window.clearTimeout(timer);
   }, [connecting]);

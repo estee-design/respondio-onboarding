@@ -46,7 +46,26 @@ const startingProgress = (): Record<string, Progress> =>
     ]),
   );
 
+/** Everything people have done in the practice. The app keeps it, so leaving the Inbox does not start it over. */
+export interface Practice {
+  chats: Record<string, Progress>;
+  done: Record<Task, boolean>;
+  /** False once people finish or skip the guide. */
+  guiding: boolean;
+  /** True once the pop-up has asked them to connect a channel. */
+  asked: boolean;
+}
+
+export const startingPractice = (): Practice => ({
+  chats: startingProgress(),
+  done: nothingDone,
+  guiding: true,
+  asked: false,
+});
+
 export interface SandboxProps {
+  practice: Practice;
+  onPractice: (change: (now: Practice) => Practice) => void;
   /** How many of the guide's steps are done. */
   guideDone: number;
   /** True once a channel is connected, so the bar stops asking for one. */
@@ -58,30 +77,28 @@ export interface SandboxProps {
 }
 
 /** The improved step: do the daily work first, with guides that point at the real controls. */
-export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: SandboxProps) {
+export function Sandbox({ practice, onPractice, guideDone, connected, onConnect, onLeave, onFinish }: SandboxProps) {
   const [activeId, setActiveId] = useState(chats[0].id);
-  const [progress, setProgress] = useState(startingProgress);
-  const [done, setDone] = useState(nothingDone);
+  const { chats: progress, done, guiding, asked } = practice;
   const [view, setView] = useState<View>('chat');
   const [folder, setFolder] = useState('All');
   const [menuOpen, setMenuOpen] = useState(false);
-  // After connecting, people have already practised, so the guide waits for them to ask.
-  const [guiding, setGuiding] = useState(!connected);
   /** The task the guide points at. Null means the first one that is not done. */
-  const [guideTask, setGuideTask] = useState<Task | null>('reply');
+  const [guideTask, setGuideTask] = useState<Task | null>(null);
   const [prompting, setPrompting] = useState(false);
-  const prompted = useRef(false);
-  const timers = useRef<number[]>([]);
+  const askTimer = useRef<number>(undefined);
   const heading = useRef<HTMLHeadingElement>(null);
   const inbox = useRef<HTMLDivElement>(null);
 
-  useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), []);
+  useEffect(() => () => window.clearTimeout(askTimer.current), []);
 
   const chat = chats.find((item) => item.id === activeId)!;
   const state = progress[activeId];
 
   const update = (id: string, change: (current: Progress) => Partial<Progress>) =>
-    setProgress((all) => ({ ...all, [id]: { ...all[id], ...change(all[id]) } }));
+    onPractice((now) => ({ ...now, chats: { ...now.chats, [id]: { ...now.chats[id], ...change(now.chats[id]) } } }));
+
+  const setGuiding = (next: boolean) => onPractice((now) => ({ ...now, guiding: next }));
 
   const show = (next: View) => {
     setView(next);
@@ -99,18 +116,17 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
     if (!first) {
       return;
     }
-    timers.current.push(
-      window.setTimeout(() => {
-        update(chat.id, (current) => ({
-          typing: false,
-          messages: [
-            ...current.messages,
-            { id: `c${current.messages.length}`, from: 'customer', text: chat.answer, time: 'Now' },
-          ],
-        }));
-        complete('reply');
-      }, 1400),
-    );
+    // Not cleared when people leave: the customer still answers, so the chat is right when they come back.
+    window.setTimeout(() => {
+      update(chat.id, (current) => ({
+        typing: false,
+        messages: [
+          ...current.messages,
+          { id: `c${current.messages.length}`, from: 'customer', text: chat.answer, time: 'Now' },
+        ],
+      }));
+      complete('reply');
+    }, 1400);
   };
 
   const toDo = tasks.find((task) => !done[task]);
@@ -122,16 +138,16 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
 
   /** Doing a task moves the guide on. Pressing Next moves it on too, but does not count as done. */
   const complete = (key: Task) => {
-    setDone((now) => ({ ...now, [key]: true }));
+    onPractice((now) => ({ ...now, done: { ...now.done, [key]: true } }));
     setGuideTask((now) => (now === key ? taskAfter(key) : now));
   };
 
   const endGuide = () => setGuiding(false);
 
-  /** Asks once per visit, and never after a channel is connected. Skipping the guide does not ask. */
+  /** Asks once per practice, and never after a channel is connected. Skipping the guide does not ask. */
   const askToConnect = () => {
-    if (connected || prompted.current) return;
-    prompted.current = true;
+    if (connected || asked) return;
+    onPractice((now) => ({ ...now, asked: true }));
     setPrompting(true);
   };
 
@@ -212,12 +228,12 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
     window.scrollTo(0, 0);
     heading.current?.focus({ preventScroll: true });
     // Let people see the result of their last action first.
-    timers.current.push(window.setTimeout(askToConnect, 700));
+    askTimer.current = window.setTimeout(askToConnect, 700);
   }, [finished]);
 
   // Back to the top bar, which still offers to connect a channel.
   useEffect(() => {
-    if (!prompting && prompted.current) heading.current?.focus({ preventScroll: true });
+    if (!prompting && asked) heading.current?.focus({ preventScroll: true });
   }, [prompting]);
 
   const practiceBar = (
