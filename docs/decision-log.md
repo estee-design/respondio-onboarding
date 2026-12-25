@@ -303,7 +303,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Where it differs, and why:**
   - Links, quiet buttons and the tick use darker shades, because the originals are too light for small text and icons.
   - Buttons are 44px high on touch screens instead of 32px, so they are easy to tap.
-  - The guide is 272px wide instead of 400px and has no picture, so it fits beside its control.
+  - The guide has no picture. It was first 272px wide, and is now 400px like the original.
   - Loading buttons keep their colour, so the label stays readable.
 - **Known exception:** White text on Respond.io's button blue has a contrast of 4.45:1, just under the 4.5:1 accessibility guideline. It was kept to match the product.
 
@@ -361,3 +361,18 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** Each one shows what just changed on the screen.
 - **Accessibility:** Motion is off for people who ask their device for less.
 - **Still uncertain:** The timings are our own, not measured on Respond.io.
+
+## 33. Keep only what the guide needs in the practice Inbox
+
+- **Date:** 2026-12-25
+- **Updates:** decision 30
+- **Strength:** Judgement
+- **Decision:** Show only what the guide points at, or what changes when people do a task.
+- **Why:** Fewer things compete with the five actions.
+- **What changed:**
+  - Removed: empty Inbox groups, extra header icons, "Add comment" and "Summarize".
+  - Shown as grey placeholders: Collaborations, Incoming Calls, Create AI Agent and the icons on the right.
+  - The top bar has one message, "Connect your channel now", with a button to do it.
+  - "Skip" and "Back" in the guide are quieter, so "Next" stands out.
+  - The guide page has a solid green tick and a blue progress bar. The Resources list is gone, and with it the only Help Center link.
+- **Trade-off:** It looks less like the full product. Only the line under the customer's name and the first guide now say that this is practice.
