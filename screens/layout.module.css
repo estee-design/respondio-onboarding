@@ -134,13 +134,12 @@
 }
 
 .area {
+  position: relative;
   display: grid;
   flex: none;
   place-content: center;
   gap: var(--space-1);
   min-height: calc(var(--space-8) + var(--space-1));
-  border-left: var(--space-1) solid transparent;
-  padding-right: var(--space-1);
   color: var(--color-text);
 }
 
@@ -149,8 +148,18 @@ a.area:hover {
 }
 
 .area.activeArea {
-  border-left-color: currentColor;
   color: var(--color-action);
+}
+
+.activeArea::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--space-1);
+  border-radius: 0 var(--space-1) var(--space-1) 0;
+  background: currentColor;
+  content: '';
+  /* Still visible in high contrast mode. */
+  forced-color-adjust: none;
 }
 
 .area.guideArea {
@@ -178,13 +187,13 @@ a.area:hover {
 
 .miniProgress::-webkit-progress-value,
 .progress progress::-webkit-progress-value {
-  background: var(--color-action);
+  background: var(--color-guide-area);
   transition: inline-size var(--duration-fill) var(--ease-out);
 }
 
 .miniProgress::-moz-progress-bar,
 .progress progress::-moz-progress-bar {
-  background: var(--color-action);
+  background: var(--color-guide-area);
   transition: inline-size var(--duration-fill) var(--ease-out);
 }
 
@@ -562,46 +571,13 @@ button.folder[aria-pressed='true'] {
   font-weight: var(--font-weight-bold);
 }
 
-.chats .columnTop {
-  border-bottom: var(--border-width) solid var(--color-border);
-}
-
-.tab {
-  align-self: stretch;
-  display: grid;
-  align-items: center;
-  margin: 0;
-  padding: 0 var(--space-2);
-  position: relative;
-  color: var(--color-text-action);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-}
-
-.tab::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: var(--space-1);
-  border-radius: var(--space-1) var(--space-1) 0 0;
-  background: var(--color-action);
-  content: '';
-}
-
-.otherTab {
-  flex: 1;
-  padding-left: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-}
-
+/* As tall as the heading beside it. */
 .filters {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-4) var(--space-2);
+  min-height: calc(var(--space-12) + var(--space-1));
+  padding: 0 var(--space-4);
 }
 
 .toggle {
@@ -744,8 +720,11 @@ button.folder[aria-pressed='true'] {
   left: 0;
   z-index: 3;
   display: grid;
-  width: var(--size-panel);
-  padding: var(--space-2);
+  /* As wide as its longest choice, and never narrower than its button. */
+  width: max-content;
+  min-width: 100%;
+  max-width: var(--size-panel);
+  padding: var(--space-1);
   border-radius: var(--radius-medium);
   background: var(--color-surface);
   box-shadow: var(--shadow-popover);
@@ -774,6 +753,11 @@ button.folder[aria-pressed='true'] {
   transition:
     opacity var(--duration-press) var(--ease-out),
     transform var(--duration-press) var(--ease-out);
+}
+
+/* Choices in a menu sit closer to its edge than rows in a list do. */
+.menu > button {
+  --space-3: var(--space-2);
 }
 
 /* A new stage or teammate fades in, in the chat header and in the list. */
@@ -855,9 +839,7 @@ button.folder[aria-pressed='true'] {
 }
 
 @media (max-width: 50rem) {
-  /* Three controls fit on one line. */
-  .thread .menuRoot > button,
-  .closeChat > button {
+  .thread .menuRoot > button {
     padding-right: var(--space-2);
     padding-left: var(--space-2);
   }

@@ -48,6 +48,7 @@ export function Guide({ practised, connected, seen, onOpenSandbox, onConnect }: 
             detail="Answer a sample chat and try the main Inbox tools. No phone number or Meta account needed."
             action={
               <Button variant={practised ? 'secondary' : 'primary'} onClick={onOpenSandbox}>
+                {practised && <Icon name="play" small />}
                 {practised ? 'Practise again' : 'Open the sandbox'}
               </Button>
             }

@@ -17,11 +17,11 @@ import { chats, stages, team } from './sampleChats';
 /** On a phone the Inbox shows one of these at a time. Wider screens show both. */
 type View = 'chats' | 'chat';
 
-/** In the order of Respond.io's own Inbox tour. */
-const tasks = ['reply', 'owner', 'contact', 'stage', 'close'] as const;
+/** In the order of Respond.io's own Inbox tour, without its last step: closing a chat is not a core task to try first. */
+const tasks = ['reply', 'owner', 'contact', 'stage'] as const;
 type Task = (typeof tasks)[number];
 
-const nothingDone: Record<Task, boolean> = { reply: false, owner: false, contact: false, stage: false, close: false };
+const nothingDone: Record<Task, boolean> = { reply: false, owner: false, contact: false, stage: false };
 
 interface Progress {
   messages: Message[];
@@ -29,7 +29,6 @@ interface Progress {
   typing: boolean;
   stage: string;
   owner: string | null;
-  closed: boolean;
 }
 
 const startingProgress = (): Record<string, Progress> =>
@@ -42,7 +41,6 @@ const startingProgress = (): Record<string, Progress> =>
         typing: false,
         stage: 'New Lead',
         owner: null,
-        closed: false,
       },
     ]),
   );
@@ -66,7 +64,8 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
   const [view, setView] = useState<View>('chat');
   const [folder, setFolder] = useState('All');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [guiding, setGuiding] = useState(true);
+  // After connecting, people have already practised, so the guide waits for them to ask.
+  const [guiding, setGuiding] = useState(!connected);
   /** The task the guide points at. Null means the first one that is not done. */
   const [guideTask, setGuideTask] = useState<Task | null>('reply');
   const timers = useRef<number[]>([]);
@@ -91,7 +90,6 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
     const first = !state.replied;
     update(chat.id, (current) => ({
       replied: true,
-      closed: false,
       typing: first,
       messages: [...current.messages, { id: `r${current.messages.length}`, from: 'team', text, time: 'Now' }],
     }));
@@ -198,17 +196,6 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
     heading.current?.focus({ preventScroll: true });
   }, [finished]);
 
-  const restart = () => {
-    timers.current.forEach((timer) => window.clearTimeout(timer));
-    setProgress(startingProgress());
-    setDone(nothingDone);
-    setGuideTask('reply');
-    setGuiding(true);
-    setActiveId(chats[0].id);
-    setFolder('All');
-    setView('chat');
-  };
-
   const practiceBar = (
     <header className={styles.practiceBar}>
       <div className={styles.practiceText} aria-live="polite">
@@ -218,14 +205,19 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
         </h1>
       </div>
       <div className={styles.practiceActions}>
-        {finished && <Button onClick={restart}>Try again</Button>}
-        {!finished && !guiding && <Button onClick={startGuide}>Show guide</Button>}
+        {!finished && !guiding && (
+          <Button onClick={startGuide}>
+            <Icon name="play" small />
+            <span className={styles.wideOnly}>Show guide</span>
+            <span className={styles.phoneOnly}>Guide</span>
+          </Button>
+        )}
         <Button onClick={onLeave}>
           <span className={styles.wideOnly}>Onboarding checklist</span>
           <span className={styles.phoneOnly}>Checklist</span>
         </Button>
         {!connected && (
-          <Button variant={finished ? 'primary' : 'secondary'} onClick={onConnect}>
+          <Button variant="primary" onClick={onConnect}>
             Connect channel
           </Button>
         )}
@@ -348,29 +340,6 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
     </CoachMark>
   );
 
-  const closeButton = (
-    <CoachMark
-      {...guideFor('close')}
-      placement="bottom-end"
-      title="Close conversations when you’re done&nbsp;✅"
-      text="Press Close to keep your Inbox tidy. You can reopen the chat any time."
-    >
-      <span className={styles.closeChat}>
-        <Button
-          onClick={() => {
-            event(chat.id, state.closed ? 'Conversation reopened by you' : 'Conversation closed by you', {
-              closed: !state.closed,
-            });
-            if (!state.closed) complete('close');
-          }}
-        >
-          <Icon name="circle-tick" small />
-          {state.closed ? 'Reopen' : 'Close'}
-        </Button>
-      </span>
-    </CoachMark>
-  );
-
   return (
     <AppShell current="inbox" done={guideDone} banner={practiceBar}>
       <main ref={inbox} className={styles.inbox} data-view={view} tabIndex={-1}>
@@ -405,13 +374,7 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
           </div>
         </section>
 
-        <section className={styles.chats} aria-labelledby="chats-heading">
-          <div className={styles.columnTop}>
-            <h2 id="chats-heading" className={styles.tab}>
-              Chats
-            </h2>
-            <ShowOnly className={styles.otherTab}>Calls</ShowOnly>
-          </div>
+        <section className={styles.chats} aria-label="Chats">
           <ShowOnly className={styles.filters}>
             Open, Newest <Icon name="down" small />
             <span className={styles.toggle} /> <small>Unreplied</small>
@@ -474,7 +437,6 @@ export function Sandbox({ guideDone, connected, onConnect, onLeave, onFinish }: 
                 {stageMenu}
                 <span className={styles.push} />
                 {ownerMenu}
-                {closeButton}
               </>
             }
             messages={state.messages}
