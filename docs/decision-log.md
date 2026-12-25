@@ -429,7 +429,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Options considered:** a new bottom menu; a back arrow. The bar had just been removed to keep the screen simple, so a new menu would undo that.
 - **What else changed:**
   - The Inbox top bar takes one row on most phones. Its title repeated the "Connect channel" button, so only screen readers read it until a channel is connected.
-  - The checklist has an "Inbox" button on phones, because phones have no side menu.
+  - The checklist has an "Inbox" button on phones, because phones have no side menu. (Changed later: a menu button replaced it. See decision 45.)
   - `Conversation` has one new option, `onBack`. The set stays at five components.
 
 ## 39. Make "Explore now" open the practice Inbox
@@ -484,4 +484,26 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - The left menu has a "Connect channel" button until a channel is connected. Phones have no left menu and keep their other buttons.
   - "Back" in the setup returns to the checklist or the Inbox.
   - The welcome pop-up now says "New here? Try out our all-in-one Inbox", and its play button is smaller.
-- **Still open:** How the owner hands the setup to an admin without this page.
+- **Changed later:** The setup steps are out of the prototype too. See decision 44.
+
+## 44. The prototype only covers the fix for Issue 1
+
+- **Date:** 2026-12-25
+- **Updates:** decisions 22, 35 and 43
+- **Strength:** Judgement
+- **Decision:** Take the pages for connecting a channel out of the prototype.
+- **Why:** Connecting a channel is not the main thing I chose to solve in Task 2. The chosen fix is Issue 1: letting people try the product before setup.
+- **What stays:** The "Connect channel" buttons, including the main ones. Pressing one shows a short message that it is not in this prototype. The next step is visible without pretending to work.
+- **The second screen for Task 3:** The Connect WhatsApp screen is now only in Storybook, under "Second screen".
+- **Trade-off:** The prototype no longer shows how an owner hands the setup to a teammate, or helps with Issue 2.
+
+## 45. Make the checklist closer to the real one
+
+- **Date:** 2026-12-25
+- **Updates:** decisions 30 and 38
+- **Strength:** Evidence for the steps; Judgement on the rest
+- **Decision:** The checklist has five steps: the practice step, Connect Channels, Lifecycle, AI Agents and Invite teammates.
+- **Why:** The last three follow Respond.io's own checklist, so the practice step stands out as the part that was added. Their pictures are redrawn with made-up chats.
+- **Other changes:**
+  - The checklist always keeps room for the scrollbar, so the page doesn't jump when a step opens.
+  - Phones get a menu button at the top right, with the same areas as the side menu. The "Inbox" button beside the checklist title looked out of place, so it was removed.
