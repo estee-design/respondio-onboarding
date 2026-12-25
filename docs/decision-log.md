@@ -121,6 +121,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Options considered:** a corner tour, as today; a video; attached guides.
 - **Why:** In the first run the corner tour was read as separate from the screen. Doing the task teaches it, and the task itself moves the guide on.
 - **Trade-off:** An attached guide covers part of the screen. It never blocks the control being explained.
+- **Changed later:** While the guide is open, the rest of the page is dimmed and can't be used. People can skip the guide at any time. See decision 31.
 
 ## 12. Measure real connections within 7 days
 
@@ -137,6 +138,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Strength:** Judgement
 - **Decision:** On a scale of 1 to 10, layout variety is 2, motion 3 and density 4.
 - **Why:** This is a work tool for someone in a hurry on a laptop. A familiar three-column inbox is quick to understand, and fades don't slow anyone down. Most work tools are denser, but the first run found the setup screens too heavy with text.
+- **Changed later:** Motion now goes beyond fades. See decision 32.
 
 ## 14. Design for two people: the owner decides, the admin sets up
 
@@ -161,6 +163,7 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** These were the most useful parts of the Inbox in the first run, and shorter guides are finished more often.
 - **Evidence:** Chameleon's 2025 data shows 72% completion for three-step tours, 74% for four steps and 16% for seven or more. [Source](https://www.chameleon.io/blog/mastering-product-tours)
 - **Still uncertain:** Chameleon sells tour software, and its data covers tours in general, not sandboxes.
+- **Changed later:** The guide now has five steps, to match Respond.io's own tour. See decision 31.
 
 ## 16. Make the sandbox work fully on a phone, in the browser
 
@@ -332,3 +335,29 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - Guide cards use a soft shadow instead of an outline, with a progress bar, tick marks and rows that open and close. The card shadow is our own value, not one measured on Respond.io.
 - **Components:** Still five. Two small helpers draw icons.
 - **Not tested:** A real phone and a real screen reader.
+
+## 31. Guide people through five steps, with the rest of the page dimmed
+
+- **Date:** 2026-12-25
+- **Replaces:** the three tasks in decision 15, and the part of decision 11 that kept the whole page usable
+- **Strength:** Judgement
+- **Decision:** The practice Inbox opens with a five-step guide: reply, assign, contact details, lifecycle stage and close. Each step points at a working button.
+- **Why:** It follows the same five steps as Respond.io's own Inbox tour, with wording for the practice chat. Dimming the rest of the page keeps attention on one thing.
+- **How it works:**
+  - The guide has Back, Next and Skip. "Show guide" brings it back after Skip.
+  - "Next" moves on without marking a task as done. The practice step is ticked only after real practice.
+  - The step count sits in the guide's button, as in the real tour, so the row of steps in the top bar was removed.
+  - The other two chats are grey placeholders, so only one chat asks for attention.
+- **Trade-off:** Two more steps than before, and people must finish or skip the guide before exploring.
+- **Still uncertain:** The completion figures in decision 15 cover three, four and seven or more steps. They don't tell us how five steps would do.
+
+## 32. Use small motions to show what changed
+
+- **Date:** 2026-12-25
+- **Updates:** decision 13
+- **Strength:** Judgement
+- **Decision:** Add seven small motions of 80 to 500ms, plus typing dots.
+- **Options considered:** fades only; small motions with a purpose.
+- **Why:** Each one shows what just changed on the screen.
+- **Accessibility:** Motion is off for people who ask their device for less.
+- **Still uncertain:** The timings are our own, not measured on Respond.io.
