@@ -669,6 +669,11 @@ a.area:hover {
   outline: none;
 }
 
+.folders {
+  display: flex;
+  flex-direction: column;
+}
+
 .folders,
 .chats {
   border-right: var(--border-width) solid var(--color-border);
@@ -730,6 +735,13 @@ button.folder[aria-pressed='true'] {
   color: var(--color-text-muted);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-bold);
+}
+
+/* The last thing in the side column, at its bottom edge. */
+.foldersEnd {
+  display: grid;
+  margin-top: auto;
+  padding: var(--space-4);
 }
 
 /* As tall as the heading beside it. */

@@ -76,7 +76,7 @@ These classes only decide where things sit. They already work on desktop and pho
 
 The other classes in that file belong to the practice Inbox, the welcome pop-up and the product frame. Do not use them on normal pages.
 
-`screens/AppShell.tsx` adds the product frame, and `screens/ChannelPage.tsx` adds the WhatsApp column beside the setup steps. `src/App.tsx` puts them around a screen, so a new page does not add them itself. The frames, the welcome pop-up, the "Connect a channel" pop-up and the menus in the chat header are parts of the prototype's screens, not components. There is no pop-up component, so do not add a pop-up to a new screen.
+`screens/AppShell.tsx` adds the product frame, and `screens/ChannelPage.tsx` adds the WhatsApp column beside the setup steps. `src/App.tsx` puts them around a screen, so a new page does not add them itself. The frames, the welcome pop-up, the "Connect a channel" pop-up and the menus in the chat header are parts of the prototype's screens, not components. The Inbox folder rows are too. There is no pop-up component, so do not add a pop-up to a new screen. Two screens already draw their own, so a pop-up is the first candidate if the set grows.
 
 ## Tokens
 

@@ -414,6 +414,14 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
               </Fragment>
             ))}
           </div>
+          {!connected && (
+            <div className={styles.foldersEnd}>
+              <Button onClick={onConnect}>
+                <Icon name="link" small />
+                Connect channel
+              </Button>
+            </div>
+          )}
         </section>
 
         <section className={styles.chats} aria-label="Chats">
