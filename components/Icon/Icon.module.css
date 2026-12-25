@@ -1,0 +1,71 @@
+.icon {
+  display: block;
+  flex: none;
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.small {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+/* A white mark on the brand's colour. It fills the space it is given. */
+.channel {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+.channel svg {
+  width: 60%;
+  color: var(--color-surface);
+}
+
+.plain {
+  background: none;
+}
+
+.plain svg {
+  width: 100%;
+  color: inherit;
+}
+
+.whatsapp {
+  color: var(--color-whatsapp);
+}
+
+.instagram {
+  color: var(--color-instagram);
+}
+
+.messenger {
+  color: var(--color-messenger);
+}
+
+.tiktok {
+  color: var(--color-tiktok);
+}
+
+.telegram {
+  color: var(--color-telegram);
+}
+
+.viber {
+  color: var(--color-viber);
+}
+
+.line {
+  color: var(--color-line);
+}
+
+.wechat {
+  color: var(--color-wechat);
+}
+
+.email {
+  color: var(--color-email);
+}

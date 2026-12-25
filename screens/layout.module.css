@@ -1,25 +1,14 @@
 /* Shared page layout for every screen: where things sit. How they look belongs to the components. */
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-6);
-  border-bottom: var(--border-width) solid var(--color-border);
-  background: var(--color-surface);
-}
-
 .brand {
   margin: 0;
+  font-size: var(--font-size-heading);
+  letter-spacing: var(--letter-spacing-heading);
   font-weight: var(--font-weight-bold);
 }
 
 .page {
   display: grid;
-  gap: var(--space-8);
-  max-width: var(--size-reading);
-  margin: 0 auto;
-  padding: var(--space-12) var(--space-6);
+  gap: var(--space-6);
 }
 
 .intro {
@@ -35,7 +24,8 @@
   text-wrap: balance;
 }
 
-.title:focus {
+.title:focus,
+.heading:focus {
   outline: none;
 }
 
@@ -43,6 +33,10 @@
 .hint {
   margin: 0;
   color: var(--color-text-muted);
+}
+
+.text {
+  margin: 0;
 }
 
 .hint {
@@ -71,14 +65,6 @@
   gap: var(--space-4);
 }
 
-.group {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border-radius: var(--radius-medium);
-  background: var(--color-surface);
-}
-
 .heading {
   margin: 0;
   font-size: var(--font-size-body);
@@ -92,125 +78,1056 @@
   gap: var(--space-3);
 }
 
-/* Sandbox */
-.status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-8);
-  padding: var(--space-5) var(--space-6) 0;
-}
-
 .steps {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
+  gap: var(--space-2) var(--space-3);
   margin: 0;
   padding: 0;
 }
 
+/* A blue box for what people need to know or prepare. */
+.callout {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-info);
+}
+
+.back {
+  display: flex;
+}
+
+.ink {
+  color: var(--color-text);
+}
+
+.accent {
+  color: var(--color-action);
+}
+
+.showOnly {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The frame of the real product: areas on the left, a practice bar on top, the screen below. */
+.app {
+  display: grid;
+  grid-template-columns: var(--size-rail) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100dvh;
+  padding: var(--space-3) 0;
+  overflow: hidden;
+  border-right: var(--border-width) solid var(--color-border);
+  background: var(--color-surface-navigation);
+}
+
+.area {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-content: center;
+  gap: var(--space-1);
+  min-height: calc(var(--space-8) + var(--space-1));
+  color: var(--color-text);
+}
+
+a.area:hover {
+  background: var(--color-action-soft-pressed);
+}
+
+.area.activeArea {
+  color: var(--color-action);
+}
+
+.activeArea::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--space-1);
+  border-radius: 0 var(--space-1) var(--space-1) 0;
+  background: currentColor;
+  content: '';
+  /* Still visible in high contrast mode. */
+  forced-color-adjust: none;
+}
+
+.area.guideArea {
+  color: var(--color-guide-area);
+}
+
+.miniProgress {
+  width: var(--space-5);
+  height: var(--space-1);
+}
+
+.miniProgress,
+.progress progress {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  appearance: none;
+}
+
+.miniProgress::-webkit-progress-bar,
+.progress progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.miniProgress::-webkit-progress-value,
+.progress progress::-webkit-progress-value {
+  background: var(--color-guide-area);
+  transition: inline-size var(--duration-fill) var(--ease-out);
+}
+
+.miniProgress::-moz-progress-bar,
+.progress progress::-moz-progress-bar {
+  background: var(--color-guide-area);
+  transition: inline-size var(--duration-fill) var(--ease-out);
+}
+
+.content {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.content:has(> .practiceBar) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+/* The buttons move to their own line only when the message no longer fits beside them. */
+.practiceBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-height: calc(var(--space-12) + var(--space-2));
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-info);
+}
+
+/* Onboarding guide */
+.guidePage {
+  display: grid;
+  grid-template-columns: minmax(0, var(--size-column));
+  align-content: start;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-6);
+}
+
+.guideTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.progress progress {
+  width: calc(var(--space-12) * 3);
+  height: var(--space-1);
+}
+
+.scene,
+.orbit {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-large);
+  background: linear-gradient(160deg, var(--color-picture-start), var(--color-picture-end));
+}
+
+.scene {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.scene p {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+.scene p:nth-child(2) {
+  justify-self: end;
+  background: var(--color-action-hover);
+  color: var(--color-text-on-action);
+}
+
+.orbitCentre,
+.orbitItem {
+  position: absolute;
+  inset: 0;
+  width: 12%;
+  height: 12%;
+  margin: auto;
+}
+
+.orbitCentre {
+  display: grid;
+  place-items: center;
+  width: 17%;
+  height: 17%;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-action);
+}
+
+.orbitItem {
+  translate: calc(cos(var(--turn)) * 255%) calc(sin(var(--turn)) * 255%);
+}
+
+.orbitItem:nth-child(2) {
+  --turn: -70deg;
+}
+
+.orbitItem:nth-child(3) {
+  --turn: -30deg;
+}
+
+.orbitItem:nth-child(4) {
+  --turn: 10deg;
+}
+
+.orbitItem:nth-child(5) {
+  --turn: 50deg;
+}
+
+.orbitItem:nth-child(6) {
+  --turn: 90deg;
+}
+
+.orbitItem:nth-child(7) {
+  --turn: 130deg;
+}
+
+.orbitItem:nth-child(8) {
+  --turn: 170deg;
+}
+
+.orbitItem:nth-child(9) {
+  --turn: 210deg;
+}
+
+.orbitItem:nth-child(10) {
+  --turn: 250deg;
+}
+
+/* Welcome pop-up */
+.welcome {
+  width: min(var(--size-dialog), calc(100% - var(--space-8)));
+  max-width: none;
+  max-height: calc(100dvh - var(--space-8));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.welcome::backdrop {
+  background: var(--color-overlay);
+}
+
+.welcomeBar,
+.welcomeActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.welcomeBar {
+  justify-content: space-between;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.welcomeActions {
+  padding: var(--space-3) var(--space-4);
+}
+
+.welcomeNote {
+  flex: 1;
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.welcomeBody {
+  display: grid;
+  grid-template-columns: minmax(0, 9fr) minmax(0, 20fr);
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-4) var(--space-3) var(--space-8);
+}
+
+.welcomeBody .section {
+  align-content: start;
+  padding-top: var(--space-3);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.featureIcon {
+  padding: var(--space-2);
+  border-radius: var(--radius-medium);
+  background: var(--color-action-soft);
+  color: var(--color-action);
+}
+
+.video {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-medium);
+  background: var(--color-video);
+}
+
+.play {
+  padding: var(--space-8) calc(var(--space-12) + var(--space-1));
+  border-radius: var(--radius-small);
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+}
+
+/* Pop-up after the guide. It looks like the guide, with a picture on top. */
+.prompt {
+  width: min(var(--size-guide), calc(100% - var(--space-8)));
+  max-width: none;
+  max-height: calc(100dvh - var(--space-8));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-large);
+  background: var(--color-guide);
+  box-shadow: var(--shadow-guide);
+  color: var(--color-text-on-guide);
+  animation: change var(--duration-medium) var(--ease-out);
+}
+
+.prompt::backdrop {
+  background: var(--color-overlay);
+}
+
+.prompt :focus-visible {
+  outline-color: var(--color-text-on-guide);
+}
+
+.promptPicture {
+  /* The picture starts below the close button, so the two never overlap. */
+  padding: calc(var(--size-control) + var(--space-2)) var(--space-6) 0;
+  background: linear-gradient(160deg, var(--color-picture-start), var(--color-picture-end));
+}
+
+/* A small chat, drawn rather than captured: an AI Agent answers, and calls are one press away. */
+.miniChat {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-4);
+  border-radius: var(--radius-medium) var(--radius-medium) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+}
+
+.miniChat p {
+  max-width: 85%;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-sunken);
+}
+
+.miniTop,
+.miniAgent,
+.miniChat .miniBy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.miniTop {
+  justify-self: stretch;
+  gap: var(--space-2);
+  margin: 0 calc(var(--space-3) * -1);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.miniFace {
+  display: grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-info);
+  color: var(--color-text-action);
+  font-weight: var(--font-weight-bold);
+}
+
+.miniAgent {
+  margin-left: auto;
+}
+
+.miniAgent svg:first-child,
+.miniBy svg {
+  color: var(--color-guide-area);
+}
+
+.miniCall {
+  display: flex;
+}
+
+.miniChat .miniReply {
+  justify-self: end;
+  background: var(--color-action-soft);
+}
+
+.miniChat .miniBy {
+  justify-self: end;
+  padding: 0;
+  background: none;
+  color: var(--color-text-muted);
+}
+
+.promptBody {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.promptTitle {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.promptTitle:focus {
+  outline: none;
+}
+
+.promptText {
+  margin: 0;
+  color: var(--color-text-on-guide-muted);
+}
+
+.promptText strong {
+  color: var(--color-text-on-guide);
+}
+
+.promptActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+/* A quiet button on a dark surface, like Skip and Back in the guide. */
+.onDark {
+  --space-control: 0;
+  --color-text-action: var(--color-text-on-guide-quiet);
+  --color-action-pressed: var(--color-text-on-guide);
+  --color-neutral-hover: transparent;
+  --color-neutral-pressed: transparent;
+}
+
+.onDark:hover,
+.onDark:focus-within {
+  --color-text-action: var(--color-text-on-guide);
+}
+
+.promptClose {
+  --space-control: var(--space-1);
+  --color-text-action: var(--color-text-on-guide);
+  --color-neutral-hover: var(--color-overlay);
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.promptClose button {
+  min-width: var(--size-control);
+}
+
+/* Connecting a channel */
+.channelPage {
+  display: grid;
+  grid-template-columns: var(--size-folders) minmax(0, 1fr);
+  background: var(--color-surface);
+}
+
+.channelInfo {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-6);
+  border-right: var(--border-width) solid var(--color-border);
+}
+
+.channelMark {
+  width: 80%;
+}
+
+.channelName,
+.channelMore {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.channelMore {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-medium);
+}
+
+.channelSteps {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  max-width: var(--size-reading);
+  padding: var(--space-4) var(--space-12) var(--space-12);
+}
+
+.channelSteps .page {
+  /* Lines up with the word "Back". */
+  padding: 0;
+}
+
+.help {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-info);
+}
+
+/* Practice Inbox: the real Inbox, from left to right. */
+.practiceText {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: var(--space-2);
+}
+
+.practiceText svg {
+  color: var(--color-action);
+}
+
+.practiceActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 .inbox {
   display: grid;
-  grid-template-columns: var(--size-list) minmax(0, 1fr) var(--size-panel);
-  align-items: start;
-  gap: var(--space-5);
-  padding: var(--space-5) var(--space-6) var(--space-8);
+  grid-template-columns: var(--size-folders) var(--size-list) minmax(0, 1fr) var(--size-rail);
+  background: var(--color-surface);
 }
 
 .inbox:focus {
   outline: none;
 }
 
-.panel {
-  display: grid;
-  gap: var(--space-6);
+.folders {
+  display: flex;
+  flex-direction: column;
 }
 
-/* Phone only: the wider layouts show every part of the Inbox at once. */
+.folders,
+.chats {
+  border-right: var(--border-width) solid var(--color-border);
+}
+
+.columnTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(var(--space-12) + var(--space-1));
+  padding: 0 var(--space-4);
+}
+
+.folderList {
+  display: grid;
+  padding: 0 var(--space-2);
+}
+
+.folder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: calc(var(--space-8) + var(--space-1));
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+button.folder {
+  cursor: pointer;
+}
+
+button.folder:hover {
+  background: var(--color-neutral-hover);
+  color: var(--color-text);
+}
+
+button.folder[aria-pressed='true'] {
+  background: var(--color-action-soft);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.emoji {
+  width: var(--space-5);
+  text-align: center;
+}
+
+.count {
+  margin-left: auto;
+}
+
+.folderHeading {
+  margin: var(--space-3) 0 var(--space-1);
+  padding: 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+}
+
+/* The last thing in the side column, at its bottom edge. */
+.foldersEnd {
+  display: grid;
+  margin-top: auto;
+  padding: var(--space-4);
+}
+
+/* As tall as the heading beside it. */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: calc(var(--space-12) + var(--space-1));
+  padding: 0 var(--space-4);
+}
+
+.toggle {
+  width: var(--space-6);
+  height: var(--space-4);
+  margin-left: var(--space-2);
+  border: var(--border-width-strong) solid var(--color-disabled);
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle at 25% 50%, var(--color-surface) 25%, var(--color-disabled) 30%);
+}
+
+.chatList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+}
+
+/* As tall and wide as a chat, without its content. Still, because nothing is loading. */
+.placeholder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.placeholderFace {
+  flex: none;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-full);
+}
+
+.placeholderText {
+  display: grid;
+  flex: 1;
+  gap: var(--space-2);
+}
+
+.placeholderText span {
+  width: 45%;
+  height: var(--space-3);
+  border-radius: var(--space-1);
+}
+
+.placeholderText span + span {
+  width: 80%;
+}
+
+.placeholderIcon,
+.placeholderName {
+  height: var(--space-4);
+  border-radius: var(--space-1);
+}
+
+.placeholderIcon {
+  width: var(--space-5);
+}
+
+.placeholderName {
+  width: 55%;
+}
+
+.placeholderFace,
+.placeholderText span,
+.placeholderIcon,
+.placeholderName,
+.otherTools span {
+  background: var(--color-surface-sunken);
+}
+
+.nothing {
+  margin: var(--space-4) 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.chip {
+  white-space: nowrap;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Long chats scroll inside the Conversation, so the reply box stays in view. */
+.thread {
+  display: grid;
+  min-height: var(--size-thread);
+  contain: size;
+}
+
+.push {
+  flex: 1;
+}
+
+.sideTools {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-top: calc(var(--space-12) + var(--space-5));
+  border-left: var(--border-width) solid var(--color-border);
+}
+
+/* A square button, as wide as the strip allows. */
+.sideTools .menuRoot > button {
+  padding: var(--space-1) calc(var(--space-1) + var(--border-width-strong));
+}
+
+.otherTools {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.otherTools span {
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-medium);
+}
+
+.menuRoot {
+  position: relative;
+  background: var(--color-surface);
+}
+
+/* Read aloud by screen readers before the current choice. */
+.menuName {
+  position: absolute;
+  width: var(--border-width);
+  height: var(--border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 3;
+  display: grid;
+  /* As wide as its longest choice, and never narrower than its button. */
+  width: max-content;
+  min-width: 100%;
+  max-width: var(--size-panel);
+  padding: var(--space-1);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(var(--scale-press));
+  transform-origin: top left;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-leave) var(--ease),
+    transform var(--duration-leave) var(--ease),
+    visibility 0s var(--duration-leave);
+}
+
+.menuEnd {
+  right: 0;
+  left: auto;
+  transform-origin: top right;
+}
+
+.menuOpen {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity var(--duration-press) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+/* Choices in a menu sit closer to its edge than rows in a list do. */
+.menu > button {
+  --space-3: var(--space-2);
+}
+
+/* A new stage or teammate fades in, in the chat header and in the list. */
+.changed {
+  animation: change var(--duration-medium) var(--ease-out);
+}
+
+.menuRoot .choice {
+  display: inline-flex;
+  white-space: nowrap;
+  gap: var(--space-2);
+}
+
+@keyframes change {
+  from {
+    opacity: 0;
+  }
+}
+
+.contact {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-2);
+}
+
+.contact dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.contact dt {
+  color: var(--color-text-muted);
+}
+
+.contact dd {
+  margin: 0;
+}
+
+.shortOnly {
+  display: none;
+}
+
+/* Phone only: wider screens show the list and the chat together. */
 .tabs {
   display: none;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 80rem) {
   .inbox {
-    grid-template-columns: var(--size-list) minmax(0, 1fr);
+    grid-template-columns: var(--size-list) minmax(0, 1fr) var(--size-rail);
   }
 
-  .panel {
-    grid-column: 2;
+  .folders {
+    display: none;
+  }
+}
+
+@media (max-width: 64rem) {
+  .channelSteps {
+    padding: var(--space-4) var(--space-6) var(--space-8);
+  }
+}
+
+@media (max-width: 56rem) {
+  /* Shorter button names keep the top bar on one line. */
+  .wideOnly {
+    display: none;
+  }
+
+  .shortOnly {
+    display: inline;
+  }
+
+  /* Narrower, but a name and a time still fit on one line. */
+  .inbox {
+    grid-template-columns: calc(var(--size-panel) + var(--space-8)) minmax(0, 1fr) var(--size-rail);
+  }
+
+  .channelPage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .channelInfo {
+    display: none;
+  }
+}
+
+@media (max-width: 50rem) {
+  .thread .menuRoot > button {
+    padding-right: var(--space-2);
+    padding-left: var(--space-2);
+  }
+
+  .push {
+    display: none;
   }
 }
 
 @media (max-width: 44rem) {
-  .bar,
-  .status,
-  .inbox {
-    padding-right: var(--space-4);
-    padding-left: var(--space-4);
+  .app {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .page {
-    padding: var(--space-8) var(--space-4);
+  .rail {
+    display: none;
+  }
+
+  .practiceBar {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .practiceText {
+    padding-left: 0;
+  }
+
+  /* The buttons share the full width, within thumb reach. */
+  .practiceActions {
+    flex: 1 1 100%;
+    gap: var(--space-1);
+  }
+
+  .practiceActions button {
+    flex: 1 1 auto;
+    padding-right: var(--space-2);
+    padding-left: var(--space-2);
+  }
+
+  .guidePage {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .welcomeBody {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4);
+  }
+
+  /* The video would push the actions off the screen. */
+  .video {
+    display: none;
+  }
+
+  .welcomeActions {
+    display: grid;
+  }
+
+  .welcomeNote {
+    padding: 0;
+  }
+
+  .channelSteps {
+    padding: var(--space-4) var(--space-4) var(--space-8);
+  }
+
+  /* One view at a time with tabs in thumb reach, like a chat app. */
+  .content:has(> .practiceBar) {
+    grid-template-rows: auto 1fr auto;
   }
 
   .inbox {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .panel {
-    grid-column: 1;
-  }
-
-  /* One view at a time with tabs in thumb reach, like a chat app. */
-  .sandbox {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    min-height: 100dvh;
-  }
-
-  .status {
-    padding-top: var(--space-4);
-  }
-
-  .steps {
-    gap: var(--space-2) var(--space-4);
-  }
-
+  /* The contact button moves to the free corner of the chat header. */
   .inbox {
-    padding-top: var(--space-4);
-    padding-bottom: var(--space-4);
+    position: relative;
   }
 
-  .inbox:not([data-view='chats']) .chats,
-  .inbox:not([data-view='chat']) .thread,
-  .inbox:not([data-view='details']) .panel {
+  .sideTools {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-3);
+    padding: 0;
+    border: 0;
+  }
+
+  .otherTools,
+  .inbox:not([data-view='chat']) .sideTools {
     display: none;
   }
 
-
-  /* The messages scroll inside the chat, so the reply box stays in view. */
-  .thread {
-    display: grid;
-    grid-template-rows: var(--size-thread);
+  .chats {
+    border-right: 0;
   }
 
-  .next {
-    display: grid;
-    grid-column: 1 / -1;
-  }
-
-  /* The chat header already says this is a practice chat. */
-  .practice {
+  .inbox:not([data-view='chats']) .chats,
+  .inbox:not([data-view='chat']) .thread {
     display: none;
   }
 
   .tabs {
     position: sticky;
-    z-index: 2;
+    z-index: 4;
     bottom: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-2);
     padding: var(--space-2) var(--space-4) max(var(--space-2), env(safe-area-inset-bottom));
     border-top: var(--border-width) solid var(--color-border);

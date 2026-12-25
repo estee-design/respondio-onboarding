@@ -14,11 +14,35 @@
     0 0 0 calc(var(--space-1) + var(--border-width-strong)) var(--color-action);
 }
 
+/* Covers the page, under the control and its guide. */
+.dim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--color-overlay);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--duration-medium) linear,
+    visibility 0s var(--duration-medium);
+}
+
+.lit .dim {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--duration-medium) linear;
+}
+
+.lit .target {
+  position: relative;
+  z-index: 11;
+  background: var(--color-surface);
+}
+
 .live {
   position: absolute;
   z-index: 1;
   width: min(var(--size-guide), 100%);
-  pointer-events: none;
 }
 
 .top {
@@ -32,14 +56,65 @@
   width: var(--size-guide);
 }
 
+.bottom {
+  top: calc(100% + var(--space-4));
+  left: 0;
+  z-index: 2;
+  width: min(var(--size-guide), calc(100vw - var(--space-6)));
+  /* Set by the component when the guide would leave the screen. */
+  transform: translateX(var(--shift, 0%));
+}
+
+.end {
+  right: 0;
+  left: auto;
+}
+
 .guide {
   position: relative;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4);
   border-radius: var(--radius-medium);
   background: var(--color-guide);
   box-shadow: var(--shadow-guide);
   color: var(--color-text-on-guide);
   animation: appear var(--duration-medium) var(--ease);
+}
+
+.guide:focus {
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.skip {
+  margin-right: auto;
+}
+
+/* Quiet words that brighten on hover. Without padding or a hover box, they stay in line with the text above. */
+.skip,
+.back {
+  --space-control: 0;
+  --color-text-action: var(--color-text-on-guide-quiet);
+  --color-action-pressed: var(--color-text-on-guide);
+  --color-neutral-hover: transparent;
+  --color-neutral-pressed: transparent;
+}
+
+.skip:hover,
+.back:hover,
+.skip:focus-within,
+.back:focus-within {
+  --color-text-action: var(--color-text-on-guide);
+}
+
+.guide :focus-visible {
+  outline-color: var(--color-text-on-guide);
 }
 
 .guide::after {
@@ -70,11 +145,33 @@
 .step,
 .text {
   color: var(--color-text-on-guide-muted);
-  font-size: var(--font-size-small);
 }
 
 .title {
+  font-size: var(--font-size-heading);
+  letter-spacing: var(--letter-spacing-heading);
   font-weight: var(--font-weight-bold);
+}
+
+.bottom .guide::after {
+  top: calc(var(--space-1) * -1);
+  left: var(--space-6);
+  /* Keeps pointing at the control when the guide moves. */
+  translate: calc(var(--shift, 0%) * -1);
+}
+
+.end .guide::after {
+  right: var(--space-3);
+  left: auto;
+}
+
+.lit .live {
+  z-index: 12;
+}
+
+/* Points at the last button in the control's top row. */
+.top.end .guide::after {
+  right: calc(var(--space-12) * 2);
 }
 
 @keyframes appear {
@@ -102,17 +199,17 @@
 
 /* Phones have no spare room, so the guide sits above the control instead of covering what is there. */
 @media (max-width: 44rem) {
-  .root {
+  .root:not(.over) {
     display: flex;
     flex-direction: column-reverse;
   }
 
-  .live {
+  .live:not(.bottom) {
     position: static;
     width: 100%;
   }
 
-  .guide {
+  .live:not(.bottom) .guide {
     margin-bottom: var(--space-4);
   }
 }

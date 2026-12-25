@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import { Icon } from '../Icon/Icon';
 import styles from './OptionCard.module.css';
 
 export interface OptionCardProps {
@@ -8,6 +10,10 @@ export interface OptionCardProps {
   initials?: string;
   /** A short label on the right, such as a time or "Popular". */
   meta?: string;
+  /** A small mark on the circle, such as the channel a chat came from. */
+  badge?: ReactNode;
+  /** A line under the detail, such as the stage of a chat. Compact size only. */
+  footer?: ReactNode;
   selected?: boolean;
   disabled?: boolean;
   /** `compact` for lists inside a panel. */
@@ -21,6 +27,8 @@ export function OptionCard({
   detail,
   initials,
   meta,
+  badge,
+  footer,
   selected = false,
   disabled = false,
   size = 'regular',
@@ -34,18 +42,22 @@ export function OptionCard({
       disabled={disabled}
       onClick={onSelect}
     >
-      {initials ? (
+      {initials && (
         <span className={styles.initials} aria-hidden="true">
           {initials}
+          {badge && <span className={styles.badge}>{badge}</span>}
         </span>
-      ) : (
-        <span className={styles.radio} aria-hidden="true" />
       )}
+      {!initials && size === 'regular' && <span className={styles.radio} aria-hidden="true" />}
       <span className={styles.body}>
-        <span className={styles.title}>{title}</span>
+        <span className={styles.head}>
+          <span className={styles.title}>{title}</span>
+          {meta && <span className={styles.meta}>{meta}</span>}
+        </span>
         {detail && <span className={styles.detail}>{detail}</span>}
+        {size === 'compact' && footer && <span className={styles.footer}>{footer}</span>}
       </span>
-      {meta && <span className={styles.meta}>{meta}</span>}
+      {size === 'compact' && selected && !meta && <Icon name="tick" />}
     </button>
   );
 }

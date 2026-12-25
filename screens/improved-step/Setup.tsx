@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Button, OptionCard } from '../../components';
+import { Button, Icon, OptionCard } from '../../components';
 import styles from '../layout.module.css';
 
 const needs = [
-  'A phone number that can receive a text or call and is not in use on WhatsApp',
+  'A phone number that is not on WhatsApp, or one that uses the WhatsApp Business app',
   'Admin access to your business in Meta Business Suite, or time to create one',
   'A public business website',
   'Your legal company name and address',
@@ -20,7 +20,7 @@ const canShare = () =>
   typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
 
 /** The screen after: the owner decides who does the setup, and sees what it takes before it starts. */
-export function Setup({ onBack }: { onBack: () => void }) {
+export function Setup({ from, onBack, onConnect }: { from: 'guide' | 'sandbox'; onBack: () => void; onConnect: () => void }) {
   const [who, setWho] = useState<'team' | 'me' | null>(null);
   const [copied, setCopied] = useState<'idle' | 'copied' | 'shared' | 'failed'>('idle');
 
@@ -53,12 +53,12 @@ export function Setup({ onBack }: { onBack: () => void }) {
 
   return (
     <>
-      <header className={styles.bar}>
-        <p className={styles.brand}>Respond.io</p>
+      <div className={styles.back}>
         <Button variant="quiet" onClick={onBack}>
-          Back to the sandbox
+          <Icon name="back" small />
+          {from === 'guide' ? 'Back to the checklist' : 'Back to the sandbox'}
         </Button>
-      </header>
+      </div>
       <main className={styles.page}>
         <div className={styles.intro}>
           <h1 className={styles.title} tabIndex={-1}>
@@ -84,14 +84,16 @@ export function Setup({ onBack }: { onBack: () => void }) {
 
         {who && (
           <section className={styles.section} aria-labelledby="needs-heading">
-            <h2 id="needs-heading" className={styles.heading}>
-              {who === 'team' ? 'What they will need' : 'What you will need'}
-            </h2>
-            <ul className={styles.needs}>
-              {needs.map((need) => (
-                <li key={need}>{need}</li>
-              ))}
-            </ul>
+            <div className={styles.callout}>
+              <h2 id="needs-heading" className={styles.heading}>
+                {who === 'team' ? 'What they will need' : 'What you will need'}
+              </h2>
+              <ul className={styles.needs}>
+                {needs.map((need) => (
+                  <li key={need}>{need}</li>
+                ))}
+              </ul>
+            </div>
             <div className={styles.actions}>
               {who === 'team' ? (
                 <Button variant="primary" onClick={send}>
@@ -99,14 +101,13 @@ export function Setup({ onBack }: { onBack: () => void }) {
                 </Button>
               ) : (
                 <>
-                  <Button variant="primary" disabled>
+                  <Button variant="primary" onClick={onConnect}>
                     Connect WhatsApp
                   </Button>
                   <Button onClick={send}>{sharing ? 'Send this list to myself' : 'Copy this list'}</Button>
                 </>
               )}
               <p className={styles.hint} role="status">
-                {who === 'me' && copied === 'idle' && 'Connect WhatsApp opens the next screen, which is built in Task 3.'}
                 {who === 'me' && copied === 'copied' && 'Copied. Paste it somewhere you will see it later.'}
                 {copied === 'shared' && 'Shared. You can keep using the sandbox.'}
                 {who === 'team' && copied === 'copied' && 'Paste it into a chat or email to your teammate.'}

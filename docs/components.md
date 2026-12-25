@@ -2,15 +2,15 @@
 
 Use this file to build a new onboarding screen. It is written for designers, engineers and AI coding tools. You should not need to ask anyone or open the component source.
 
-To see every component and state, open [Storybook](https://respondio-onboarding-sandy.vercel.app/storybook).
+To see every component, state and token, and try them out, open [Storybook](https://respondio-onboarding-sandy.vercel.app/storybook).
 
 ## The rules
 
 1. **Only use the five components below.** Do not write your own button, card, list item, tooltip or chat.
 2. **Do not write new styles.** No new CSS files, no `style={}`, no `className` on a component. Components do not accept `className` or `style`.
 3. **Arrange the page with the shared layout classes** in `screens/layout.module.css`. The list is in [Page layout](#page-layout).
-4. **Never type a raw colour, size or font.** They all live in `tokens/tokens.css`.
-5. **One primary button on the screen at a time.** Everything else is `secondary` or `quiet`.
+4. **Never type a raw colour, size or font.** Use the names in `tokens/tokens.css`. Do not use the `--dls-` names in `tokens/respondio.css` directly. They hold the values measured in Respond.io.
+5. **One primary button on the screen at a time.** Everything else is `secondary` or `quiet`. The practice Inbox is the one exception: Send in the chat and Connect channel in the top bar are both primary.
 6. **If something is missing, stop and ask for it.** Do not build a one-off version. See [When something is missing](#when-something-is-missing).
 
 ## Start a screen
@@ -18,7 +18,7 @@ To see every component and state, open [Storybook](https://respondio-onboarding-
 Put the screen in its own folder inside `screens/`. Import only from these places:
 
 ```tsx
-import { Button, ChecklistItem, CoachMark, Conversation, OptionCard } from '../../components';
+import { Button, ChecklistItem, CoachMark, Conversation, Icon, OptionCard } from '../../components';
 import styles from '../layout.module.css';
 ```
 
@@ -30,12 +30,12 @@ Every normal page has the same shape:
 export function ExampleScreen({ onBack }: { onBack: () => void }) {
   return (
     <>
-      <header className={styles.bar}>
-        <p className={styles.brand}>Respond.io</p>
+      <div className={styles.back}>
         <Button variant="quiet" onClick={onBack}>
+          <Icon name="back" small />
           Back
         </Button>
-      </header>
+      </div>
       <main className={styles.page}>
         <div className={styles.intro}>
           <h1 className={styles.title} tabIndex={-1}>
@@ -58,9 +58,8 @@ These classes only decide where things sit. They already work on desktop and pho
 
 | Class | Put it on | Use it for |
 | --- | --- | --- |
-| `bar` | `header` | The strip at the top of the page |
-| `brand` | `p` in `bar` | The product name |
-| `page` | `main` | A centred column with space between its children |
+| `back` | `div` before `main` | Holds the Back button |
+| `page` | `main` | The main column, with space between its children |
 | `intro` | `div` | Groups the title and lead |
 | `title` | `h1` | The page title. One per screen |
 | `lead` | `p` | One sentence under the title |
@@ -68,12 +67,16 @@ These classes only decide where things sit. They already work on desktop and pho
 | `steps` | `ol` | A row of compact `ChecklistItem`s |
 | `section` | `section` | A part of the page with its own heading |
 | `heading` | `h2` | The heading of a section |
+| `text` | `p` | Normal text in a section, including warnings |
 | `options` | `div` with `role="group"` | A stack of `OptionCard`s |
 | `needs` | `ul` | A plain bullet list |
+| `callout` | `div` | A blue box for what people need to know or prepare |
 | `actions` | `div` | A row of `Button`s, with an optional `hint` |
-| `hint` | `p` | Small supporting text or a status message |
+| `hint` | `p` | Small supporting text that people can skip. It can stand alone or sit in `actions` |
 
-The other classes in that file (`sandbox`, `status`, `inbox`, `chats`, `thread`, `panel`, `group`, `tabs`, `next`, `practice`) belong to the three-column Inbox. Do not use them on normal pages.
+The other classes in that file belong to the practice Inbox, the welcome pop-up and the product frame. Do not use them on normal pages.
+
+`screens/AppShell.tsx` adds the product frame, and `screens/ChannelPage.tsx` adds the WhatsApp column beside the setup steps. `src/App.tsx` puts them around a screen, so a new page does not add them itself. The frames, the welcome pop-up, the "Connect a channel" pop-up and the menus in the chat header are parts of the prototype's screens, not components. The Inbox folder rows are too. There is no pop-up component, so do not add a pop-up to a new screen. Two screens already draw their own, so a pop-up is the first candidate if the set grows.
 
 ## Tokens
 
@@ -83,13 +86,43 @@ You only need tokens when changing a component or the shared layout. A new scree
 | --- | --- |
 | Normal text, secondary text | `--color-text`, `--color-text-muted` |
 | Page background, card background | `--color-canvas`, `--color-surface` |
-| Lines around cards, lines around controls | `--color-border`, `--color-border-strong` |
+| Lines between areas, lines around controls | `--color-border`, `--color-border-strong` |
+| Shadow under a card, under a pop-up, on a focused reply box | `--shadow-card`, `--shadow-popover`, `--shadow-focus` |
 | Main action, selected background | `--color-action`, `--color-action-soft` |
+| Blue text on white or grey | `--color-text-action` |
 | Finished | `--color-success`, `--color-success-soft` |
 | Space inside a group of related things | `--space-2` or `--space-3` |
 | Space inside a card | `--space-4` or `--space-5` |
 | Space between sections | `--space-8` |
 | Text sizes | `--font-size-small`, `--font-size-body`, `--font-size-heading`, `--font-size-title` |
+
+## Motion
+
+Motion shows what just changed. Components already include it, so a new screen should not add any.
+
+| Change | Motion | Token |
+| --- | --- | --- |
+| A button is pressed, a menu opens | Small change in size | `--duration-press` |
+| A menu closes | Fade | `--duration-leave` |
+| A step is done, a message arrives, a choice changes | Fade, sometimes with a small move | `--duration-medium` |
+| A checklist row opens | Height | `--duration-expand` |
+| The progress bar fills | Width | `--duration-fill` |
+
+Never make people wait for motion, and never move something that was already there when the screen opened. Loop only while something is happening, such as typing or connecting. The tokens turn motion off for people who ask their device for less motion.
+
+## Icons
+
+Every icon comes from [Tabler Icons](https://tabler.io/icons) through `Icon`, by name: `<Icon name="back" />`. Use `small` next to text.
+
+| For | Names |
+| --- | --- |
+| Moving around | `back`, `next`, `down`, `close` |
+| Actions | `play`, `send`, `sparkle`, `link`, `phone` |
+| Status | `tick`, `ticks`, `circle-tick`, `circle-tick-filled`, `info` |
+| People and chats | `person`, `people`, `mine`, `contacts`, `chat`, `inbox`, `agent` |
+| Product areas | `guide`, `broadcast`, `workflow`, `reports` |
+
+To add one, add it to the list in `components/Icon/Icon.tsx`. Icons are always decorative, so the control needs its own text or `aria-label`. Channel logos use `ChannelIcon`.
 
 ## Components
 
@@ -101,15 +134,15 @@ You only need tokens when changing a component or the shared layout. A new scree
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `children` | text | required | Start with a verb: "Open the sandbox" |
+| `children` | text, with an optional `Icon` | required | Start with a verb: "Open the sandbox". A button with only an icon needs an `aria-label` |
 | `variant` | `primary`, `secondary`, `quiet` | `secondary` | `primary` is the one main action. `quiet` is for low-priority actions, such as Back |
-| `loading` | boolean | `false` | Shows a spinner and blocks presses. Change the label too: "Connecting" |
+| `loading` | boolean | `false` | Shows a spinner, blocks presses and keeps keyboard focus. Change the label too: "Connecting" |
 | `disabled` | boolean | `false` | Say nearby why it is off, in a `hint` |
 | `type` | `button`, `submit` | `button` | Use `submit` inside a form |
 
 It also accepts normal button attributes, such as `onClick` and `aria-label`.
 
-**States:** default, hover, focus, loading, disabled.
+**States:** default, hover, pressed, focus, loading, disabled.
 
 ```tsx
 <div className={styles.actions}>
@@ -128,14 +161,16 @@ It also accepts normal button attributes, such as `onClick` and `aria-label`.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `step` | number | required | Its position in the list, starting at 1. A tick replaces it when done |
-| `title` | text | required | Start with a verb |
+| `step` | number | required | Its position in the list, starting at 1. Compact rows show it, and a tick replaces it when done |
+| `ticked` | true or false | true when `done` | False keeps a done step grey. Turn it on once the step is on screen, so people see the tick appear |
+| `title` | text | required | Start with a verb. For compact rows, use three words or fewer so the row fits on one line on a laptop |
 | `detail` | text | none | One short sentence. Regular size only |
 | `status` | `todo`, `current`, `done` | `todo` | Only one item is `current` at a time |
-| `size` | `regular`, `compact` | `regular` | `compact` is a one-line progress row |
-| `action` | `Button`s | none | Only on the `current` item. Regular size only. Buttons only, not other content |
+| `size` | `regular`, `compact` | `regular` | `compact` is a one-line progress row. On phones only the current one shows its name |
+| `picture` | decorative content | none | Shown beside the detail on wide screens. Regular size only |
+| `action` | `Button`s | none | Regular size only. Buttons only, not other content. Primary on the `current` item, secondary on the others, such as "Practise again" on a finished one |
 
-**States:** not started, current, done, each in both sizes.
+**States:** not started, current, done, each in both sizes. Regular items with a `detail` or `action` open and close. The current one starts open.
 
 It renders an `li`, so its parent must be an `ol`.
 
@@ -146,7 +181,7 @@ It renders an `li`, so its parent must be an `ol`.
     step={2}
     status="current"
     title="Answer a practice customer"
-    detail="Three quick tasks."
+    detail="Answer a sample chat and try the main Inbox tools."
     action={
       <Button variant="primary" onClick={open}>
         Open the sandbox
@@ -173,8 +208,10 @@ It renders an `li`, so its parent must be an `ol`.
 | `size` | `regular`, `compact` | `regular` | `compact` is for lists inside a panel |
 | `initials` | one or two letters | none | Replaces the round marker. For people and chats |
 | `meta` | text | none | A short label on the right, such as a time |
+| `badge` | `ChannelIcon` | none | A small mark on the circle. Needs `initials` |
+| `footer` | short content | none | A line under the detail. Compact size only |
 
-**States:** default, hover, focus, selected, disabled.
+**States:** default, hover, pressed, focus, selected, disabled.
 
 Put the cards in a labelled group, so screen readers announce the question.
 
@@ -194,18 +231,23 @@ Put the cards in a labelled group, so screen readers announce the question.
 
 **Use it for** pointing at one real control and saying what to do with it.
 
-**Do not use it for** errors, warnings or information people must read. It is a hint, and people can ignore it. Never open two at once.
+**Do not use it for** errors, warnings or information people must read. It is a hint, and people can skip it. Never open two at once.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `children` | the control | required | The guide wraps the control and points at it |
 | `open` | boolean | required | Shows or hides the guide. The control works either way |
+| `spotlight` | boolean | `false` | Dims and blocks the rest of the page. Use it only for a short guided start, and always with `onSkip` |
+| `onBack`, `onNext`, `onSkip` | functions | none | Each one adds its button. Leave out `onBack` on the first step. Next says "Got it!" on the last step. Escape also skips a spotlight guide |
+| `quiet` | boolean | `false` | Hides the text but keeps the page dimmed, for example while the control's own menu is open |
 | `title` | text | required | Start with a verb: "Choose Hot Lead" |
 | `text` | text | none | Why it helps, in one short sentence |
-| `step`, `total` | numbers | none | Give both to show "2 of 3" |
-| `placement` | `top`, `left` | `top` | `left` needs about 18rem free beside the control. Narrow screens always use the space above |
+| `step`, `total` | numbers | none | Give both to show "2 of 3". With `onNext`, the count moves into that button: "Next (2/3)" |
+| `placement` | `top`, `top-end`, `left`, `bottom`, `bottom-end` | `top` | Use `bottom` for controls at the top of the screen. The `-end` ones line up with the control's right edge. `left` needs about 27rem free beside the control. On narrow screens it moves above the control |
 
-**States:** open above, open left, title only, closed.
+**States:** open above, open left, open below, open below at the right edge, title only, with buttons, last step, spotlight, closed.
+
+Next must never mark a task as done. Only doing the task does that.
 
 Leave space above the control. On wide screens the guide covers what is there.
 
@@ -225,15 +267,17 @@ Leave space above the control. On wide screens the guide covers what is there.
 | --- | --- | --- | --- |
 | `contactName` | text | required | The customer |
 | `channel` | text | required | Where they write from, such as "WhatsApp" |
-| `messages` | list of messages | required | Each has `id`, `from` (`customer` or `team`), `text` and `time` |
+| `messages` | list of messages | required | Each has `id`, `from` (`customer`, `team` or `system` for events), `text` and `time` |
+| `channelIcon` | `ChannelIcon` | none | Shown on the customer's circle and in the reply box |
+| `controls` | content | none | Controls for this chat, at the right of the header |
 | `onSend` | function | none | Receives the text. Your screen adds it to `messages` |
-| `note` | text | none | Shown after the channel. Always use it to say when a chat is not real |
+| `note` | text | none | Shown under the name instead of the channel. Always use it to say when a chat is not real |
 | `suggestedReply` | text | none | Adds a button that fills in the reply box |
 | `typing` | boolean | `false` | Shows that the customer is writing |
 | `disabled` | boolean | `false` | Turns the reply box off, with the text "Connect a channel to reply" |
 | `guide` | `CoachMark` props | none | Points a guide at the reply box |
 
-**States:** waiting for a reply, with a guide, customer typing, empty, disabled.
+**States:** waiting for a reply, reply box hover, reply box focus, with a guide, with controls, customer typing, with events, empty, disabled.
 
 It has its own `h2`, buttons and scrolling. One of its buttons is primary, so do not add another primary button beside it.
 
@@ -248,17 +292,56 @@ It has its own `h2`, buttons and scrolling. One of its buttons is primary, so do
 />
 ```
 
+## Screens with several steps
+
+`ChecklistItem` only holds buttons, so the content of a step goes in a `section` below a compact row. Show one step at a time.
+
+```tsx
+<ol className={styles.steps}>
+  <ChecklistItem size="compact" step={1} title="Choose a number" status="done" />
+  <ChecklistItem size="compact" step={2} title="Get details ready" status="current" />
+</ol>
+<section className={styles.section}>
+  <h2 ref={stepHeading} className={styles.heading} tabIndex={-1}>
+    Step 2 of 2: Get details ready
+  </h2>
+  <p className={styles.text}>What to do in this step.</p>
+  <div className={styles.actions}>
+    <Button variant="primary" onClick={finish}>
+      I have everything
+    </Button>
+    <Button variant="quiet" onClick={goBack}>
+      Back to step 1
+    </Button>
+  </div>
+</section>
+```
+
+- The "Back" at the top leaves the screen. "Back to step 1" goes back one step and keeps the answers.
+- When everything is finished, remove both and leave one primary button.
+
+## Warnings
+
+There is no warning component. Until there is one:
+
+- Put the warning in a `text` paragraph next to the choice it is about, never in a `hint`.
+- Start with what to do or not do: "Do not delete anything yet."
+- Turn off the button that would let people carry on, and offer a safe choice.
+
 ## Words
 
 - Write "Respond.io" with a capital R.
 - Use plain, short words. Say what is needed before people start.
 - Use sentence case for titles and buttons.
 - Say clearly when something is practice or not real.
+- Do not guess who is reading. An owner or a teammate may open the same screen, so avoid words like "your boss".
 
 ## Behaviour every screen needs
 
 - **Status messages:** put changing text, such as "Copied", in a `p` with `role="status"` that is always on the page. Screen readers miss it if the whole element appears at once.
-- **When the title changes** after a step is finished, move focus to the `h1`.
+- **When the title changes** after a step is finished, move focus to the `h1`. When only the step changes, move focus to that step's `h2`, which needs `tabIndex={-1}`.
+- **Progress:** save a result as soon as it happens, not when people press the next button. Keep what people did when they leave a screen and come back.
+- **Back:** return people to the screen they came from, and name that screen on the button if there is more than one.
 - **Waiting:** show `loading` on the button that was pressed. Clear any timers when the screen closes.
 - **Keyboard:** everything must work with Tab, Enter and Space. The components already do this.
 

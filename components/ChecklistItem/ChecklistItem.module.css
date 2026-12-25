@@ -1,86 +1,112 @@
 .item {
-  display: flex;
-  gap: var(--space-4);
   list-style: none;
 }
 
+.title {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Regular: a row that opens. */
 .regular {
-  padding: var(--space-5);
-  border: var(--border-width) solid var(--color-border);
+  padding: 0 var(--space-6);
   border-radius: var(--radius-large);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
-.regular.current {
-  border-color: var(--color-action);
-}
-
-.compact {
+.row {
+  display: flex;
   align-items: center;
   gap: var(--space-2);
+  width: 100%;
+  min-height: calc(var(--space-12) + var(--space-2));
+  margin: 0;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.row .title {
+  flex: 1;
+}
+
+button.row {
+  cursor: pointer;
+}
+
+button.row:hover .title {
+  color: var(--color-text-action);
+}
+
+button.row:active .title {
+  color: var(--color-action-pressed);
 }
 
 .marker {
-  display: grid;
   flex: none;
-  place-items: center;
-  width: var(--size-marker);
-  height: var(--size-marker);
-  border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-full);
   color: var(--color-text-muted);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-bold);
-  transition: background-color var(--duration-medium) var(--ease);
 }
 
-.current .marker {
-  border-color: var(--color-action);
-  background: var(--color-action);
-  color: var(--color-text-on-action);
-}
-
-.done .marker {
-  border-color: transparent;
-  background: var(--color-success-soft);
+.ticked {
   color: var(--color-success);
 }
 
-.tick {
-  width: var(--size-icon);
-  height: var(--size-icon);
+.panel {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-4) 0 var(--space-5);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.arrow {
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.arrowOpen {
+  transform: rotate(-180deg);
+}
+
+/* The base rule sets how the panel closes, and .expanded how it opens. */
+.expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-medium) var(--ease-out);
+}
+
+.expanded {
+  grid-template-rows: 1fr;
+  transition-duration: var(--duration-expand);
+}
+
+/* Closed content is hidden from the keyboard and screen readers. The extra width keeps focus rings whole. */
+.clip {
+  min-height: 0;
+  margin: 0 calc(var(--space-2) * -1);
+  padding: 0 var(--space-2);
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    visibility 0s var(--duration-medium);
+}
+
+.expanded .clip {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--duration-medium) var(--ease-out);
 }
 
 .body {
   flex: 1;
-  min-width: 0;
+  max-width: var(--size-text);
 }
 
-.title,
 .detail {
   margin: 0;
-}
-
-.title {
-  font-weight: var(--font-weight-medium);
-}
-
-.todo .title,
-.done .title {
-  color: var(--color-text-muted);
-}
-
-.regular .title {
-  font-size: var(--font-size-heading);
-  line-height: var(--line-height-body);
-}
-
-.regular.todo .title {
-  color: var(--color-text);
-}
-
-.detail {
-  color: var(--color-text-muted);
 }
 
 .action {
@@ -88,6 +114,71 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-top: var(--space-4);
+}
+
+.picture {
+  flex: none;
+  width: var(--size-picture);
+}
+
+/* Compact: a step in a row. */
+.compact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-8);
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-3);
+  border-radius: var(--radius-small);
+  background: var(--color-surface-sunken);
+  transition:
+    background-color var(--duration-medium) var(--ease-out),
+    color var(--duration-medium) var(--ease-out);
+}
+
+.compact .title {
+  font-weight: var(--font-weight-medium);
+}
+
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+  color: var(--color-text-on-action);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+}
+
+.compact.current {
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+}
+
+.current .number {
+  background: var(--color-surface);
+  color: var(--color-text-action);
+}
+
+.compact.done {
+  background: var(--color-success-soft);
+}
+
+.done .number {
+  background: var(--color-success);
+}
+
+.finished {
+  animation: finish var(--duration-medium) var(--ease-out);
+}
+
+@keyframes finish {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }
 
 /* Read aloud by screen readers; the marker shows the same thing visually. */
@@ -98,4 +189,34 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (max-width: 64rem) {
+  .picture {
+    display: none;
+  }
+}
+
+@media (max-width: 44rem) {
+  .regular {
+    padding: 0 var(--space-4);
+  }
+
+  .compact {
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  }
+
+  /* Only the current step has room for its name. The rest show their number or tick. */
+  .compact:not(.current) {
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .compact:not(.current) .title {
+    position: absolute;
+    width: var(--border-width);
+    height: var(--border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
