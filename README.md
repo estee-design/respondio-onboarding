@@ -184,7 +184,7 @@ This prototype is a lite version of the idea. If with more time I would work on:
 
 ### Components
 
-Button, ChecklistItem, CoachMark, OptionCard and Conversation, each with its states in Storybook. Every colour, size and font comes from `tokens/tokens.css`, and `npm run check:tokens` fails the build if a raw value is used. The Inbox folder list, menus, pop-ups and page frame are parts of the screens, built with the same tokens. If the set grows, a pop-up would be the first one to add, because the screens already draw three.
+There are five main components: Button, ChecklistItem, CoachMark, OptionCard and Conversation, each with its states in Storybook. Every colour, size and font comes from `tokens/tokens.css`, and `npm run check:tokens` fails the build if a raw value is used. Small supporting parts, such as the menu, text field and pop-up, also come from `components/`, so the screens don’t draw any controls of their own. The same check fails the build if they do.
 
 ## Task 3: Make it reusable
 
