@@ -14,6 +14,7 @@ const marks = {
 } as const;
 
 export type ChannelName = keyof typeof marks;
+export const channelNames = Object.keys(marks) as ChannelName[];
 
 /** The mark of a messaging app. Always decorative: name the channel in text beside it. */
 export function ChannelIcon({ name, plain = false }: { name: ChannelName; plain?: boolean }) {

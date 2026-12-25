@@ -1,0 +1,82 @@
+/* Always one row. When space is short, the title wraps beside the buttons. */
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--space-12) + var(--space-2));
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-info);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: var(--space-2);
+}
+
+.text svg {
+  color: var(--color-action);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  text-wrap: balance;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+.arrow,
+.cover {
+  display: none;
+}
+
+@media (max-width: 44rem) {
+  .text {
+    padding-left: 0;
+  }
+
+  .actions {
+    display: none;
+  }
+
+  .arrow {
+    display: block;
+  }
+
+  .cover {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .cover:hover {
+    background: var(--color-neutral-hover);
+  }
+
+  .cover:active {
+    background: var(--color-neutral-pressed);
+  }
+
+  .cover:focus-visible {
+    outline-offset: calc(-1 * var(--border-width-strong));
+  }
+}

@@ -1,0 +1,30 @@
+.bar {
+  height: var(--space-1);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  appearance: none;
+}
+
+.regular {
+  width: calc(var(--space-12) * 3);
+}
+
+.small {
+  width: var(--space-5);
+}
+
+.bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.bar::-webkit-progress-value {
+  background: var(--color-guide-area);
+  transition: inline-size var(--duration-fill) var(--ease-out);
+}
+
+.bar::-moz-progress-bar {
+  background: var(--color-guide-area);
+  transition: inline-size var(--duration-fill) var(--ease-out);
+}

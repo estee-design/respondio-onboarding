@@ -1,4 +1,4 @@
-import { Button, ChannelIcon, ChecklistItem, Icon, type ChannelName } from '../../components';
+import { Button, ChannelIcon, ChecklistItem, Icon, ProgressBar, type ChannelName } from '../../components';
 import { AppShell, guideSteps } from '../AppShell';
 import { PhoneMenu } from '../PhoneMenu';
 import styles from '../layout.module.css';
@@ -44,7 +44,7 @@ export function Guide({ practised, seen, learned, onOpenSandbox, onPractiseAgain
           </h1>
           <PhoneMenu current="guide" done={done} />
           <div className={styles.progress}>
-            <progress value={Number(seen) + Number(learned)} max={guideSteps} aria-label="Steps done" />
+            <ProgressBar label="Steps done" value={Number(seen) + Number(learned)} max={guideSteps} />
             <span>{done} of {guideSteps}</span>
           </div>
         </div>

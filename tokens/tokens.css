@@ -126,6 +126,15 @@
   --shadow-menu: 0 0 0 1px rgb(16 24 40 / 0.06), 0 4px 12px rgb(16 24 40 / 0.08);
   --shadow-focus: var(--shadow-composer-hover);
 
+  --opacity-faint: 0.4;
+  --opacity-picture: 0.85;
+
+  /* What sits on top of what: menus and messages, then a guide with the page dimmed behind it. */
+  --layer-menu: 3;
+  --layer-dim: 10;
+  --layer-lit: 11;
+  --layer-guide: 12;
+
   /* Motion: small and short, and only when something changed. Our own values, except the first
      duration and curve. Leaving is faster than arriving. */
   --duration-fast: var(--dls-default-transition-duration);
@@ -134,6 +143,9 @@
   --duration-medium: 200ms;
   --duration-expand: 320ms;
   --duration-fill: 500ms;
+  /* These two repeat, only while something is happening. */
+  --duration-spin: 800ms;
+  --duration-type: 1200ms;
   --ease: var(--dls-default-transition-timing-function);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --move-small: 6px;

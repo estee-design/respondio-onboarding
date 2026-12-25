@@ -11,19 +11,16 @@ export interface CoachMarkProps {
   title: string;
   /** Why it helps, in one short sentence. */
   text?: string;
-  /** Position in the guide, for example 1 of 3. */
+  /** Position in the guide, shown in the Next button as 1/4. */
   step?: number;
   total?: number;
-  /**
-   * Side of the control the guide sits on. The `-end` ones line up with its right edge.
-   * On narrow screens `left` moves above the control.
-   */
-  placement?: 'top' | 'top-end' | 'left' | 'bottom' | 'bottom-end';
+  /** Side of the control the guide sits on. The `-end` ones line up with its right edge. */
+  placement?: 'top-end' | 'bottom' | 'bottom-end';
   /** Dims the rest of the page and blocks it. Always give `onSkip` too, so people can leave. */
   spotlight?: boolean;
   /** Hides the guide's text for now, for example while a menu of the control is open. The page stays dimmed. */
   quiet?: boolean;
-  /** Each of these adds its button. Next also shows the position, and says "Got it!" on the last step. */
+  /** Each of these adds its button. Next says "Got it!" on the last step. */
   onBack?: () => void;
   onNext?: () => void;
   /** Ends the guide. With `spotlight`, Escape does the same. */
@@ -50,7 +47,7 @@ export function CoachMark({
   text,
   step,
   total,
-  placement = 'top',
+  placement = 'bottom',
   spotlight = false,
   quiet = false,
   onBack,
@@ -117,11 +114,6 @@ export function CoachMark({
         {shown && (
           <div ref={guide} className={styles.guide} role="group" aria-labelledby={id} tabIndex={-1}>
             <div id={id}>
-              {step && total && !onNext && (
-                <p className={styles.step}>
-                  {step} of {total}
-                </p>
-              )}
               <p className={styles.title}>{title}</p>
               {text && <p className={styles.text}>{text}</p>}
             </div>
@@ -129,17 +121,15 @@ export function CoachMark({
               <div className={styles.actions}>
                 {onSkip && (
                   <span className={styles.skip}>
-                    <Button variant="quiet" onClick={onSkip}>
+                    <Button variant="quiet" onDark onClick={onSkip}>
                       Skip
                     </Button>
                   </span>
                 )}
                 {onBack && (
-                  <span className={styles.back}>
-                    <Button variant="quiet" onClick={onBack}>
-                      Back
-                    </Button>
-                  </span>
+                  <Button variant="quiet" onDark onClick={onBack}>
+                    Back
+                  </Button>
                 )}
                 {onNext && (
                   <Button variant="primary" onClick={onNext}>

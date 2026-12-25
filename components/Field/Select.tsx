@@ -1,11 +1,19 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import { Icon } from '../../components';
-import styles from '../layout.module.css';
+import { Icon } from '../Icon/Icon';
+import styles from './Field.module.css';
 
-const levels = ['Owner', 'Manager', 'Agent'];
+export interface SelectProps {
+  label: string;
+  /** Shown while nothing is chosen. It is not one of the choices. */
+  placeholder: string;
+  options: string[];
+  /** Empty until something is chosen. */
+  value: string;
+  onChange: (value: string) => void;
+}
 
-/** The access level list of Respond.io. The browser's own list cannot be styled. Focus stays on the field, and arrow keys move the highlight. */
-export function LevelSelect({ value, onChange }: { value: string; onChange: (level: string) => void }) {
+/** A short list in a form. The browser's own list cannot be styled. Focus stays on the field, and arrow keys move the highlight. */
+export function Select({ label, placeholder, options, value, onChange }: SelectProps) {
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -13,11 +21,11 @@ export function LevelSelect({ value, onChange }: { value: string; onChange: (lev
   const [active, setActive] = useState(0);
 
   const show = () => {
-    setActive(Math.max(levels.indexOf(value), 0));
+    setActive(Math.max(options.indexOf(value), 0));
     setOpen(true);
   };
   const choose = (index: number) => {
-    onChange(levels[index]);
+    onChange(options[index]);
     setOpen(false);
   };
 
@@ -39,7 +47,7 @@ export function LevelSelect({ value, onChange }: { value: string; onChange: (lev
       setOpen(false);
       return;
     }
-    const letter = levels.findIndex((level) => level[0].toLowerCase() === key.toLowerCase());
+    const letter = options.findIndex((option) => option[0].toLowerCase() === key.toLowerCase());
     if (!['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', ' ', 'Escape'].includes(key) && letter < 0) return;
     if (key === 'Escape' && !open) return;
     event.preventDefault();
@@ -48,24 +56,24 @@ export function LevelSelect({ value, onChange }: { value: string; onChange: (lev
       show();
       if (letter >= 0) setActive(letter);
     } else if (key === 'Enter' || key === ' ') choose(active);
-    else if (key === 'ArrowDown') setActive(Math.min(active + 1, levels.length - 1));
+    else if (key === 'ArrowDown') setActive(Math.min(active + 1, options.length - 1));
     else if (key === 'ArrowUp') setActive(Math.max(active - 1, 0));
     else if (key === 'Home') setActive(0);
-    else if (key === 'End') setActive(levels.length - 1);
+    else if (key === 'End') setActive(options.length - 1);
     else setActive(letter);
   };
 
   return (
     <div ref={root} className={styles.field}>
       <label id={`${id}-label`} htmlFor={id}>
-        Access Level
+        {label}
       </label>
       <div className={styles.select}>
         <button
           type="button"
           id={id}
           role="combobox"
-          className={styles.selectButton}
+          className={`${styles.control} ${styles.button}`}
           aria-labelledby={`${id}-label`}
           aria-haspopup="listbox"
           aria-expanded={open}
@@ -74,30 +82,30 @@ export function LevelSelect({ value, onChange }: { value: string; onChange: (lev
           onClick={() => (open ? setOpen(false) : show())}
           onKeyDown={onKeyDown}
         >
-          <span className={value ? undefined : styles.selectEmpty}>{value || 'Select access level'}</span>
+          <span className={value ? undefined : styles.empty}>{value || placeholder}</span>
           <Icon name="down" />
         </button>
         <ul
           ref={list}
           id={`${id}-list`}
-          className={styles.selectList}
+          className={styles.list}
           role="listbox"
           aria-labelledby={`${id}-label`}
           hidden={!open}
           // Pressing a choice would take focus off the field.
           onMouseDown={(event) => event.preventDefault()}
         >
-          {levels.map((level, index) => (
+          {options.map((option, index) => (
             <li
-              key={level}
+              key={option}
               id={`${id}-${index}`}
               role="option"
-              aria-selected={level === value}
-              className={index === active ? styles.selectActive : undefined}
+              aria-selected={option === value}
+              className={index === active ? styles.active : undefined}
               onPointerMove={() => setActive(index)}
               onClick={() => choose(index)}
             >
-              {level}
+              {option}
             </li>
           ))}
         </ul>

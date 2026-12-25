@@ -7,6 +7,7 @@
 - **Date:** 2026-12-25
 - **Tool:** Claude Code, in a new session with no knowledge of this project. It reported that it did not open the component source, other screens or the first prompt.
 - **Screen:** "Set up an AI Agent". It was chosen because it differs from the [first test](../prompt.md). It needs two questions in one step, a risk that is allowed, a chat with the roles swapped, and a text field that does not exist.
+- **Since then:** the guide gained a text field and other supporting parts, so some gaps found here are closed.
 - **Result:** [`SetUpAgent.tsx`](SetUpAgent.tsx), exactly as the tool wrote it. It is evidence only and is not part of the prototype.
 
 ![The three steps and the finished screen](screen.png)

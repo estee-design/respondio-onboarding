@@ -1,11 +1,15 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
+  Banner,
   Button,
   ChannelIcon,
   CoachMark,
   Conversation,
   Icon,
+  Menu,
   OptionCard,
+  Placeholder,
+  Tag,
   type Message,
 } from '../../components';
 import { AppShell } from '../AppShell';
@@ -13,7 +17,6 @@ import { PhoneMenu } from '../PhoneMenu';
 import styles from '../layout.module.css';
 import { Choice } from './Choice';
 import { ConnectPrompt } from './ConnectPrompt';
-import { HeaderMenu } from './HeaderMenu';
 import { chats, stages, team } from './sampleChats';
 
 /** On a phone the Inbox shows one of these at a time. Wider screens show both. */
@@ -199,20 +202,17 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
   const folderButton = (name: string, mark: ReactNode) => {
     const count = chats.filter((item) => inFolder(item.id, name)).length;
     return (
-      <button type="button" className={styles.folder} aria-pressed={folder === name} onClick={() => setFolder(name)}>
-        {mark}
-        <span>{name}</span>
-        {count > 0 && <span className={styles.count}>{count}</span>}
-      </button>
+      <OptionCard
+        key={name}
+        size="row"
+        icon={mark}
+        title={name}
+        meta={count ? String(count) : undefined}
+        selected={folder === name}
+        onSelect={() => setFolder(name)}
+      />
     );
   };
-  /** Stands in for a folder that the practice does not use. */
-  const quietFolder = (
-    <div className={styles.folder} aria-hidden="true">
-      <span className={styles.placeholderIcon} />
-      <span className={styles.placeholderName} />
-    </div>
-  );
 
   // The guide had focus, so give it a place to go.
   useEffect(() => {
@@ -235,34 +235,23 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
   }, [prompting]);
 
   const practiceBar = (
-    <header className={styles.practiceBar}>
-      <div className={styles.practiceText} aria-live="polite">
-        <Icon name={finished ? 'circle-tick' : 'info'} />
-        <h1 ref={heading} className={styles.heading} tabIndex={-1}>
-          {finished && 'Well done! '}Connect your channel now to unlock more features
-        </h1>
-        <span className={styles.phoneIcon}>
-          <Icon name="next" small />
-        </span>
-      </div>
-      {/* Phones show only the menu button. There, Connect channel covers the rest of the bar, so pressing the bar connects. */}
-      <div className={styles.practiceActions}>
-        {!finished && !guiding && (
-          <span className={styles.notOnPhone}>
-            <Button onClick={startGuide}>
-              <Icon name="play" small />
-              Show guide
-            </Button>
-          </span>
-        )}
-        <span className={styles.barButton}>
-          <Button variant="primary" onClick={onConnect}>
-            <span className={styles.spokenOnPhone}>Connect channel</span>
+    <Banner
+      icon={finished ? 'circle-tick' : 'info'}
+      title={`${finished ? 'Well done! ' : ''}Connect your channel now to unlock more features`}
+      titleRef={heading}
+      action="Connect channel"
+      onAction={onConnect}
+      extra={
+        !finished &&
+        !guiding && (
+          <Button onClick={startGuide}>
+            <Icon name="play" small />
+            Show guide
           </Button>
-        </span>
-        <PhoneMenu current="inbox" done={guideDone} />
-      </div>
-    </header>
+        )
+      }
+      menu={<PhoneMenu current="inbox" done={guideDone} />}
+    />
   );
 
   const stageMenu = (
@@ -273,7 +262,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
       title="Never lose track of a lead again&nbsp;🧭"
       text="Lifecycle stages show who is browsing and who is ready to buy. Aisha wants to buy, so choose Hot Lead."
     >
-      <HeaderMenu
+      <Menu
         name="Lifecycle stage"
         icon="next"
         onToggle={setMenuOpen}
@@ -299,7 +288,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
             />
           ))
         }
-      </HeaderMenu>
+      </Menu>
     </CoachMark>
   );
 
@@ -311,7 +300,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
       title="Stay on top of your conversations&nbsp;📥"
       text="New messages land in Unassigned. Pick a teammate, or take this one yourself."
     >
-      <HeaderMenu
+      <Menu
         name="Assigned to"
         icon="down"
         align="end"
@@ -339,7 +328,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
             />
           ))
         }
-      </HeaderMenu>
+      </Menu>
     </CoachMark>
   );
 
@@ -351,8 +340,10 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
       title="Get to know your contacts&nbsp;🧠"
       text="Open the contact details to see who you are talking to."
     >
-      <HeaderMenu
+      <Menu
         name="Contact details"
+        heading="Contact details"
+        iconOnly
         align="end"
         onToggle={(open) => {
           setMenuOpen(open);
@@ -361,27 +352,19 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
         }}
         value={<Icon name="contacts" />}
       >
-        {(close) => (
-          <div className={styles.contact}>
-            <div className={styles.contactTop}>
-              <strong>Contact details</strong>
-              <Button variant="quiet" aria-label="Close details" onClick={close}>
-                <Icon name="close" small />
-              </Button>
-            </div>
-            <dl>
-              <dt>Name</dt>
-              <dd>{chat.name}</dd>
-              <dt>Channel</dt>
-              <dd>{chat.channel}</dd>
-              <dt>City</dt>
-              <dd>{chat.city}</dd>
-              <dt>Language</dt>
-              <dd>{chat.language}</dd>
-            </dl>
-          </div>
+        {() => (
+          <dl className={styles.contact}>
+            <dt>Name</dt>
+            <dd>{chat.name}</dd>
+            <dt>Channel</dt>
+            <dd>{chat.channel}</dd>
+            <dt>City</dt>
+            <dd>{chat.city}</dd>
+            <dt>Language</dt>
+            <dd>{chat.language}</dd>
+          </dl>
         )}
-      </HeaderMenu>
+      </Menu>
     </CoachMark>
   );
 
@@ -406,25 +389,16 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
           <div className={styles.folderList} role="group" aria-label="Folders">
             {folderButton('All', <Icon name="inbox" />)}
             {folderButton('Mine', <Icon name="mine" />)}
-            {quietFolder}
+            <Placeholder kind="folder" />
             {folderButton('Unassigned', <Icon name="person" />)}
-            {quietFolder}
-            {quietFolder}
+            <Placeholder kind="folder" />
+            <Placeholder kind="folder" />
           </div>
           <h3 id="lifecycle-heading" className={styles.folderHeading}>
             Lifecycle
           </h3>
           <div className={styles.folderList} role="group" aria-labelledby="lifecycle-heading">
-            {stages.map(({ name, emoji }) => (
-              <Fragment key={name}>
-                {folderButton(
-                  name,
-                  <span className={styles.emoji} aria-hidden="true">
-                    {emoji}
-                  </span>,
-                )}
-              </Fragment>
-            ))}
+            {stages.map(({ name, emoji }) => folderButton(name, emoji))}
           </div>
           <div className={styles.foldersEnd}>
             <Button onClick={onConnect}>
@@ -451,11 +425,11 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
                   meta={item.time}
                   footer={
                     <>
-                      <span className={styles.chip}>
-                        <Choice value={now.stage}>
-                          <span aria-hidden="true">{stageOf(now.stage).emoji}</span> {now.stage}
-                        </Choice>
-                      </span>
+                      <Choice value={now.stage}>
+                        <Tag tone="white" emoji={stageOf(now.stage).emoji}>
+                          {now.stage}
+                        </Tag>
+                      </Choice>
                       <Choice value={ownerOf(now.owner)?.name ?? 'Unassigned'} />
                     </>
                   }
@@ -470,17 +444,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
             {/* Stand-ins for other customers. The logos show that chats from other channels land here too, but only one chat asks for attention. */}
             {folder === 'All' &&
               (['instagram', 'messenger'] as const).map((mark) => (
-                <div key={mark} className={styles.placeholder} aria-hidden="true">
-                  <span className={styles.placeholderFace}>
-                    <span className={styles.placeholderBadge}>
-                      <ChannelIcon name={mark} />
-                    </span>
-                  </span>
-                  <span className={styles.placeholderText}>
-                    <span />
-                    <span />
-                  </span>
-                </div>
+                <Placeholder key={mark} kind="chat" badge={<ChannelIcon name={mark} />} />
               ))}
           </div>
         </section>
@@ -517,7 +481,7 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onFinish }
           {contactMenu}
           <div className={styles.otherTools} aria-hidden="true">
             {[1, 2, 3, 4].map((tool) => (
-              <span key={tool} />
+              <Placeholder key={tool} kind="tool" />
             ))}
           </div>
         </div>

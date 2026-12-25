@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Toast } from '../components';
 import { Guide } from '../screens/improved-step/Guide';
 import { Sandbox, startingPractice } from '../screens/improved-step/Sandbox';
-import { Toast } from '../screens/Toast';
 import { Welcome } from '../screens/improved-step/Welcome';
 
 const screens = ['welcome', 'guide', 'inbox'] as const;

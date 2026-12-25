@@ -12,7 +12,6 @@ import {
   IconInfoCircleFilled,
   IconLink,
   IconMenu2,
-  IconMessageCircle,
   IconMessagesFilled,
   IconMoodSpark,
   IconPhone,
@@ -53,7 +52,6 @@ const icons = {
   tick: IconCheck,
   'circle-tick': IconCircleCheck,
   'circle-tick-filled': IconCircleCheckFilled,
-  chat: IconMessageCircle,
   play: IconPlayerPlayFilled,
   send: IconSend2,
   close: IconX,
@@ -71,9 +69,18 @@ const icons = {
 };
 
 export type IconName = keyof typeof icons;
+export const iconNames = Object.keys(icons) as IconName[];
+
+export interface IconProps {
+  name: IconName;
+  small?: boolean;
+  /** A soft square behind the icon, for lists of features. Purple is for AI. */
+  tile?: 'blue' | 'purple';
+}
 
 /** Always decorative: the text beside it, or the control around it, carries the name. */
-export function Icon({ name, small = false }: { name: IconName; small?: boolean }) {
+export function Icon({ name, small = false, tile }: IconProps) {
   const Shape = icons[name];
-  return <Shape className={`${styles.icon} ${small ? styles.small : ''}`} stroke={1.5} aria-hidden="true" />;
+  const icon = <Shape className={`${styles.icon} ${small ? styles.small : ''}`} stroke={1.5} aria-hidden="true" />;
+  return tile ? <span className={`${styles.tile} ${styles[tile]}`}>{icon}</span> : icon;
 }

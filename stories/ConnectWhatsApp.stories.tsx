@@ -4,8 +4,10 @@ import { ChannelPage } from '../screens/ChannelPage';
 import { ConnectWhatsApp } from '../screens/second-screen/ConnectWhatsApp';
 
 /**
+ * **Not part of the prototype.** It is the second screen that the components were tested on, so it stays here as proof.
+ *
  * A full screen made only from the components in this library. An AI tool built it from the component instructions,
- * then it was corrected. It is not part of the prototype's flow, so Back and "Open the Inbox" start it again.
+ * then it was corrected. Back and "Open the Inbox" start it again.
  */
 const meta = {
   title: 'Second screen/Connect WhatsApp',

@@ -18,7 +18,7 @@
 .dim {
   position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: var(--layer-dim);
   background: var(--color-overlay);
   visibility: hidden;
   opacity: 0;
@@ -35,31 +35,23 @@
 
 .lit .target {
   position: relative;
-  z-index: 11;
+  z-index: var(--layer-lit);
   background: var(--color-surface);
 }
 
 .live {
   position: absolute;
-  z-index: 1;
+  z-index: var(--layer-menu);
   width: min(var(--size-guide), 100%);
 }
 
 .top {
   bottom: calc(100% + var(--space-5));
-  left: 0;
-}
-
-.left {
-  top: 0;
-  right: calc(100% + var(--space-5));
-  width: var(--size-guide);
 }
 
 .bottom {
   top: calc(100% + var(--space-4));
   left: 0;
-  z-index: 2;
   width: min(var(--size-guide), calc(100vw - var(--space-6)));
   /* Set by the component when the guide would leave the screen. */
   transform: translateX(var(--shift, 0%));
@@ -96,23 +88,6 @@
   margin-right: auto;
 }
 
-/* Quiet words that brighten on hover. Without padding or a hover box, they stay in line with the text above. */
-.skip,
-.back {
-  --space-control: 0;
-  --color-text-action: var(--color-text-on-guide-quiet);
-  --color-action-pressed: var(--color-text-on-guide);
-  --color-neutral-hover: transparent;
-  --color-neutral-pressed: transparent;
-}
-
-.skip:hover,
-.back:hover,
-.skip:focus-within,
-.back:focus-within {
-  --color-text-action: var(--color-text-on-guide);
-}
-
 .guide :focus-visible {
   outline-color: var(--color-text-on-guide);
 }
@@ -128,21 +103,13 @@
 
 .top .guide::after {
   bottom: calc(var(--space-1) * -1);
-  left: var(--space-6);
 }
 
-.left .guide::after {
-  top: var(--space-5);
-  right: calc(var(--space-1) * -1);
-}
-
-.step,
 .title,
 .text {
   margin: 0;
 }
 
-.step,
 .text {
   color: var(--color-text-on-guide-muted);
 }
@@ -166,7 +133,7 @@
 }
 
 .lit .live {
-  z-index: 12;
+  z-index: var(--layer-guide);
 }
 
 /* Points at the last button in the control's top row. */
@@ -177,23 +144,6 @@
 @keyframes appear {
   from {
     opacity: 0;
-  }
-}
-
-@media (max-width: 64rem) {
-  .left {
-    top: auto;
-    right: auto;
-    bottom: calc(100% + var(--space-5));
-    left: 0;
-    width: min(var(--size-guide), 100%);
-  }
-
-  .left .guide::after {
-    top: auto;
-    right: auto;
-    bottom: calc(var(--space-1) * -1);
-    left: var(--space-6);
   }
 }
 

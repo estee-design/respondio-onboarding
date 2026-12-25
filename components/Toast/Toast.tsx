@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Button, Icon } from '../components';
-import styles from './layout.module.css';
+import { Button } from '../Button/Button';
+import { Icon } from '../Icon/Icon';
+import styles from './Toast.module.css';
+
+export interface ToastProps {
+  /** Goes up each time the message should show. */
+  count: number;
+  text: string;
+}
 
 /** A short message that goes away by itself. It waits while people point at it or have focus in it. */
-export function Toast({ count, text }: { /** Goes up each time the message should show. */ count: number; text: string }) {
+export function Toast({ count, text }: ToastProps) {
   const [shown, setShown] = useState(false);
   const [held, setHeld] = useState(false);
 
@@ -20,7 +27,7 @@ export function Toast({ count, text }: { /** Goes up each time the message shoul
   }, [shown, held, count]);
 
   return (
-    <div className={styles.toastArea} role="status">
+    <div className={styles.area} role="status">
       {shown && (
         <div
           key={count}
@@ -30,11 +37,11 @@ export function Toast({ count, text }: { /** Goes up each time the message shoul
           onFocus={() => setHeld(true)}
           onBlur={() => setHeld(false)}
         >
-          <span className={styles.accent}>
+          <span className={styles.icon}>
             <Icon name="info" />
           </span>
           <p className={styles.text}>{text}</p>
-          <Button variant="quiet" aria-label="Close message" onClick={() => setShown(false)}>
+          <Button variant="quiet" iconOnly aria-label="Close message" onClick={() => setShown(false)}>
             <Icon name="close" small />
           </Button>
         </div>

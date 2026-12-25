@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Icon, type IconName } from '../components';
+import { NavItem, ProgressBar, type IconName } from '../components';
 import styles from './layout.module.css';
 
 export type Area = 'guide' | 'inbox';
@@ -26,24 +26,13 @@ export function AppShell({ current, banner, done, children }: AppShellProps) {
   return (
     <div className={styles.app}>
       <nav className={styles.rail} aria-label="Product areas">
-        {areas.map(({ area, icon, name, href }) => {
-          const active = area === current;
-          return (
-            <a
-              key={area}
-              href={href}
-              className={`${styles.area} ${area === 'guide' ? styles.guideArea : ''} ${active ? styles.activeArea : ''}`}
-              aria-label={name}
-              title={name}
-              aria-current={active ? 'page' : undefined}
-            >
-              <Icon name={icon} />
-              {area === 'guide' && <progress className={styles.miniProgress} value={done} max={guideSteps} aria-hidden="true" />}
-            </a>
-          );
-        })}
+        {areas.map(({ area, ...item }) => (
+          <NavItem key={area} {...item} current={area === current} accent={area === 'guide'}>
+            {area === 'guide' && <ProgressBar size="small" value={done} max={guideSteps} />}
+          </NavItem>
+        ))}
       </nav>
-      <div className={styles.content}>
+      <div className={`${styles.content} ${banner ? styles.withBanner : ''}`}>
         {banner}
         {children}
       </div>

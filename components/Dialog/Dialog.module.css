@@ -1,0 +1,134 @@
+.dialog {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+/* The space kept for the scrollbar dims together with the page behind. */
+html:has(.light[open]) {
+  background: var(--color-overlay);
+}
+
+.light,
+.dark {
+  max-height: calc(100dvh - var(--space-8));
+  border-radius: var(--radius-large);
+}
+
+.light {
+  width: min(var(--size-dialog), calc(100% - var(--space-8)));
+}
+
+.dark {
+  width: min(var(--size-guide), calc(100% - var(--space-8)));
+  background: var(--color-guide);
+  box-shadow: var(--shadow-guide);
+  color: var(--color-text-on-guide);
+  animation: appear var(--duration-medium) var(--ease-out);
+}
+
+.dark :focus-visible {
+  outline-color: var(--color-text-on-guide);
+}
+
+.page {
+  width: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  animation: appear var(--duration-medium) var(--ease-out);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+}
+
+.dark .title {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-tight);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+/* The close button sits where the menu button was. */
+.pageTop {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-2) 0;
+}
+
+.pageTop.inPage {
+  padding: var(--space-4) var(--space-1) var(--space-4) var(--space-4);
+}
+
+.picture {
+  /* The picture starts below the close button, so the two never overlap. */
+  padding: calc(var(--size-control) + var(--space-2)) var(--space-6) 0;
+  background: linear-gradient(160deg, var(--color-picture-start), var(--color-picture-end));
+}
+
+.message {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.text {
+  margin: 0;
+  color: var(--color-text-on-guide-muted);
+}
+
+.text strong {
+  color: var(--color-text-on-guide);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-5);
+}
+
+.dark .actions {
+  justify-content: flex-end;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding: 0;
+}
+
+.corner {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 44rem) {
+  .light .actions {
+    display: grid;
+  }
+}

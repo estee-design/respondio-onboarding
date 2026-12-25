@@ -1,0 +1,67 @@
+.root {
+  position: relative;
+  background: var(--color-surface);
+}
+
+/* Read aloud by screen readers before the current choice. */
+.name {
+  position: absolute;
+  width: var(--border-width);
+  height: var(--border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: var(--layer-menu);
+  display: grid;
+  /* As wide as its longest choice, and never narrower than its button. */
+  width: max-content;
+  min-width: 100%;
+  max-width: var(--size-panel);
+  padding: var(--space-1);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-menu);
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(var(--scale-press));
+  transform-origin: top left;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-leave) var(--ease),
+    transform var(--duration-leave) var(--ease),
+    visibility 0s var(--duration-leave);
+}
+
+.end {
+  right: 0;
+  left: auto;
+  transform-origin: top right;
+}
+
+.open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity var(--duration-press) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-2);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
