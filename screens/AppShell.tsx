@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from '../components';
 import styles from './layout.module.css';
-import { PhoneMenu } from './PhoneMenu';
 
 export type Area = 'guide' | 'inbox';
 
@@ -15,14 +14,14 @@ export const areas: { area: Area; icon: IconName; name: string; href: string }[]
 
 export interface AppShellProps {
   current: Area;
-  /** A bar above the screen. On phones it holds the menu button, so the frame does not add its own bar. */
+  /** A bar above the screen. */
   banner?: ReactNode;
   /** How many of the guide's steps are done. */
   done: number;
   children: ReactNode;
 }
 
-/** The frame of the real product, with only the areas that open in this prototype. */
+/** The frame of the real product, with only the areas that open in this prototype. Phones have no side menu, so each screen puts a PhoneMenu beside its title. */
 export function AppShell({ current, banner, done, children }: AppShellProps) {
   return (
     <div className={styles.app}>
@@ -45,11 +44,7 @@ export function AppShell({ current, banner, done, children }: AppShellProps) {
         })}
       </nav>
       <div className={styles.content}>
-        {banner ?? (
-          <div className={styles.phoneBar}>
-            <PhoneMenu current={current} done={done} />
-          </div>
-        )}
+        {banner}
         {children}
       </div>
     </div>

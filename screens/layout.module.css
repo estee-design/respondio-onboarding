@@ -1511,7 +1511,6 @@ button.folder[aria-pressed='true'] {
 }
 
 .phoneIcon,
-.phoneBar,
 .phoneMenu {
   display: none;
 }
@@ -1582,18 +1581,6 @@ button.folder[aria-pressed='true'] {
     display: flex;
   }
 
-  .phoneBar {
-    display: flex;
-    justify-content: flex-end;
-    padding: var(--space-2) var(--space-3);
-    border-bottom: var(--border-width) solid var(--color-border);
-    background: var(--color-surface-navigation);
-  }
-
-  .content:has(> .phoneBar) {
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-
   .invites {
     gap: var(--space-6);
   }
@@ -1610,7 +1597,16 @@ button.folder[aria-pressed='true'] {
     grid-row: auto;
   }
 
+  /* The title and the menu button share a row, with the progress below. */
   .guideTop h1 {
+    flex: 1;
+  }
+
+  .guideTop .phoneMenu {
+    align-self: start;
+  }
+
+  .guideTop .progress {
     flex-basis: 100%;
   }
 
@@ -1633,9 +1629,17 @@ button.folder[aria-pressed='true'] {
     display: block;
   }
 
-  .guidePage,
   .content:has(> .page) {
     padding: var(--space-6) var(--space-4);
+  }
+
+  .guidePage {
+    padding: var(--space-4) var(--space-4) var(--space-6);
+  }
+
+  /* Keeps the close button where the menu button was. */
+  .guidePage .menuTop {
+    padding: var(--space-4);
   }
 
   .welcomeBody {
@@ -1703,7 +1707,7 @@ button.folder[aria-pressed='true'] {
 }
 
 /* The smallest phones: the full title would take four lines. */
-@media (max-width: 21rem) {
+@media (max-width: 22.4rem) {
   .titleEnd {
     display: none;
   }
