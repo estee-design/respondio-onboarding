@@ -439,4 +439,14 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Strength:** Judgement
 - **Decision:** In the welcome pop-up, "Explore now" is the main button and opens the practice Inbox straight away. The second button, "Onboarding checklist", opens the checklist.
 - **Why:** The main action takes people to the product first, and setup becomes the second choice. This matches the idea in Issue 1: try it before setting it up.
-- **What stays:** The checklist still starts with "Open the sandbox", so both ways lead to the practice Inbox. The change applies to all screen sizes.
+- **What stays:** The checklist still starts with the practice step, so both ways lead to the practice Inbox. The change applies to all screen sizes.
+
+## 40. Don't use the word "sandbox" in the prototype
+
+- **Date:** 2026-12-25
+- **Updates:** decision 39
+- **Strength:** Judgement
+- **Decision:** The prototype never says "sandbox". The button is "Explore now", in the welcome pop-up and on the checklist.
+- **Why:** "Sandbox" is a technical word. A small business owner may not know what it means.
+- **Where "Explore now" doesn't fit:** The prototype says "Back to the Inbox" or "the practice Inbox".
+- **In the documents:** The README and this log still use "sandbox" as the name of the idea.
