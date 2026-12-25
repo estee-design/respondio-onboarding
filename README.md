@@ -154,19 +154,19 @@ The event names are based on assumption, `duration` is the time since the step b
 
 ### What to click
 
-1. **Before:** the first screen after sign-up offers one main action, “Open the sandbox”.
-2. **The improved step:** reply to Aisha, label her as a Hot Lead and assign the chat. The whole path takes five clicks on a computer and six taps on a phone, including opening the sandbox.
-3. **After:** choose who connects WhatsApp. “Someone on my team” gives you a message to send them, with everything they need. On a phone it opens the share menu, so it can go straight into a chat.
+1. **Before:** after sign-up, a welcome pop-up opens over the onboarding checklist. Choose “Open the sandbox”. The checklist also starts with this step.
+2. **The improved step:** follow the four-step guide: reply to Aisha, assign the chat, check her contact details and mark her as a Hot Lead. It takes nine clicks or taps in total, including opening the sandbox.
+3. **After:** a pop-up invites you to connect a channel. Choose “Connect channel”, then who connects WhatsApp. “I will do it” leads to the second screen (Task 3). “Someone on my team” gives you a message to send them, with everything they need. On a phone it opens the share menu, so it can go straight into a chat.
 
 ### Main decisions and trade-offs
 
-- **A sandbox, not a real test channel.** A shared WhatsApp number would still depend on Meta’s business rules, and practice messages could reach real people. The trade-off is that replies are scripted, so every screen says these are practice chats.
+- **A sandbox, not a real test channel.** A shared WhatsApp number would still depend on Meta’s business rules, and practice messages could reach real people. The trade-off is that replies are scripted, so the chat is marked “Practice chat” and the first guide says no real person gets the reply.
 - **After sign-up, before connecting a channel.** An account lets Respond.io know who is using the sandbox, which helps protect it from misuse, for example by competitors. Practice data stays separate from real customer data. The trade-off is that owners still go through the full sign-up (Issue 3) before they can try the Inbox.
-- **Three tasks only: reply, label, assign.** These are the parts of the Inbox I found useful straight away. AI Agents and templates are left out to keep it short.
-- **Built for the phone, not shrunk to fit.** On a phone the sandbox shows one view at a time (Chats, Chat, Details) with tabs in thumb reach, and guides sit above the control instead of covering the message. It runs in the browser because an app download would be one more step before seeing any value. The trade-off is one extra tap and a layout to maintain.
+- **Four tasks only: reply, assign, contact details, lifecycle stage.** These cover the daily work with a new customer message. Closing a chat, AI Agents and templates are left out to keep it short.
+- **Built for the phone, not shrunk to fit.** On a phone the sandbox shows one view at a time (Chats or Chat) with tabs in thumb reach, and each guide sits next to the control it explains. It runs in the browser because an app download would be one more step before seeing any value. The trade-off is a second layout to maintain.
 - **A next step for people without a computer.** They can try the sandbox now, then send the setup list to a teammate or to themselves. Real setup may still be easier on a computer, but the decision no longer has to wait for one.
 - **Handing over setup is a main option.** The person who buys is often not the person who configures. The message lists everything needed before setup starts, which addresses Issue 2, and asks the teammate not to delete the current WhatsApp account.
-- **Low motion and short copy.** The audience is impatient and working, so movement is limited to fades and each guide has one sentence of explanation.
+- **Low motion and short copy.** The audience is impatient and working, so motion is small and only shows what just changed, and each guide has no more than three short sentences.
 
 ### Limits of this prototype
 
@@ -184,7 +184,7 @@ This prototype is a lite version of the idea. If with more time I would work on:
 
 ### Components
 
-Button, ChecklistItem, CoachMark, OptionCard and Conversation, each with its states in Storybook. Every colour, size and font comes from `tokens/tokens.css`, and `npm run check:tokens` fails the build if a raw value is used.
+Button, ChecklistItem, CoachMark, OptionCard and Conversation, each with its states in Storybook. Every colour, size and font comes from `tokens/tokens.css`, and `npm run check:tokens` fails the build if a raw value is used. The Inbox folder list, menus, pop-ups and page frame are parts of the screens, built with the same tokens. If the set grows, a pop-up would be the first one to add, because two screens use one.
 
 ## Task 3: Make it reusable
 
@@ -217,6 +217,20 @@ Before an option is removed, it keeps working for one more version, so nobody ha
 2. Open a GitHub issue. Say what the user is trying to do, which component came closest, and what it couldn’t do. Add a screenshot if you have one.
 3. The owner of the components chooses one of three answers: use an existing component, add an option to one, or build a new one. A new component is only built when at least two screens need it.
 4. The change is added with its Storybook states and instructions, then shared as an update.
+
+### Test: a second screen built with AI
+
+To test the instructions, I had an AI tool (Claude Code) build a second onboarding screen. It started in a new session and was told to use only `docs/components.md`. The screen helps an admin connect WhatsApp after the owner has tried the sandbox.
+
+- **What worked:** it used only the existing components and shared layout, with no new styles.
+- **What I corrected (main points):**
+  - My prompt said any number already on WhatsApp must have its account deleted. Only personal accounts need this, so the screen now treats Business app numbers separately.
+  - The warning about deleting an account was too easy to miss. It is now normal text and starts with “Do not delete anything yet”.
+  - Keyboard focus was lost while the button was loading. I fixed this in the shared Button, so every screen gets the fix.
+- **What I added to the instructions:** rules for warnings, screens with several steps, and where keyboard focus goes. Later I restyled every component to match Respond.io, and this screen needed only small changes.
+- **Not tested yet:** the updated instructions with another new AI session.
+
+The exact prompt and every correction are in [docs/prompt.md](docs/prompt.md).
 
 ## Run it locally
 
