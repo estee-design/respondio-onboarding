@@ -410,3 +410,11 @@ Each entry records what was decided, why, the evidence, and what is still uncert
   - Practice progress and the choice to skip the guide are remembered. "Practise again" still starts from the beginning.
   - A channel counts as connected as soon as the connection works, not only after opening the Inbox.
   - "Back" in the setup returns to the checklist or the sandbox, depending on where people came from.
+
+## 37. Add "Connect channel" to the Inbox side column
+
+- **Date:** 2026-12-25
+- **Strength:** Judgement
+- **Decision:** A second "Connect channel" button sits at the bottom of the Inbox side column. The main one stays in the top bar.
+- **Why:** People can go to the real setup from where they are looking, at any time during practice.
+- **Trade-off:** The side column is hidden on screens 1280px wide or less, so the top bar button has to stay. On wider screens the same action appears twice, so the one in the side column is less prominent.
