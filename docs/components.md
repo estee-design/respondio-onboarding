@@ -76,7 +76,7 @@ These classes only decide where things sit. They already work on desktop and pho
 
 The other classes in that file belong to the practice Inbox, the welcome pop-up and the product frame. Do not use them on normal pages.
 
-`screens/AppShell.tsx` adds the product frame and the space around a page, and `screens/ChannelPage.tsx` adds the WhatsApp column beside the setup steps. The app or the story puts them around a screen, so a new page does not add them itself. The frames, the welcome pop-up, the "Connect a channel" pop-up and the menus in the chat header are parts of the prototype's screens, not components. The Inbox folder rows are too. There is no pop-up component, so do not add a pop-up to a new screen. Two screens already draw their own, so a pop-up is the first candidate if the set grows.
+`screens/AppShell.tsx` adds the product frame and the space around a page, and `screens/ChannelPage.tsx` adds the WhatsApp column beside the setup steps. The app or the story puts them around a screen, so a new page does not add them itself. The frames, the welcome pop-up, the "Connect a channel" pop-up, the phone menu, the short message at the top, the invite form in the checklist and the menus in the chat header are parts of the prototype's screens, not components. The Inbox folder rows are too. There is no pop-up component, so do not add a pop-up to a new screen. The prototype already draws three of its own, so a pop-up is the first candidate if the set grows.
 
 ## Tokens
 
@@ -108,7 +108,7 @@ Motion shows what just changed. Components already include it, so a new screen s
 | A checklist row opens | Height | `--duration-expand` |
 | The progress bar fills | Width | `--duration-fill` |
 
-The two icon-only buttons in the practice Inbox bar also unfold their name on hover and keyboard focus (`--duration-medium`, closing in `--duration-press` once the pointer leaves both). They belong to that screen, not to `Button`, so do not copy them. A normal button always shows its name.
+The two icon-only buttons in the practice Inbox bar also unfold their name on hover and keyboard focus (`--duration-medium`, closing in `--duration-press` once the pointer leaves both). On phones, all buttons in that bar stay icons, so the title fits. They belong to that screen, not to `Button`, so do not copy them. A normal button always shows its name.
 
 Never make people wait for motion, and never move something that was already there when the screen opened. Loop only while something is happening, such as typing or connecting. The tokens turn motion off for people who ask their device for less motion.
 
@@ -118,11 +118,12 @@ Every icon comes from [Tabler Icons](https://tabler.io/icons) through `Icon`, by
 
 | For | Names |
 | --- | --- |
-| Moving around | `back`, `next`, `down`, `close` |
-| Actions | `play`, `send`, `sparkle`, `link`, `phone` |
+| Moving around | `back`, `next`, `down`, `close`, `menu` |
+| Actions | `play`, `send`, `sparkle`, `link`, `phone`, `add`, `search`, `update` |
 | Status | `tick`, `ticks`, `circle-tick`, `circle-tick-filled`, `info` |
-| People and chats | `person`, `people`, `mine`, `contacts`, `chat`, `inbox`, `agent` |
+| People and chats | `person`, `people`, `mine`, `contacts`, `chat`, `chats`, `inbox`, `agent`, `ai` |
 | Product areas | `guide`, `broadcast`, `workflow`, `reports` |
+| Drawn pictures only | `pointer` |
 
 To add one, add it to the list in `components/Icon/Icon.tsx`. Icons are always decorative, so the control needs its own text or `aria-label`. Channel logos use `ChannelIcon`.
 
@@ -380,4 +381,4 @@ Do not work around it. Open a GitHub issue that says:
 
 Until there is an answer, use the closest component as it is, or leave that part out. Say in your summary what you left out or changed.
 
-**Known gaps:** there is no text field, warning, pop-up or list where people can tick several items. For a name, offer a few suggestions with `OptionCard` and say that people cannot type their own yet.
+**Known gaps:** there is no text field, warning, pop-up or list where people can tick several items. For a name, offer a few suggestions with `OptionCard` and say that people cannot type their own yet. The email and access level fields in the onboarding checklist are drawn for that screen only, to match Respond.io, so do not copy them.

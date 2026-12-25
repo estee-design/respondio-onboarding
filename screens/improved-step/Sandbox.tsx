@@ -239,14 +239,13 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
 
   const practiceBar = (
     <header className={styles.practiceBar}>
-      {/* On phones the button below already says it, so only screen readers get the title. */}
-      <div className={`${styles.practiceText} ${styles.spokenOnPhone}`} aria-live="polite">
+      <div className={styles.practiceText} aria-live="polite">
         <Icon name={finished ? 'circle-tick' : 'info'} />
         <h1 ref={heading} className={styles.heading} tabIndex={-1}>
           {finished ? 'Well done! Connect your channel now' : 'Connect your channel now'}
         </h1>
       </div>
-      {/* With a mouse, the first two show only an icon and unfold their name on hover or keyboard focus. */}
+      {/* With a mouse, the first two show only an icon and unfold their name on hover or keyboard focus. On phones all are icons, so the title fits beside them. */}
       <div className={styles.practiceActions}>
         <div className={styles.unfoldGroup} onPointerLeave={() => setUnfolded({ guide: false, checklist: false })}>
           {!finished && !guiding && (
@@ -274,7 +273,10 @@ export function Sandbox({ practice, onPractice, guideDone, onConnect, onLeave, o
           </span>
         </div>
         <Button variant="primary" onClick={onConnect}>
-          Connect channel
+          <span className={styles.phoneIcon}>
+            <Icon name="link" />
+          </span>
+          <span className={styles.spokenOnPhone}>Connect channel</span>
         </Button>
         <PhoneMenu current="inbox" done={guideDone} onConnect={onConnect} />
       </div>

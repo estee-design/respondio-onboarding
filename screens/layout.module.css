@@ -823,7 +823,7 @@ html:has(.welcome[open]) {
 .menuTop {
   display: flex;
   justify-content: flex-end;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
 }
 
 .phoneMenu button:not(.menuItem) {
@@ -1493,6 +1493,7 @@ button.folder[aria-pressed='true'] {
 }
 
 .shortOnly,
+.phoneIcon,
 .phoneBar,
 .phoneMenu {
   display: none;
@@ -1559,16 +1560,9 @@ button.folder[aria-pressed='true'] {
     display: none;
   }
 
-  .practiceBar {
-    padding: var(--space-2) var(--space-4);
-  }
-
-  .practiceText {
-    padding-left: 0;
-  }
-
   /* Still read by screen readers, and still takes focus. */
-  .spokenOnPhone {
+  .spokenOnPhone,
+  .unfold {
     position: absolute;
     width: var(--border-width);
     height: var(--border-width);
@@ -1588,7 +1582,7 @@ button.folder[aria-pressed='true'] {
   .phoneBar {
     display: flex;
     justify-content: flex-end;
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-2) var(--space-3);
     border-bottom: var(--border-width) solid var(--color-border);
     background: var(--color-surface-navigation);
   }
@@ -1613,16 +1607,35 @@ button.folder[aria-pressed='true'] {
     flex-basis: 100%;
   }
 
-  /* The buttons share the full width, within thumb reach. */
+  /* Icon buttons, so the title fits beside them on one row. */
+  .practiceBar {
+    flex-wrap: nowrap;
+  }
+
+  .practiceText {
+    flex: 1;
+    padding-left: 0;
+  }
+
+  .practiceText h1 {
+    line-height: var(--line-height-tight);
+    text-wrap: balance;
+  }
+
   .practiceActions {
-    flex: 1 1 100%;
+    flex: none;
+    flex-wrap: nowrap;
     gap: var(--space-1);
   }
 
-  .practiceActions button {
-    flex: 1 1 auto;
-    padding-right: var(--space-2);
-    padding-left: var(--space-2);
+  .practiceActions button:not(.menuItem) {
+    flex: none;
+    width: var(--size-control);
+    padding: 0;
+  }
+
+  .phoneIcon {
+    display: block;
   }
 
   .guidePage,
