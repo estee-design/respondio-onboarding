@@ -108,7 +108,7 @@ Motion shows what just changed. Components already include it, so a new screen s
 | A checklist row opens | Height | `--duration-expand` |
 | The progress bar fills | Width | `--duration-fill` |
 
-The two icon-only buttons in the practice Inbox bar also unfold their name on hover and keyboard focus (`--duration-medium`, closing in `--duration-press`). They belong to that screen, not to `Button`, so do not copy them. A normal button always shows its name.
+The two icon-only buttons in the practice Inbox bar also unfold their name on hover and keyboard focus (`--duration-medium`, closing in `--duration-press` once the pointer leaves both). They belong to that screen, not to `Button`, so do not copy them. A normal button always shows its name.
 
 Never make people wait for motion, and never move something that was already there when the screen opened. Loop only while something is happening, such as typing or connecting. The tokens turn motion off for people who ask their device for less motion.
 

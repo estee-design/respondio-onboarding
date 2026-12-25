@@ -674,6 +674,10 @@ a.area:hover {
 
 /* Icon-only buttons that unfold their name. Touch screens cannot hover and phone widths share the row, so both always show it.
    The row is right-aligned, so buttons grow to the left and the last one never moves. */
+.unfoldGroup {
+  display: contents;
+}
+
 @media (hover: hover) and (pointer: fine) and (min-width: 44.01rem) {
   .unfold {
     display: grid;
@@ -692,8 +696,13 @@ a.area:hover {
     white-space: nowrap;
   }
 
-  button:hover > .unfold,
-  button:focus-visible > .unfold {
+  .unfoldGroup {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .unfold[data-open='true'],
+  .unfoldGroup button:focus-visible > .unfold {
     grid-template-columns: 1fr;
     margin-left: 0;
     opacity: 1;

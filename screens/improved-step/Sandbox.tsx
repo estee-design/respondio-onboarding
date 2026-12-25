@@ -86,6 +86,8 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
   /** The task the guide points at. Null means the first one that is not done. */
   const [guideTask, setGuideTask] = useState<Task | null>(null);
   const [prompting, setPrompting] = useState(false);
+  /** Top bar buttons the pointer has opened. They stay open until it leaves both, so neither slides away from it. */
+  const [unfolded, setUnfolded] = useState({ guide: false, checklist: false });
   const askTimer = useRef<number>(undefined);
   const heading = useRef<HTMLHeadingElement>(null);
   const inbox = useRef<HTMLDivElement>(null);
@@ -247,26 +249,28 @@ export function Sandbox({ practice, onPractice, guideDone, connected, onConnect,
       </div>
       {/* With a mouse, the first two show only an icon and unfold their name on hover or keyboard focus. */}
       <div className={styles.practiceActions}>
-        {!finished && !guiding && (
-          <Button onClick={startGuide}>
-            <Icon name="play" small />
-            <span className={styles.unfold}>
+        <div className={styles.unfoldGroup} onPointerLeave={() => setUnfolded({ guide: false, checklist: false })}>
+          {!finished && !guiding && (
+            <Button onClick={startGuide} onPointerEnter={() => setUnfolded((now) => ({ ...now, guide: true }))}>
+              <Icon name="play" small />
+              <span className={styles.unfold} data-open={unfolded.guide}>
+                <span>
+                  <span className={styles.wideOnly}>Show guide</span>
+                  <span className={styles.shortOnly}>Guide</span>
+                </span>
+              </span>
+            </Button>
+          )}
+          <Button onClick={onLeave} onPointerEnter={() => setUnfolded((now) => ({ ...now, checklist: true }))}>
+            <Icon name="guide" small />
+            <span className={styles.unfold} data-open={unfolded.checklist}>
               <span>
-                <span className={styles.wideOnly}>Show guide</span>
-                <span className={styles.shortOnly}>Guide</span>
+                <span className={styles.wideOnly}>Onboarding checklist</span>
+                <span className={styles.shortOnly}>Checklist</span>
               </span>
             </span>
           </Button>
-        )}
-        <Button onClick={onLeave}>
-          <Icon name="guide" small />
-          <span className={styles.unfold}>
-            <span>
-              <span className={styles.wideOnly}>Onboarding checklist</span>
-              <span className={styles.shortOnly}>Checklist</span>
-            </span>
-          </span>
-        </Button>
+        </div>
         {!connected && (
           <Button variant="primary" onClick={onConnect}>
             Connect channel
