@@ -533,3 +533,14 @@ Each entry records what was decided, why, the evidence, and what is still uncert
 - **Why:** The thick ring drew too much attention.
 - **Accessibility:** The ring stays full blue, so people using a keyboard can still find it.
 - **Trade-off:** A thinner ring is harder to see than a thick one.
+
+## 49. In "Invite teammates", always show the next step
+
+- **Date:** 2026-12-25
+- **Strength:** Judgement, with a known design principle
+- **Decision:** The "Invite" button turns on once an email is typed and an access level is chosen. The email is checked only when people press "Invite".
+- **If the email is not valid:** The box turns red, and a message under it shows what a full address looks like. People can keep typing in the same box.
+- **Why:** People should always know what to do next, and not get stuck in the middle. In Respond.io's own form, the box turns red on the first click and stays red until the email format is right.
+- **Principle:** The closest match is "Help users recognize, diagnose, and recover from errors", number 9 in [Nielsen's usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/). To be confirmed as the one I had in mind.
+- **Trade-off:** People only find out about a wrong email after pressing "Invite".
+- **Also changed:** "Select access level" is only the empty text of the field, not one of the choices.
