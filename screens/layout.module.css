@@ -1706,8 +1706,8 @@ button.folder[aria-pressed='true'] {
   }
 }
 
-/* The smallest phones: the full title would take four lines. */
-@media (max-width: 22.4rem) {
+/* Narrow phones: the full title would take three lines or more. */
+@media (max-width: 22.5rem) {
   .titleEnd {
     display: none;
   }
