@@ -1,7 +1,6 @@
 import {
   IconAddressBook,
   IconBook,
-  IconBook2,
   IconCheck,
   IconChecks,
   IconChevronDown,
@@ -69,7 +68,6 @@ const icons = {
   ai: IconMoodSpark,
   chats: IconMessagesFilled,
   update: IconRefresh,
-  knowledge: IconBook2,
 };
 
 export type IconName = keyof typeof icons;

@@ -54,7 +54,7 @@ const benefits: { icon: IconName; text: string }[] = [
   { icon: 'chats', text: 'Replies to messages instantly, 24/7' },
   { icon: 'update', text: 'Updates Lifecycle Stages and Contact fields automatically' },
   { icon: 'people', text: 'Assigns conversations to other agents, teams and AI Agents' },
-  { icon: 'knowledge', text: 'Answers questions from uploaded business information' },
+  { icon: 'guide', text: 'Answers questions from uploaded business information' },
 ];
 
 export const AgentBenefits = () => (
@@ -104,6 +104,7 @@ export const AgentPicture = () => (
         ))}
         <hr />
         <MenuRow mark="Y">Assign to me</MenuRow>
+        <MenuRow mark={<Icon name="close" small />}>Unassign</MenuRow>
         {team.slice(1).map(({ name, initials }) => (
           <MenuRow key={name} mark={initials}>
             {name}
