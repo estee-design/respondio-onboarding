@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Toast } from '../components';
 import { Guide } from '../screens/improved-step/Guide';
 import { Sandbox, startingPractice } from '../screens/improved-step/Sandbox';
@@ -83,6 +84,7 @@ export function App() {
       )}
       {screen === 'welcome' && <Welcome onOpenSandbox={go('inbox')} onClose={go('guide')} />}
       <Toast {...notice} />
+      <Analytics />
     </>
   );
 }
